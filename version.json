@@ -1,0 +1,7 @@
+{
+  "version": "26.12.13",
+  "date": "2026-12-13",
+  "url": "https://github.com/Ning3828/DragonSoar-Premium/releases/latest",
+  "gitee_url": "https://gitee.com/dark_zheng_xuan_huang/serial-tools-pro",
+  "notes": "1. 新增 FIR/IIR 数字滤波器设计工具\n2. 新增贴片丝印/色环电阻计算器\n3. 完善快捷键并修复已知问题"
+}
