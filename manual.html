@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DragonSoar-Premium 用户手册</title>
+<style>
+  :root {
+    --primary: #1e3a5f;
+    --accent: #0078d4;
+    --accent-soft: #eef6fc;
+    --border: #d8dee6;
+    --text: #1f2937;
+    --text-muted: #526071;
+    --bg-subtle: #f8fafc;
+    --code-bg: #f1f5f9;
+    --success: #15803d;
+    --warn: #b45309;
+    --danger: #b91c1c;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 28px 16px 48px;
+    background: #eef1f5;
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.72;
+  }
+
+  .doc-container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 44px 52px 56px;
+    border-radius: 6px;
+    box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+  }
+
+  /* 封面页眉 */
+  .doc-header {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .doc-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid #c7dff5;
+    padding: 2px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .doc-title {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.3px;
+  }
+  .doc-subtitle {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .doc-meta {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  /* 目录 */
+  .toc {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 4px;
+    padding: 16px 22px;
+    margin-bottom: 28px;
+  }
+  .toc-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--primary);
+    margin: 0 0 10px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 13.5px;
+  }
+  .toc-grid a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .toc-grid a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  /* 标题层级 */
+  h2 {
+    margin: 28px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--primary);
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h3 {
+    margin: 18px 0 8px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #2c4a70;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  h4 {
+    margin: 14px 0 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #334155;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 10px;
+  }
+  ul, ol {
+    margin: 0 0 12px;
+    padding-left: 22px;
+  }
+  li {
+    margin-bottom: 5px;
+  }
+
+  /* 表格 */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px;
+    font-size: 13px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f1f5f9;
+    color: var(--primary);
+    font-weight: 600;
+  }
+  tbody tr:nth-child(even) {
+    background: #fafcff;
+  }
+
+  /* 实例卡片 */
+  .example-box {
+    margin: 14px 0 18px;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-top: 3px solid var(--accent);
+    border-radius: 4px;
+  }
+  .example-title {
+    font-weight: 700;
+    font-size: 14.5px;
+    color: var(--primary);
+    margin: 0 0 8px;
+  }
+  .sample-data {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 12.5px;
+    background: #ffffff;
+    border: 1px dashed #94a3b8;
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin: 6px 0 10px;
+    color: #0f172a;
+    word-break: break-all;
+  }
+
+  /* 提示框 */
+  .callout {
+    margin: 12px 0 16px;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 13.2px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .callout-info {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+  }
+  .callout-warn {
+    background: #fffbeb;
+    border-left: 3px solid #d97706;
+  }
+  .callout-internal {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 3px solid var(--danger);
+  }
+
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 12.5px;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  kbd {
+    font-family: "Consolas", monospace;
+    font-size: 12px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-bottom-width: 2px;
+    border-radius: 3px;
+    padding: 1px 5px;
+    color: var(--primary);
+  }
+
+  .print-tip-bar {
+    max-width: 960px;
+    margin: 0 auto 14px;
+    padding: 10px 16px;
+    background: #1e3a5f;
+    color: #ffffff;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+  .print-btn {
+    background: #ffffff;
+    color: #1e3a5f;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .print-btn:hover {
+    background: #e2e8f0;
+  }
+
+  @page {
+    size: A4;
+    margin: 14mm 14mm 14mm 14mm;
+  }
+
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+      font-size: 12.2px;
+      line-height: 1.6;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .print-tip-bar {
+      display: none !important;
+    }
+    .doc-container {
+      max-width: 100%;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 0;
+    }
+    section, table, .example-box {
+      break-inside: auto;
+      page-break-inside: auto;
+    }
+    thead {
+      display: table-header-group;
+    }
+    tr, li, p, .sample-data, .callout {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    h2, h3, h4, .example-title {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h2 {
+      margin-top: 18px;
+      font-size: 16.5px;
+    }
+    h3 {
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    h4 {
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .example-box {
+      margin: 10px 0 12px;
+      padding: 10px 14px;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="print-tip-bar">
+  <span>提示：在浏览器中按 <b>Ctrl + P</b>（或点击右侧按钮），目标打印机选择“另存为 PDF”，勾选“背景图形”即可导出紧凑清晰的 PDF 说明书。</span>
+  <button class="print-btn" onclick="window.print()">打印 / 导出 PDF</button>
+</div>
+
+<div class="doc-container">
+
+  <!-- 封面页眉 -->
+  <header class="doc-header">
+    <div class="doc-badge">用户手册 · USER MANUAL</div>
+    <h1 class="doc-title">DragonSoar-Premium 用户手册</h1>
+    <p class="doc-subtitle">多协议嵌入式通信调试、实时波形绘图、统计分布拟合、PID 仿真调试、数字滤波器设计与多芯片串口 ISP 烧录一体化工具</p>
+    <div class="doc-meta">
+      <span><strong>适用平台：</strong>Windows 64-bit（高分屏 DPI 自适应）</span>
+      <span><strong>配置文件：</strong>DragonSoar-Premium.ini / ImitateDevice.json / license.lic</span>
+      <span><strong>默认编码：</strong>GBK（支持无缝切换 UTF-8）</span>
+    </div>
+  </header>
+
+  <!-- 目录 -->
+  <nav class="toc">
+    <div class="toc-title">目录导航</div>
+    <ul class="toc-grid">
+      <li><a href="#sec1">1. 软件概述与主界面布局详解</a></li>
+      <li><a href="#sec2">2. 首次启动与本地授权激活</a></li>
+      <li><a href="#sec3">3. 串行端口（Serial）调试</a></li>
+      <li><a href="#sec4">4. MQTT 物联网协议调试</a></li>
+      <li><a href="#sec5">5. NETWORK（TCP / UDP）网络调试</a></li>
+      <li><a href="#sec6">6. Modbus 调试与独立 Modbus Tools</a></li>
+      <li><a href="#sec7">7. HTTP 接口调试</a></li>
+      <li><a href="#sec8">8. CAN / CAN FD 总线调试</a></li>
+      <li><a href="#sec9">9. 曲线显示、分布拟合、PID 与滤波器设计</a></li>
+      <li><a href="#sec10">10. 多条发送、文件操作与模拟设备</a></li>
+      <li><a href="#sec11">11. 内置多芯片串口 ISP 程序下载</a></li>
+      <li><a href="#sec12">12. 主题切换、语法高亮、快捷键与配置管理</a></li>
+      <li><a href="#sec13">13. 常见问题快速排查</a></li>
+    </ul>
+  </nav>
+
+  <!-- 1. 软件概述与主界面布局详解 -->
+  <section id="sec1">
+    <h2>1. 软件概述与主界面布局详解</h2>
+    <p><strong>DragonSoar-Premium</strong> 是一款面向嵌入式研发、硬件测试、传感器标定与工业协议联调的桌面级综合调试套件。软件采用原生 C++ / Qt 无边框高分屏自适应架构，零外部命令行依赖，集成了六大独立通信通道（串口、MQTT、TCP/UDP、Modbus、HTTP、CAN）、四大信号分析与设计工具（实时波形绘图、统计分布拟合、PID 仿真调参、FIR/IIR 数字滤波器设计）、100 条快捷队列发送、流控文件传输、规则化模拟设备应答以及内置多芯片串口 ISP 烧录引擎。</p>
+
+    <h3>1.1 主界面六大功能分区</h3>
+    <p>主界面主体采用三栏水平 + 中栏上下可自由拖拽的分割器（<code>Splitter</code>）布局，用户可根据显示器分辨率任意拖动分隔条调整各面板比例。</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 19%;">界面区域</th>
+          <th style="width: 81%;">组成控件与核心功能说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>顶部标题栏</strong></td>
+          <td>支持原生 Windows 阴影、拖拽移动、贴边分屏、双击最大化/还原及四边四角缩放。右侧依次提供：<strong>授权状态胶囊</strong>（实时显示授权状态与有效期，点击弹出授权管理窗）、<strong>获取最新版</strong>（跳转发布页）、<strong>快速工具菜单</strong>（含反馈、命令帮助及内部扩展工具入口）、<strong>窗口置顶</strong>（置顶后图钉图标变为绿色高亮，快捷键 <kbd>T</kbd>）、最小化、最大化/还原、关闭按钮。</td>
+        </tr>
+        <tr>
+          <td><strong>顶部菜单栏</strong></td>
+          <td>包含 <code>系统(X)</code>（主题切换、点击水滴特效开关、模拟设备设置、导入授权、获取最新版、退出）与 <code>帮助(Y)</code>（内置用户手册、授权管理、关于 DragonSoar-Premium）。</td>
+        </tr>
+        <tr>
+          <td><strong>左侧通道与配置区</strong></td>
+          <td>最左侧为六大独立通道竖向页签栏（<strong>串行端口 / MQTT / NETWORK / Modbus / HTTP / CAN</strong>）；紧邻其右侧上部显示当前选中通道的专属配置面板，下方固定停靠<strong>程序烧录选项</strong>（供 ISP 下载复用）与<strong>功能选项</strong>（全局数据显示与编解码控制）。</td>
+        </tr>
+        <tr>
+          <td><strong>中上结果显示与分析区</strong></td>
+          <td>包含五个功能页签：<strong>数据显示</strong>（工业日志语法高亮，50 ms 批量刷屏防卡顿，最多保留 5000 行缓冲）、<strong>曲线显示</strong>（多通道实时波形绘制）、<strong>分布拟合器</strong>（6 种统计视图与 9 种概率分布拟合）、<strong>PID 调试工具</strong>（实时仿真、6 项指标与参数下发）和<strong>滤波器设计</strong>（FIR/IIR 设计、7 种分析视图、C 代码生成与系数下发）。</td>
+        </tr>
+        <tr>
+          <td><strong>中下发送与操作区</strong></td>
+          <td>包含三个操作页签：<strong>数据编辑</strong>（文本/HEX 输入与发送/清空，按钮文案随协议自动切换为“发送数据 / 发布数据 / 请求数据”）、<strong>文件操作</strong>（最大 20 MB 文件预览与流控分块发送）和<strong>程序下载</strong>（多芯片串口 ISP 固件加载与烧录进度显示）。</td>
+        </tr>
+        <tr>
+          <td><strong>右栏与底部状态栏</strong></td>
+          <td><strong>右栏（按需展开）：</strong>勾选底部“多条发送”后自动展开 <code>0 ~ 99</code> 共 100 条快捷指令面板。<br><strong>底部状态与控制栏：</strong>左侧实时显示当前通道的<strong>接收 / 发送字节计数</strong>及<strong>清零</strong>按钮；右侧依次提供<strong>模拟设备</strong>、<strong>定时发送</strong>（周期 <code>10 ~ 600000 ms/次</code>）、<strong>发送新行</strong>、<strong>多条发送</strong>开关及<strong>清除接收区</strong>按钮。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>1.2 左侧「功能选项」全局控制说明</h3>
+    <p>左侧下方的<strong>功能选项</strong>作用于当前激活的通信通道（六大通道界面一致，但各通道打开状态相互独立，收发前请确认最左侧当前选中的页签）：</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 22%;">选项名称</th>
+          <th style="width: 78%;">详细行为与使用建议</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>数据保存</strong></td>
+          <td>点击（或按 <kbd>Ctrl+S</kbd>）将当前「数据显示」区的全部文本内容以 UTF-8 编码导出为 <code>log_yyyyMMdd_HHmmss.txt</code> 日志文件。</td>
+        </tr>
+        <tr>
+          <td><strong>发送显示</strong></td>
+          <td>默认勾选。开启后每次发送的数据包会以蓝色箭头（<code>◉→</code>）同步打印在数据显示区，便于与绿色箭头（<code>◉←</code>）接收记录对照排查。</td>
+        </tr>
+        <tr>
+          <td><strong>时间显示</strong></td>
+          <td>默认勾选。在每包收发记录头部自动附加精确到毫秒的时间戳（<code>yyyy-MM-dd HH:mm:ss.zzz</code>）。</td>
+        </tr>
+        <tr>
+          <td><strong>Hex 接收 / Hex 发送</strong></td>
+          <td>勾选 <strong>Hex 接收</strong> 将原始字节流转为大写十六进制空格分隔格式显示；勾选 <strong>Hex 发送</strong> 时，编辑区仅允许 <code>0-9</code>、<code>A-F</code>（不区分大小写）及空格，若输入奇数位十六进制字符软件会自动在最高位补 <code>0</code>，含非法字符则拦截并红字提示。</td>
+        </tr>
+        <tr>
+          <td><strong>Json 格式化显示</strong></td>
+          <td>勾选后，文本接收模式下若收到的载荷为合法 JSON 字符串，软件会自动按缩进排版展开，大幅提升物联网与调试报文可读性。</td>
+        </tr>
+        <tr>
+          <td><strong>编码格式</strong></td>
+          <td>提供 <code>GBK</code>（默认）与 <code>UTF-8</code> 两种编解码器。若收到下位机中文日志显示乱码，直接在此切换即可实时生效（不影响 Hex 模式）。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 2. 首次启动与本地授权激活 -->
+  <section id="sec2">
+    <h2>2. 首次启动与本地授权激活</h2>
+    <p>软件采用纯本地离线机器码绑定授权机制（无需联网验证），依据系统唯一标识与系统盘卷序列号计算生成 32 位 SHA-256 <strong>机器码</strong>，不受网卡切换、IP 变动或 VPN 影响。正式授权文件固定存放于软件可执行文件同级目录下的 <code>license.lic</code>。</p>
+
+    <h3>2.1 试用期与正式授权机制</h3>
+    <ul>
+      <li><strong>一次性试用模式：</strong>首次运行若未检测到有效 <code>license.lic</code>，软件自动进入 <strong>60 秒试用模式</strong>（重启不重置，每秒刷新倒计时）。试用到期后，左侧配置区、底部发送区、多条发送及所有分析工具面板将被自动锁定，但<strong>数据显示区保持可读</strong>，且顶部标题栏与菜单栏的授权导入入口始终可用。</li>
+      <li><strong>正式授权巡检与时钟保护：</strong>导入正式授权后，软件每 <code>60 秒</code> 后台巡检一次有效期与系统时间完整性；若检测到授权过期或系统时钟被异常大幅回拨，将自动锁定功能并弹出授权管理提示。</li>
+      <li><strong>安全回滚机制：</strong>若已有有效正式授权，在重新导入新 <code>license.lic</code> 验证失败时，软件会自动恢复原有效授权备份，防止误操作导致掉授权。</li>
+    </ul>
+
+    <h3>2.2 激活操作步骤</h3>
+    <ol>
+      <li><strong>查看并复制机器码：</strong>点击顶部标题栏右侧的<strong>授权状态胶囊</strong>（或菜单 <code>帮助(Y) → 授权管理</code>），在弹窗中点击<strong>复制机器码</strong>并发送给管理员（DragonSoar-Admin）申请正式授权文件 <code>license.lic</code>。</li>
+      <li><strong>导入正式授权：</strong>点击授权管理窗口中的<strong>导入授权 (license.lic)</strong>，或通过菜单 <code>系统(X) → 导入授权</code> 选择获取到的文件（也可手动将 <code>license.lic</code> 放入软件所在目录后重启）。</li>
+      <li><strong>完成解锁：</strong>验证通过后弹窗提示“正式授权导入成功”及剩余有效天数，标题栏状态胶囊立即变为绿色，全部功能即时解锁。</li>
+    </ol>
+
+    <div class="callout callout-warn">
+      <strong>状态胶囊颜色速查：</strong><strong>绿色</strong>表示正式授权正常（剩余天数 &gt; 7 天）；<strong>琥珀黄</strong>表示处于试用期或正式授权剩余天数 ≤ 7 天（请及时续期）；<strong>红色</strong>表示未授权、已到期或检测到系统时钟回拨（请校准系统时间后重新导入）。
+    </div>
+  </section>
+
+  <!-- 3. 串行端口调试 -->
+  <section id="sec3">
+    <h2>3. 串行端口（Serial）调试</h2>
+    <p>串行端口模块采用独立后台工作线程执行阻塞/异步收发，彻底避免高频串口数据导致界面卡死。软件每 <code>1000 ms</code> 自动轮询系统串口列表并在展开下拉框时即时刷新，支持 USB 转串口热插拔识别，列表统一按 <code>[COMx]:设备描述</code> 格式展示。</p>
+
+    <h3>3.1 串口参数与硬件控制详解</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 22%;">参数项</th>
+          <th style="width: 32%;">可选范围 / 默认值</th>
+          <th style="width: 46%;">工程说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>端口号</strong></td>
+          <td>自动枚举 <code>COM1 ~ COM256</code></td>
+          <td>选中端口会自动同步给底部的“程序下载（ISP）”模块，无需重复选择。</td>
+        </tr>
+        <tr>
+          <td><strong>波特率</strong></td>
+          <td>预设 <code>9600 ~ 921600</code>（默认 <code>115200</code>）</td>
+          <td>下拉框支持手动输入任意非标自定义波特率（如 <code>74880</code>、<code>2000000</code>）。</td>
+        </tr>
+        <tr>
+          <td><strong>数据位 / 停止位 / 校验位</strong></td>
+          <td>数据位 <code>8/7/6/5</code>；停止位 <code>1/1.5/2</code>；校验位 <code>NONE/ODD/EVEN</code></td>
+          <td>串口打开后上述基础通信参数会自动锁定，防止误操作修改；关闭串口后恢复可编辑。</td>
+        </tr>
+        <tr>
+          <td><strong>RTS / DTR 控制</strong></td>
+          <td>独立复选框，打开后可随时切换</td>
+          <td>直接控制硬件串口的 RTS / DTR 引脚电平，可用于手动复位单片机或切换 RS-485 方向。</td>
+        </tr>
+        <tr>
+          <td><strong>断帧时间 (ms)</strong></td>
+          <td><code>0 ~ 5000 ms</code>（默认 <code>10 ms</code>）</td>
+          <td>用于合并被操作系统拆散的连续数据包：设为 <code>0</code> 时收到字节立即透传输出；设为大于 <code>0</code> 时在空闲超过设定毫秒数后合为一帧输出；单帧缓冲满 <code>64 KB</code> 时自动强制分包防内存暴涨。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>3.2 操作流程与状态反馈</h3>
+    <ol>
+      <li>在左侧切换至<strong>串行端口</strong>页签，核对端口号及串口参数，点击<strong>打开串口</strong>。</li>
+      <li>打开成功后按钮左侧 LED 指示灯变为<strong>翠绿常亮</strong>；收发通信时 LED 提供瞬态闪烁反馈：<strong>接收数据闪荧光青</strong>，<strong>发送数据闪琥珀黄</strong>。</li>
+      <li>在底部<strong>数据编辑</strong>区输入文本或十六进制字节（如 <code>AA 55 01 02</code>，勾选 Hex 发送），点击<strong>发送数据</strong>或按 <kbd>Ctrl+Enter</kbd> 发出。</li>
+    </ol>
+  </section>
+
+  <!-- 4. MQTT 调试 -->
+  <section id="sec4">
+    <h2>4. MQTT 物联网协议调试</h2>
+    <p>软件原生内置完整 MQTT 客户端协议栈，无需安装任何第三方运行库，支持 <strong>MQTT 3.1 / 3.1.1 / 5.0</strong> 三个版本及 <strong>QoS 0 / 1 / 2</strong> 完整握手流程，内置 <code>8000 ms</code> 连接超时保护与 KeepAlive 自动心跳保活机制。</p>
+
+    <h3>4.1 参数配置与收发详解</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 22%;">分组与参数</th>
+          <th style="width: 30%;">默认值 / 示例</th>
+          <th style="width: 48%;">功能说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>服务端 IP / 端口</strong></td>
+          <td><code>broker.emqx.io</code> / <code>1883</code></td>
+          <td>支持域名或 IPv4 地址，端口范围 <code>1 ~ 65535</code>。</td>
+        </tr>
+        <tr>
+          <td><strong>产品 ID / 鉴权信息 / 设备 ID</strong></td>
+          <td>对应 Username / Password / ClientID</td>
+          <td>适配阿里云、腾讯云、OneNET、EMQX 等主流物联网云平台鉴权字段；连接成功后服务端参数自动锁定。</td>
+        </tr>
+        <tr>
+          <td><strong>MQTT 版本</strong></td>
+          <td><code>MQTT 3.1 / 3.1.1(默认) / 5.0</code></td>
+          <td>按服务端 Broker 协议要求选择，常规 Broker 推荐 <code>MQTT 3.1.1</code>。</td>
+        </tr>
+        <tr>
+          <td><strong>订阅主题</strong></td>
+          <td>如 <code>test/#</code>、<code>sensor/+/temp</code></td>
+          <td>支持标准单级通配符 <code>+</code> 与多级通配符 <code>#</code>；已订阅的主题会在断线重连后<strong>自动恢复订阅</strong>，可随时点击“取消订阅”。</td>
+        </tr>
+        <tr>
+          <td><strong>发布主题 / QoS / RETAIN</strong></td>
+          <td>默认 <code>test/pubTopic</code>，<code>QOS0/1/2</code></td>
+          <td><code>QoS0</code> 最多一次、<code>QoS1</code> 至少一次、<code>QoS2</code> 恰好一次；勾选<strong>保留 (RETAIN)</strong> 后 Broker 将缓存该主题最新一条消息供后续订阅者立即获取。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>操作提示：</strong>切换至 MQTT 页签后，底部发送按钮会自动变为<strong>发布数据</strong>；连接成功后在编辑区输入负载（如 JSON 报文），按 <kbd>Ctrl+Enter</kbd> 即可发布至设定主题，收到下行推送时指示灯闪烁并在数据显示区打印主题与负载。</p>
+  </section>
+
+  <!-- 5. NETWORK 网络调试 -->
+  <section id="sec5">
+    <h2>5. NETWORK（TCP / UDP）网络调试</h2>
+    <p>在左侧切换至<strong>NETWORK</strong>页签，通过顶部<strong>网络类型</strong>下拉框可在四种工作模式间无缝切换（切换模式时自动安全关闭已有连接；本机 IP 下拉框自动枚举 <code>0.0.0.0</code> 全网卡监听、<code>127.0.0.1</code> 本地回环及本机所有活动 IPv4 地址）。</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 17%;">网络模式</th>
+          <th style="width: 31%;">核心配置参数</th>
+          <th style="width: 52%;">工作机制与操作细节</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>TCP Client</strong></td>
+          <td>远程 IP（默认 <code>127.0.0.1</code>）<br>远程端口（默认 <code>502</code>）</td>
+          <td>主动向目标服务器发起 TCP 三次握手建立长连接；支持服务端断开自动检测与状态提示，连接后即可双向透传文本或 HEX 报文。</td>
+        </tr>
+        <tr>
+          <td><strong>TCP Server</strong></td>
+          <td>本机监听 IP<br>本机端口（默认 <code>502</code>）</td>
+          <td>点击<strong>监听</strong>启动服务端并接收多路客户端接入；所有在线客户端自动显示在<strong>客户端列表</strong>中，选中指定客户端可定向发送数据，也可点击<strong>断开连接</strong>主动踢出选中客户端。</td>
+        </tr>
+        <tr>
+          <td><strong>UDP Client</strong></td>
+          <td>本地 IP / 端口（默认 <code>8080</code>）<br>远程 IP / 端口（默认 <code>8080</code>）</td>
+          <td>点击<strong>连接</strong>绑定本地 UDP 端口（用于固定源端口接收设备回包），随后向设定的远程 IP:Port 发送无连接 UDP 数据报。</td>
+        </tr>
+        <tr>
+          <td><strong>UDP Server</strong></td>
+          <td>监听地址<br>监听端口（默认 <code>6000</code>）</td>
+          <td>点击<strong>监听</strong>后，每当收到新来源的 UDP 数据报会自动登记其 <code>IP:Port</code> 到客户端列表并统计在线数；支持<strong>移除</strong>指定节点，勾选<strong>对所有客户端发送</strong>可一键向全部已登记客户端群发。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 6. Modbus 调试与 Modbus Tools -->
+  <section id="sec6">
+    <h2>6. Modbus 调试与独立 Modbus Tools</h2>
+
+    <h3>6.1 主界面快捷 Modbus 调试</h3>
+    <p>适合在主界面快速组帧、校验通信链路并直接查看原始报文与解析值：</p>
+    <ol>
+      <li><strong>选择协议与底层链路：</strong>支持 <strong>Modbus RTU</strong>（基于串口，波特率 <code>9600 ~ 256000</code> 可编辑，自动附加并校验 2 字节 CRC-16）与 <strong>Modbus TCP</strong>（默认 <code>127.0.0.1:502</code>，自动封装 6 字节 MBAP 头与自增事务 ID）。</li>
+      <li><strong>配置寄存器请求：</strong>填写从站<strong>设备 ID</strong>（支持十进制如 <code>1</code> 或十六进制如 <code>0x01</code>）、选择功能码、输入起始地址及读写个数/写入值（写入多个寄存器或线圈时，数值可用空格、逗号或分号分隔）。</li>
+      <li><strong>实时帧预览与自动解析：</strong>修改任意参数时，软件会自动勾选左侧 <strong>Hex 收发</strong>并将完整标准报文同步填入底部<strong>数据编辑</strong>区；点击<strong>读取 / 写入</strong>后，返回报文会自动校验并解析显示在“读取值”框与数据显示区（若从站返回异常功能码如 <code>0x83</code>，会自动识别并提示异常码含义）。</li>
+    </ol>
+
+    <h4>常用 Modbus 功能码速查</h4>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 14%;">功能码</th>
+          <th style="width: 28%;">名称</th>
+          <th style="width: 58%;">操作对象与典型用途</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>0x01</code></td><td>读线圈 (Read Coils)</td><td>读取可读写开关量输出状态（1 bit/个，如继电器状态）。</td></tr>
+        <tr><td><code>0x02</code></td><td>读离散输入</td><td>读取只读开关量输入状态（1 bit/个，如限位开关、光电信号）。</td></tr>
+        <tr><td><code>0x03</code></td><td>读保持寄存器</td><td>读取 16 位可读写寄存器（如设备参数、设定值、传感器校准系数）。</td></tr>
+        <tr><td><code>0x04</code></td><td>读输入寄存器</td><td>读取 16 位只读寄存器（如 ADC 采样值、实时温度/压力/位移量）。</td></tr>
+        <tr><td><code>0x05 / 0x06</code></td><td>写单个线圈 / 保持寄存器</td><td>控制单个开关量通断或修改单个 16 位参数寄存器。</td></tr>
+        <tr><td><code>0x0F / 0x10</code></td><td>写多个线圈 / 保持寄存器</td><td>一次批量写入连续多个开关量或连续多个 16 位寄存器（如 32 位浮点数）。</td></tr>
+      </tbody>
+    </table>
+
+    <h3>6.2 独立扩展窗口：Modbus Tools</h3>
+    <p>点击左侧 Modbus 页签底部的 <strong>Modbus Tools 导航 / 客户端 / 服务端</strong> 按钮，可弹出遵循 <code>Modbus-IEC 61158</code> 规范的独立专业联调窗口，覆盖 <code>0 ~ 8191</code> 完整地址空间：</p>
+    <ul>
+      <li><strong>Modbus Client（主站客户端）：</strong>支持 RTU / TCP 切换、从机地址 <code>1 ~ 247</code>、4 类寄存器（线圈、离散输入、输入寄存器、保持寄存器）单次 <code>1 ~ 10</code> 个连续读写，并额外支持保持寄存器专用的<strong>读取-写入（功能码 0x17）</strong>复合请求。按 <kbd>Shift+S</kbd> 打开扩展设置，可配置串口参数、响应超时（默认 <code>1000 ms</code>）与失败重试次数（默认 <code>3</code> 次）。</li>
+      <li><strong>Modbus Server（从站模拟器）：</strong>支持 RTU（填写 <code>COMx</code>）或 TCP（填写 <code>IP:Port</code>）启动从站；提供<strong>状态忙（返回 Busy 异常）</strong>与<strong>只监听（RTU 静默抓包不应答）</strong>开关；界面以 10 地址滑动窗口同步展示全部 4 类寄存器，切换起始地址时内部寄存器表数据持久保留不丢失，外部主站写入时界面实时高亮刷新。</li>
+      <li><strong>独立窗口快捷键：</strong><kbd>Ctrl+L</kbd> 连接/启动、<kbd>Ctrl+D</kbd> 断开/停止、<kbd>Shift+S</kbd> 扩展参数设置、<kbd>Ctrl+Q</kbd> 返回导航页。</li>
+    </ul>
+  </section>
+
+  <!-- 7. HTTP 接口调试 -->
+  <section id="sec7">
+    <h2>7. HTTP 接口调试</h2>
+    <p>面向物联网设备上云接口、本地 RESTful API 与 Webhook 联调，无需额外安装 Postman 等重型客户端：</p>
+    <ol>
+      <li><strong>配置请求：</strong>切换至左侧<strong>HTTP</strong>页签（此时底部发送按钮自动变为<strong>请求数据</strong>，并默认关闭 Hex 模式避免误编解码），选择请求方法（<code>GET / POST / PUT / HEAD / DELETE</code>），在多行 URL 框中输入完整目标地址；点击<strong>→ 转到浏览器</strong>可直接调用系统默认浏览器打开当前链接。</li>
+      <li><strong>发起会话与发送请求：</strong>点击<strong>连接</strong>启用 HTTP 会话通道，在底部<strong>数据编辑</strong>区填写请求体（如 JSON 或表单参数，<code>GET / HEAD</code> 可留空），点击<strong>请求数据</strong>或按 <kbd>Ctrl+Enter</kbd> 发送。</li>
+      <li><strong>自动识别与响应展示：</strong>发送 <code>POST / PUT / DELETE</code> 时，软件自动探测请求体特征并设置对应的 <code>Content-Type</code>（<code>application/json</code>、<code>application/x-www-form-urlencoded</code> 或 <code>text/plain</code>）；<code>HEAD</code> 请求会自动拼装 HTTP 状态码、请求耗时（ms）及全部响应头展示在数据显示区；配合左侧<strong>Json 格式化显示</strong>可自动美化 JSON 响应体。</li>
+    </ol>
+    <div class="callout callout-info">
+      <strong>说明：</strong>HTTP 请求默认超时 <code>10000 ms</code> 并自动跟随 3xx 重定向；如需请求 <code>HTTPS</code> 接口，请确保运行目录或系统路径具备匹配的 OpenSSL 动态库（<code>libssl / libcrypto</code>）。
+    </div>
+  </section>
+
+  <!-- 8. CAN / CAN FD 总线调试 -->
+  <section id="sec8">
+    <h2>8. CAN / CAN FD 总线调试</h2>
+    <p>支持经典 CAN 2.0A/B 与高速 <strong>CAN FD</strong> 总线报文收发调试。切换至左侧<strong>CAN</strong>页签时，软件默认自动开启 <strong>Hex 接收 / Hex 发送</strong>模式以贴合总线字节流调试习惯。</p>
+    <ol>
+      <li><strong>驱动与接口选择：</strong>选择本机已安装的 CAN 驱动插件与设备接口，设置仲裁段波特率（预设 <code>100000 ~ 1000000 bps</code>，默认 <code>500000</code>，支持自定义）。<strong>无实体硬件时</strong>可直接选择 <code>virtualcan</code> 驱动（自动开启“接收自发帧”，提供 <code>can0 / can1</code> 虚拟通道用于本地协议自发自收验证）。</li>
+      <li><strong>高级参数配置：</strong>点击<strong>高级设置</strong>可独立配置：<strong>回环模式（Loopback）</strong>、<strong>接收自发帧</strong>、启用 <strong>CAN FD</strong>、数据段波特率（预设 <code>500000 ~ 5000000 bps</code>，默认 <code>2000000</code>）以及错误帧过滤掩码。</li>
+      <li><strong>帧属性与 ID 过滤：</strong>输入十六进制帧 ID——标准帧支持 11 位（<code>0x000 ~ 0x7FF</code>），勾选<strong>扩展帧</strong>后支持 29 位（<code>0x00000000 ~ 0x1FFFFFFF</code>）；选择帧类型（数据帧、遥控帧 <code>RTR</code>、错误帧），按需勾选 <code>CAN FD</code> 及波特率切换标志 <code>BRS</code>。<strong>ID 过滤</strong>留空表示接收全部报文，填写一个或多个十六进制 ID（逗号/空格分隔）则仅显示匹配帧。</li>
+      <li><strong>发送前合法性校验：</strong>发送前自动检查载荷长度并拦截非法帧——经典 CAN 数据帧与 RTR 帧上限为 <strong>8 字节</strong>；CAN FD 帧禁用 RTR，且有效载荷长度必须为标准 DLC 序列（<code>0 ~ 8 / 12 / 16 / 20 / 24 / 32 / 48 / 64</code> 字节）。</li>
+    </ol>
+  </section>
+
+  <!-- 9. 曲线显示、分布拟合、PID 与滤波器设计 -->
+  <section id="sec9">
+    <h2>9. 曲线显示、分布拟合、PID 与滤波器设计</h2>
+    <p>中上结果区集成了四大高频工程分析与设计工具，全部采用原生绘制引擎，支持主题自适应、悬停十字虚线准星与浮动精确坐标框、滚轮缩放、左键拖拽平移与双击画布一键复位。</p>
+
+    <h3>9.1 实时曲线显示</h3>
+    <p>用于将串口、网络、MQTT 等通道实时上报的传感器数据或控制量直接绘制为多通道波形，方便直观观察变化趋势与瞬态抖动。</p>
+    <ul>
+      <li><strong>两种解析模式：</strong>
+        <ul>
+          <li><strong>数据协议模式（推荐）：</strong>以换行符（<code>\r\n</code> 或 <code>\n</code>）作为一帧结束，帧内多个数值用空格、中英文逗号或分号分隔（例如 <code>12.5 24.8 36.1\r\n</code> 或 <code>25.1, 25.3\r\n</code>），软件自动按列拆分为 <code>CH1, CH2, CH3...</code> 独立曲线。</li>
+          <li><strong>数据流模式：</strong>不依赖分隔符与换行符，直接将接收到的每个原始字节转为 <code>0 ~ 255</code> 无符号整数逐点绘出。</li>
+        </ul>
+      </li>
+      <li><strong>曲线样式与缓存：</strong>支持 <strong>STEM（离散散点）</strong> 与 <strong>PLOT（连续折线）</strong> 实时切换；单条曲线最多缓存 <code>20,000</code> 个历史点，自动分配 10 种高辨识度配色，右上角图例同步显示各通道最新值。</li>
+      <li><strong>交互与导出：</strong>鼠标悬停靠近曲线点时自动吸附并弹出高亮点坐标卡片（显示通道名、X、Y），在空白区域悬停则实时显示当前十字准星对应的 <code>X / Y</code> 坐标；点击右上角图例中的任意通道名称可单独隐藏/恢复该曲线；点击<strong>保存曲线</strong>可导出 <strong>PNG 图片</strong> 或带 UTF-8 BOM 的 <strong>CSV 数据表</strong>；点击<strong>清除曲线</strong>重置画布。</li>
+    </ul>
+    <div class="callout callout-info">
+      <strong>性能建议：</strong>使用曲线显示时请尽量保持单一通信通道喂数，避免多个高频通道同时向画布灌入数据导致自动创建过多曲线影响刷新流畅度。
+    </div>
+
+    <h3>9.2 分布拟合器</h3>
+    <p>分布拟合器用于对导入的历史样本或左侧通道实时采集的数值流进行<strong>概率统计建模、稳定性评估与异常野值剔除</strong>（例如评估传感器稳态噪声标准差、ADC 采样离散度、器件寿命分布或产品超差概率）。内置 <strong>6 种统计视图</strong>与 <strong>9 种概率分布模型</strong>。</p>
+
+    <h4>6 种显示视图与 9 种分布模型完整速查</h4>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 18%;">分类</th>
+          <th style="width: 24%;">内置选项</th>
+          <th style="width: 58%;">含义、适用场景与关键估计参数</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="6"><strong>显示类型<br>（6 种视图）</strong></td>
+          <td><strong>密度 (PDF)</strong>（默认）</td>
+          <td>直方图叠加概率密度曲线，直观观察数据集中区间、对称性与峰度。</td>
+        </tr>
+        <tr>
+          <td><strong>累计概率 (CDF)</strong></td>
+          <td>展示 <code>P(X ≤ x)</code> 累计分布曲线，用于快速评估处于某阈值以内的合格率。</td>
+        </tr>
+        <tr>
+          <td><strong>分位数 (逆 CDF)</strong></td>
+          <td>横轴为概率 <code>p ∈ (0, 1)</code>、纵轴为对应分位数值，用于反查如 95% / 99% 分位点。</td>
+        </tr>
+        <tr>
+          <td><strong>概率图</strong></td>
+          <td>对比经验分布散点与理论 CDF 曲线的贴合度，直观检验样本是否服从所选分布。</td>
+        </tr>
+        <tr>
+          <td><strong>生存函数</strong></td>
+          <td>展示 <code>S(x) = 1 - CDF(x) = P(X &gt; x)</code>，常用于评估超限风险与可靠性留存率。</td>
+        </tr>
+        <tr>
+          <td><strong>累计风险</strong></td>
+          <td>展示 <code>H(x) = -ln(S(x))</code>，用于可靠性工程与失效率随时间累积分析。</td>
+        </tr>
+        <tr>
+          <td rowspan="5"><strong>分布模型<br>（9 种模型）</strong></td>
+          <td><strong>正态分布</strong>（最常用）</td>
+          <td>对称钟形分布（估计均值 <code>μ</code>、标准差 <code>σ</code>），适合传感器稳态采样、ADC 噪声与量产波动。</td>
+        </tr>
+        <tr>
+          <td><strong>对数正态 / 伽马 / 威布尔</strong></td>
+          <td>要求样本严格大于 0；威布尔（<code>k, λ</code>）与伽马（<code>α, θ</code>）广泛用于寿命试验与偏态误差分析。</td>
+        </tr>
+        <tr>
+          <td><strong>指数 / 瑞利分布</strong></td>
+          <td>要求样本非负；指数分布（<code>λ</code>）适合故障间隔/响应耗时，瑞利分布（<code>σ</code>）适合二维合成误差幅值。</td>
+        </tr>
+        <tr>
+          <td><strong>均匀分布 / 广义帕累托 (GPD)</strong></td>
+          <td>均匀分布（<code>a, b</code>）适合量化误差评估；广义帕累托（<code>ξ, σ, u</code>）适合极端尾部分析。</td>
+        </tr>
+        <tr>
+          <td><strong>平滑分布 (KDE)</strong></td>
+          <td>非参数高斯核密度估计（带宽 <code>h</code>），无需预设分布假设，适合多峰或未知形态数据。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4>底部 5 个功能按钮详解</h4>
+    <ul>
+      <li><strong>数据：</strong>打开数据源管理弹窗，可自由切换“导入/粘贴的数据”或“左侧各实时通道缓存数据”，支持一键导入 <code>TXT / CSV</code> 文件、直接粘贴多列数值、开关实时采集及清空实时缓存。</li>
+      <li><strong>新建拟合：</strong>按顶部选中的分布模型对当前有效样本执行最大似然/矩估计并叠加绘制曲线（自动编号 <code>Fit1, Fit2...</code> 并分配不同颜色）。</li>
+      <li><strong>管理拟合：</strong>以表格列出全部已建拟合模型，展示分布类型、估计参数与<strong>对数似然值</strong>（越接近 0 表示拟合优度越高），支持勾选显隐或删除指定拟合。</li>
+      <li><strong>评估：</strong>选择某条拟合曲线并输入一组目标值 <code>X</code>（逗号或空格分隔），立即以表格输出各点的 <code>PDF(X)</code>、<code>CDF(X)</code>、<code>生存函数 S(X)</code> 与 <code>累计风险 H(X)</code>。</li>
+      <li><strong>排除：</strong>配置上下限过滤规则（排除小于下限或大于上限的异常野值），应用后自动基于洁净样本重算全部已有拟合曲线。</li>
+    </ul>
+
+    <div class="example-box">
+      <div class="example-title">实战实例：分析传感器室温采样波动、剔除干扰野值并评估超差概率</div>
+      <p><strong>场景说明：</strong>假设串口连续采集了 16 组温度传感器读数（理论值 <code>25.0℃</code>），其中混入了 1 个受瞬态干扰产生的异常跳变值 <code>88.5</code>。按以下 5 步完成完整分析：</p>
+      <div class="sample-data">测试数据（可直接复制粘贴试用）：<br>24.8, 25.1, 24.9, 25.0, 25.2, 24.7, 25.3, 25.0, 24.9, 25.1, 24.8, 25.2, 25.0, 24.9, 25.1, 88.5</div>
+      <ol>
+        <li><strong>第 1 步 · 导入数据：</strong>切换至顶部<strong>分布拟合器</strong>页签，点击底部<strong>数据</strong>按钮，将上方 16 个数字粘贴到弹窗文本框中，点击<strong>应用</strong>。画布随即绘制样本直方图。</li>
+        <li><strong>第 2 步 · 首次拟合（观察野值影响）：</strong>确认顶部显示类型为<strong>密度(PDF)</strong>、分布为<strong>正态分布</strong>，点击底部<strong>新建拟合</strong>。右上角图例显示 <code>Fit1-正态分布 (μ=28.97, σ=15.88)</code>——可见仅 1 个异常点 <code>88.5</code> 就把均值严重拉偏、曲线压扁。</li>
+        <li><strong>第 3 步 · 排除异常野值：</strong>点击底部<strong>排除</strong>按钮，勾选<strong>启用上下限排除过滤</strong>与<strong>排除大于</strong>，输入 <code>30</code>，点击<strong>应用并重拟合</strong>。软件自动过滤 <code>88.5</code> 并用剩余 15 个有效点重算，图例立即更新为 <code>μ=25, σ=0.169</code>，红色正态曲线精准贴合直方图。</li>
+        <li><strong>第 4 步 · 多模型对比（可选）：</strong>将顶部分布切换为<strong>平滑分布(KDE)</strong>后再次点击<strong>新建拟合</strong>，即可在同一坐标系叠加对比；点击<strong>管理拟合</strong>查看对数似然值。</li>
+        <li><strong>第 5 步 · 量化评估合格率：</strong>点击底部<strong>评估</strong>按钮，选择 <code>Fit1-正态分布</code>，输入 <code>24.5, 25.0, 25.3, 25.5</code> 并点击<strong>计算</strong>：
+          <ul>
+            <li><code>X = 25.0</code>：<code>CDF = 0.5000</code>（中心对称点）；</li>
+            <li><code>X = 25.3</code>：<code>CDF = 0.9620</code>、<code>S(X) = 0.0380</code>，说明约 <strong>96.2%</strong> 的读数不超过 25.3℃，超限概率仅 <strong>3.8%</strong>；</li>
+            <li><code>X = 25.5</code>：<code>CDF = 0.9985</code>、<code>S(X) = 0.0015</code>，说明读数落在 <code>25.0 ± 0.5℃</code> 范围内的合格率高达 <strong>99.7%</strong> 以上。</li>
+          </ul>
+        </li>
+      </ol>
+      <p style="margin-bottom:0;"><strong>保存结果：</strong>点击顶部<strong>保存曲线</strong>可保存拟合图（<code>PNG</code>）或过滤后的样本数据（<code>CSV</code>）。</p>
+    </div>
+
+    <h3 id="sec9-3">9.3 PID 调试工具</h3>
+    <p><strong>PID 调试工具</strong>内置<strong>位置式 PID 控制器（带积分抗饱和 Anti-Windup）</strong>与<strong>一阶惯性 + 纯滞后被控对象</strong>离散仿真引擎（固定步长 <code>10 ms</code>，支持 <code>1x / 2x / 5x / 10x</code> 倍速与 <code>5 ~ 600 s</code> 仿真时长）。支持实时曲线观察（红虚线设定值 <code>SP</code>、蓝实线实际值 <code>PV</code>、绿实线控制输出 <code>OUT</code>）、6 项响应品质指标自动计算、图像/CSV 导出，以及将整定好的参数按 5 种预设协议<strong>一键发送到左侧当前打开的通信通道</strong>。</p>
+
+    <h4>核心参数与 6 套内置预设速查</h4>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 18%;">参数分组</th>
+          <th style="width: 18%;">参数项</th>
+          <th style="width: 64%;">范围、含义与工程调节规律</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="3"><strong>控制器参数</strong></td>
+          <td><strong>Kp（比例）</strong></td>
+          <td>范围 <code>0.00 ~ 20.00</code>。决定纠偏力度；增大 <code>Kp</code> 响应更快、静差更小，过大则产生剧烈超调与等幅/发散振荡。</td>
+        </tr>
+        <tr>
+          <td><strong>Ki（积分）</strong></td>
+          <td>范围 <code>0.00 ~ 10.00</code>。消除稳态余差（内置输出饱和 <code>0~100%</code> 抗积分饱和保护）；过大会导致超调增大、调节变慢。</td>
+        </tr>
+        <tr>
+          <td><strong>Kd（微分）</strong></td>
+          <td>范围 <code>0.00 ~ 10.00</code>。按误差变化率“提前刹车”抑制冲过头；过大会在真实传感器噪声下引起输出抖动。</td>
+        </tr>
+        <tr>
+          <td><strong>设定值 (%)</strong></td>
+          <td><strong>SP（目标值）</strong></td>
+          <td>范围 <code>0.0 ~ 100.0%</code>（默认 <code>50.0%</code>）。<strong>仿真运行中途可直接拖动滑块动态改目标</strong>，实时验证阶跃跟踪能力。</td>
+        </tr>
+        <tr>
+          <td rowspan="3"><strong>被控对象</strong></td>
+          <td><strong>增益 K</strong></td>
+          <td>范围 <code>0.1 ~ 10.0</code>（默认 <code>1.00</code>）。对象的静态放大倍数。</td>
+        </tr>
+        <tr>
+          <td><strong>惯性 T (s)</strong></td>
+          <td>范围 <code>0.05 ~ 30.0 s</code>（默认 <code>1.00 s</code>）。电机调速类较小（<code>0.1 ~ 0.5 s</code>），电热炉/恒温箱类较大（<code>5 ~ 30 s</code>）。</td>
+        </tr>
+        <tr>
+          <td><strong>滞后 L (s)</strong></td>
+          <td>范围 <code>0.00 ~ 5.00 s</code>（默认 <code>0.20 s</code>）。执行器动作到传感器感知的纯延时时间。</td>
+        </tr>
+        <tr>
+          <td><strong>内置预设</strong></td>
+          <td><strong>6 套典型参数</strong></td>
+          <td><code>P控制 (2.0/0/0)</code>、<code>PI控制 (2.5/0.8/0)</code>、<code>PID控制 (3.0/1.0/0.5)</code>、<code>快速响应 (4.0/1.2/0.3)</code>、<code>强阻尼 (1.8/0.5/1.2)</code>、<code>积分主导 (1.2/2.5/0.1)</code>。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4>底部 6 项性能指标说明</h4>
+    <ul>
+      <li><strong>超调 (%)：</strong>实际值冲过设定目标的最大百分比（常规工程一般控制在 <code>&lt; 10% ~ 20%</code>）。</li>
+      <li><strong>上升 (s)：</strong>实际值从目标值的 <code>10%</code> 上升到 <code>90%</code> 所需时间，反映响应速度。</li>
+      <li><strong>调节(±2%) (s)：</strong>实际值进入并最终保持在目标值 <code>±2%</code> 误差带内所需的时间，反映收敛快慢。</li>
+      <li><strong>稳态误差 (%)：</strong>仿真末期实际值与设定值的残余偏差百分比。</li>
+      <li><strong>峰值 (s)：</strong>实际值首次到达最高峰值的时刻。</li>
+      <li><strong>IAE（积分绝对误差）：</strong>全过程误差绝对值的时间积分，综合衡量动态与稳态跟踪精度，越小越好。</li>
+    </ul>
+
+    <div class="example-box">
+      <div class="example-title">实战示例 1：新手 3 分钟对比 P、PI、PID 响应特性</div>
+      <ol>
+        <li><strong>保持默认对象：</strong>左侧被控对象保持 <code>K=1.00, T=1.00 s, L=0.20 s</code>，<code>SP=50.0</code>，时长 <code>20s</code>，速度可设 <code>2x</code> 或 <code>5x</code>。</li>
+        <li><strong>纯 P 控制（观察静差）：</strong>选 <strong>P 控制</strong>（<code>Kp=2.0, Ki=0, Kd=0</code>）并点 <strong>▶ 启动</strong>，蓝线爬升后停在约 <code>33%</code>，底部稳态误差约 <code>33%</code>。</li>
+        <li><strong>PI 控制（消除静差）：</strong>点 <strong>重置</strong>，选 <strong>PI 控制</strong>（<code>Kp=2.5, Ki=0.8, Kd=0</code>）启动，积分项逐步将蓝线推至 <code>50%</code> 目标线。</li>
+        <li><strong>对比快响应与强阻尼：</strong>分别运行 <strong>快速响应</strong>（<code>4.0/1.2/0.3</code>）与 <strong>强阻尼</strong>（<code>1.8/0.5/1.2</code>），直观对比超调量、上升时间与调节时间的权衡。</li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <div class="example-title">实战示例 2：温控类大惯性 + 大滞后对象整定与在线联调下发</div>
+      <ol>
+        <li><strong>配置对象：</strong>左侧设为 <code>K=1.00, T=5.00 s, L=1.00 s</code>，顶部时长设为 <code>60s</code>、速度 <code>5x</code>。直接用“快速响应”启动会因 <code>1.00 s</code> 纯滞后引发大幅振荡。</li>
+        <li><strong>按“先 P、再 I、后 D”整定：</strong>重置后先设 <code>Kp=1.50, Ki=0, Kd=0</code> 确认基础平稳；再加 <code>Ki=0.25</code> 消静差；最后加 <code>Kd=0.60</code> 压制超调。运行中途可直接拖动 <code>SP</code> 滑块（如 <code>50% → 75%</code>）验证变目标跟踪。</li>
+        <li><strong>一键下发至下位机：</strong>在软件最左侧打开串口/网络/MQTT 端口，在 PID 页签左侧底部「参数发送」中选择匹配协议并点击<strong>发送参数到通信端口</strong>（勾选底部“发送新行”会自动附带 <code>\r\n</code>）：
+          <div class="sample-data">• <code>PID:P,I,D</code> → <code>PID:4.00,1.20,0.30</code><br>• <code>JSON</code> → <code>{"kp":4.00,"ki":1.20,"kd":0.30}</code><br>• <code>JSON(+SP)</code> → <code>{"kp":4.00,"ki":1.20,"kd":0.30,"sp":50.0}</code><br>• <code>KV 键值</code> → <code>Kp=4.00,Ki=1.20,Kd=0.30</code><br>• <code>CSV 数值</code> → <code>4.00,1.20,0.30</code></div>
+        </li>
+      </ol>
+      <p style="margin-bottom:0;"><strong>画布与导出：</strong>悬停画布显示全屏十字准星及该时刻 <code>T / Y / SP / PV / OUT</code> 浮动卡片，停顿片刻弹出操作提示；顶部支持<strong>保存图片</strong>（PNG/JPG）、<strong>导出CSV</strong>（UTF-8 BOM）与<strong>复制</strong>至剪贴板。</p>
+    </div>
+
+    <h3 id="sec9-4">9.4 滤波器设计</h3>
+    <p><strong>滤波器设计</strong>模块纯原生内置数字信号处理算法引擎，参考专业滤波器设计工作流，完整支持 <strong>FIR（窗函数法）</strong> 与 <strong>IIR（Butterworth / Chebyshev I / Chebyshev II，双线性变换 + SOS 二阶节级联）</strong>。设计完成后可在 <strong>7 种分析视图</strong>间自由切换检查频域/时域与稳定性指标，支持一键生成并复制 <strong>标准 C / STM32 CMSIS-DSP</strong> 系数数组，以及通过当前通信端口以 <strong>JSON / CSV</strong> 格式在线下发给下位机。</p>
+
+    <h4>核心功能与设计参数速查</h4>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 22%;">功能分区</th>
+          <th style="width: 78%;">支持项与技术说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>6 种响应类型</strong></td>
+          <td><strong>低通 (Lowpass)</strong>、<strong>高通 (Highpass)</strong>、<strong>带通 (Bandpass)</strong>、<strong>带阻 (Bandstop)</strong>，以及 FIR 专用的<strong>微分器 (Diff)</strong> 与<strong>希尔伯特变换器 (Hilbert)</strong>（高通/带阻/微分器/希尔伯特在 FIR 下自动保证偶数阶线性相位结构）。</td>
+        </tr>
+        <tr>
+          <td><strong>FIR 窗函数全家桶</strong></td>
+          <td>内置 7 种经典窗函数：<code>Hamming (海明，旁瓣 -43 dB 均衡首选)</code>、<code>Hann (汉宁)</code>、<code>Blackman (布莱克曼，阻带衰减深)</code>、<code>Kaiser (凯撒，按 Astop 自动计算 β 系数)</code>、<code>Rectangular (矩形，主瓣最窄)</code>、<code>Bartlett (三角)</code>、<code>Flat Top (平顶，幅值测量精度高)</code>。</td>
+        </tr>
+        <tr>
+          <td><strong>IIR 三大家族</strong></td>
+          <td><code>Butterworth</code>（通带最平坦无纹波）、<code>Chebyshev I</code>（通带等波纹、过渡带更陡）、<code>Chebyshev II</code>（通带平坦、阻带等波纹）。全部经预畸变双线性变换并配对生成 <strong>二阶节 SOS 级联</strong>，高阶依然数值稳定，自动完成通带增益归一化与极点稳定性检查。</td>
+        </tr>
+        <tr>
+          <td><strong>阶数与指标</strong></td>
+          <td>支持手动指定阶数（FIR <code>1 ~ 256</code> 阶、IIR <code>1 ~ 16</code> 阶），或勾选<strong>最小阶</strong>按通带纹波 <code>Apass (dB)</code>、阻带衰减 <code>Astop (dB)</code> 及 <code>Fp / Fstop</code> 自动估算满足指标的最小阶数。</td>
+        </tr>
+        <tr>
+          <td><strong>7 种分析视图</strong></td>
+          <td><strong>幅频响应 (dB)</strong>、<strong>相频响应 (deg，自动解卷绕)</strong>、<strong>幅频 + 相频叠加</strong>、<strong>群延迟 (samples)</strong>、<strong>冲激响应 h[n]</strong>、<strong>阶跃响应 s[n]</strong>、<strong>Z 平面零极点图</strong>（蓝圈 <code>o</code> 为零点、红叉 <code>×</code> 为极点，悬停实时读取 <code>Re / Im / |z|</code>）。</td>
+        </tr>
+        <tr>
+          <td><strong>代码导出与端口下发</strong></td>
+          <td>顶部<strong>查看系数 / 复制C代码</strong>生成 <code>fir_coeffs[]</code> 或 STM32 CMSIS-DSP <code>arm_biquad_cascade_df1_f32</code> 数组（<code>{b0, b1, b2, -a1, -a2}</code>）；左侧底部<strong>参数发送</strong>支持 4 种 JSON / CSV 格式直接下发至左侧当前打开的通信端口。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <div class="example-title">设计示例一：传感器 50 Hz 工频干扰滤除（IIR 巴特沃斯低通 + 最小阶 + 串口 JSON 下发）</div>
+      <p><strong>应用场景：</strong>单片机 ADC 以 <code>1000 Hz</code> 采样率采集传感器模拟信号，有效信号频带在 <code>0 ~ 15 Hz</code> 以内，需滤除 <code>50 Hz</code> 工频干扰及高频噪声。指标要求：<code>15 Hz</code> 处通带衰减 ≤ <code>1 dB</code>，<code>50 Hz</code> 处阻带衰减 ≥ <code>40 dB</code>。</p>
+      <ol>
+        <li><strong>第 1 步 · 选择类型与方法：</strong>切换至顶部<strong>滤波器设计</strong>页签，在左侧「类型与设计方法」中将<strong>响应</strong>设为 <code>低通 (Lowpass)</code>，<strong>方法</strong>设为 <code>IIR - Butterworth</code>。</li>
+        <li><strong>第 2 步 · 设定指标与自动最小阶：</strong>在「阶数与幅值指标」中勾选<strong>最小阶</strong>，设置 <code>Apass = 1.00 dB</code>、<code>Astop = 40.0 dB</code>。</li>
+        <li><strong>第 3 步 · 输入频率并生成：</strong>在「频率设定 (Hz)」中输入 <code>采样率 Fs = 1000.0</code>、<code>Fc / Fp = 15.0</code>、<code>Fstop = 50.0</code>，点击顶部<strong>设计滤波器</strong>。软件自动估算最小阶数为 4 阶（2 个二阶节 SOS），底部状态条显示 <code>结构: 直接型 II SOS (2 节) | 阶数: 4 | 稳定: 是</code>。</li>
+        <li><strong>第 4 步 · 切换视图核验：</strong>
+          <ul>
+            <li>在默认<strong>幅频响应 (dB)</strong>视图中，将鼠标移至横轴 <code>50 Hz</code> 处，通过十字准星与浮动坐标框确认衰减已超过 <code>-40 dB</code>；</li>
+            <li>切换为<strong>零极点图</strong>，确认所有红色极点 <code>×</code> 均严格位于虚线单位圆内部（系统稳定）；</li>
+            <li>切换为<strong>阶跃响应</strong>，检查传感器突变时的建立时间与超调是否满足控制要求。</li>
+          </ul>
+        </li>
+        <li><strong>第 5 步 · 导出 C 代码或在线下发 JSON：</strong>
+          <ul>
+            <li><strong>固件集成：</strong>点击顶部<strong>复制C代码</strong>，直接将 STM32 CMSIS-DSP 二阶节数组粘贴进单片机工程；</li>
+            <li><strong>串口/网络联调：</strong>打开左侧目标通信端口，在滤波器左侧底部「参数发送」中选择格式并点击<strong>发送参数到通信端口</strong>：
+              <div class="sample-data">• <code>JSON (CMSIS系数)</code> → <code>{"type":"iir","fmt":"cmsis","fs":1000,"stages":2,"sos":[[b0,b1,b2,-a1,-a2],...]}</code><br>• <code>JSON (标准系数)</code> → <code>{"type":"iir","fmt":"std","fs":1000,"stages":2,"sos":[[b0,b1,b2,a1,a2],...]}</code><br>• <code>JSON (设计参数)</code> → <code>{"type":"iir","resp":"lp","fs":1000,"fc":15,"order":4}</code><br>• <code>CSV 系数</code> → <code>b0,b1,b2,-a1,-a2,...</code></div>
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="example-box">
+      <div class="example-title">设计示例二：提取特定频段信号的线性相位 FIR 带通滤波器</div>
+      <p><strong>应用场景：</strong>在 <code>Fs = 48000 Hz</code> 音频或振动采样中，提取 <code>1000 Hz ~ 4000 Hz</code> 频段且要求波形严格保持线性相位无畸变。</p>
+      <ol>
+        <li><strong>配置参数：</strong>响应选 <code>带通 (Bandpass)</code>，方法选 <code>FIR - 窗函数法</code>，窗函数选 <code>Hamming (海明)</code> 或 <code>Kaiser (凯撒)</code>；取消勾选“最小阶”并指定阶数为 <code>64</code>。</li>
+        <li><strong>设置频段：</strong>输入 <code>Fs = 48000.0</code>、<code>Fc / Fp = 1000.0</code>、<code>Fc2 / Fp2 = 4000.0</code>，点击<strong>设计滤波器</strong>。</li>
+        <li><strong>验证线性相位与导出：</strong>将视图切换为<strong>群延迟</strong>，可见通带内群延迟为恒定 <code>32 样点</code>（即 <code>N / 2</code>），证明无相位失真；点击<strong>查看系数</strong>可预览全部 65 个抽头系数，点击<strong>保存图片</strong>可导出高清 PNG/JPG 报告配图。</li>
+      </ol>
+    </div>
+
+    <div class="callout callout-warn">
+      <strong>下发缓冲区提示：</strong>IIR 二阶节 JSON 报文通常仅 150 ~ 350 字节，绝大多数单片机串口均可直接接收；若设计 128 阶以上高阶 FIR 滤波器，完整系数 JSON 可能达 2 ~ 3.5 KB，下发前请确认下位机接收缓冲区与 JSON 解析堆空间充足。使用 <strong>CAN / CAN FD</strong> 通道时受单帧字节上限约束，建议选择 <code>JSON (设计参数)</code> 格式。
+    </div>
+  </section>
+
+  <!-- 10. 多条发送、文件操作与模拟设备 -->
+  <section id="sec10">
+    <h2>10. 多条发送、文件操作与模拟设备</h2>
+
+    <h3>10.1 多条发送（100 条快捷队列）</h3>
+    <p>勾选底部状态栏的<strong>多条发送</strong>复选框，界面最右侧自动展开包含 <code>0 ~ 99</code> 共 100 条独立指令行的可滚动面板（退出软件时全部指令自动保存）：</p>
+    <ul>
+      <li><strong>单条即时发送：</strong>在任意行输入文本或 Hex 指令（遵循左侧全局 Hex 发送与发送新行设置），点击行末数字编号按钮即可立即发送该行。</li>
+      <li><strong>批量顺序发送：</strong>勾选目标多行的复选框，设定发送间隔（<code>10 ~ 600000 ms</code>，默认 <code>500 ms</code>，运行中修改实时生效），点击<strong>发送全部</strong>按行号顺序逐条发完一轮自动停止；发送过程中按钮切换为“停止发送”，可随时中止。</li>
+      <li><strong>列表循环发送：</strong>勾选目标行后勾选<strong>循环发送</strong>，软件将按设定间隔持续轮询发送；若端口关闭或遇到格式错误会自动停止任务。</li>
+      <li><strong>清除全部：</strong>一键停止当前发送任务、取消所有勾选并清空全部 100 条输入框内容。</li>
+    </ul>
+
+    <h3>10.2 文件操作（打开预览与流控分块发送）</h3>
+    <p>切换至中下方的<strong>文件操作</strong>页签（或按快捷键 <kbd>Ctrl+O</kbd> 直接弹框选文件）：</p>
+    <ol>
+      <li><strong>打开与安全预览：</strong>支持任意本地文本或二进制文件（单文件上限 <strong>20 MB</strong>）。打开后软件自动切换至「数据显示」区预览文件内容；超过 <code>64 KB</code> 的大文件为防止界面卡顿仅预览前 <code>64 KB</code>，实际发送时仍完整传输全部字节。</li>
+      <li><strong>流控分块传输：</strong>确认左侧当前通信通道已打开后，点击<strong>发送文件</strong>启动流控管道传输（单块 <code>256 字节</code>、在途缓冲上限 <code>512 字节</code>），进度条紧跟底层硬件实际确认发出的字节数推进。</li>
+      <li><strong>Hex 与二进制处理：</strong>若勾选了左侧 <strong>Hex 发送</strong>，纯文本文件会自动按十六进制字符串解析为字节流发送，含 <code>0x00</code> 的二进制文件则直接按原始字节流发送。传输中可随时点击<strong>停止发送</strong>中止并清空底层发送缓冲。</li>
+    </ol>
+
+    <h3>10.3 模拟设备（规则化自动应答）</h3>
+    <p>模拟设备功能在全局范围内对当前激活的通信通道生效，适合在硬件尚未就绪时模拟下位机或上位机应答逻辑：</p>
+    <ol>
+      <li><strong>配置规则：</strong>点击菜单 <code>系统(X) → 模拟设备设置</code> 打开规则管理窗口，支持新增、编辑与删除规则。每条规则可独立配置：<strong>启用状态</strong>、<strong>匹配方式</strong>（前缀匹配 / 包含匹配 / 精确匹配）、<strong>接收关键字</strong>、<strong>回复内容</strong>、<strong>HEX 模式</strong>及<strong>应答延时（0 ~ 60000 ms）</strong>。</li>
+      <li><strong>规则持久化：</strong>点击保存后规则立即生效并写入程序同级目录的 <code>ImitateDevice.json</code>（首次缺失会自动生成 <code>AT+VER</code> 与 <code>01 03 00 00</code> 两条示例规则；如需外部手动编辑，含中文时请务必保存为 UTF-8 编码）。</li>
+      <li><strong>启用与防环保护：</strong>打开通信通道后勾选底部状态栏<strong>模拟设备</strong>即可生效。软件内置 <code>300 ms</code> 同包防自发自收死循环保护，在 <code>virtualcan</code> 或串口自环测试下亦安全可控。</li>
+    </ol>
+  </section>
+
+  <!-- 11. 多芯片串口 ISP 下载 -->
+  <section id="sec11">
+    <h2>11. 内置多芯片串口 ISP 程序下载</h2>
+    <p>软件完全取消第三方命令行下载器依赖（不再调用 <code>stm32isp.exe</code>），原生内置多芯片串口 ISP 烧录协议栈，自动复用左侧「串行端口」当前选中的 COM 口。</p>
+    <ol>
+      <li><strong>配置左侧「程序烧录选项」：</strong>
+        <ul>
+          <li><strong>芯片类型：</strong>支持 <strong>STM32（串口 ISP）</strong>、<strong>8051（串口 ISP）</strong>、<strong>NXP（串口 ISP）</strong>。</li>
+          <li><strong>下载波特率：</strong>根据目标板晶振与串口能力设置（常用 <code>115200</code>，老旧板卡可降至 <code>57600</code> 或 <code>9600</code>）。</li>
+          <li><strong>擦除芯片：</strong>勾选后写入固件前先执行整片擦除。</li>
+          <li><strong>自动复位/握手 (DTR/RTS)：</strong>若开发板自带一键下载电路（RTS 高电平进 Bootloader、DTR 低电平复位时序）请勾选；若板卡无自动下载电路，请取消勾选并在点击下载后按手册手动拉高 BOOT 引脚并按复位键。</li>
+        </ul>
+      </li>
+      <li><strong>加载固件文件：</strong>切换至底部<strong>程序下载</strong>页签（或直接按快捷键 <kbd>Ctrl+L</kbd>），点击<strong>加载程序</strong>选择 <code>.hex</code> 或 <code>.bin</code> 固件。<code>.hex</code> 文件会自动校验每行校验和并按地址段展开（地址空洞自动填充 <code>0xFF</code>）；<code>.bin</code> 文件使用右侧起始地址框（STM32 默认 <code>0x08000000</code>，8051 / NXP 默认 <code>0x00000000</code>）。</li>
+      <li><strong>芯片探测与固件烧录：</strong>点击<strong>芯片信息</strong>可仅握手读取芯片 PID 与 Bootloader 版本号而不擦写 Flash；点击<strong>下载程序</strong>启动烧录（STM32 完整遵循 AN3155 8E1 协议，自动识别 <code>0x44</code> 扩展擦除与 <code>0x43</code> 经典擦除，烧录并校验完成后自动发送 Go 指令并复位运行），下方进度条达 <code>100%</code> 且数据显示区提示“程序烧录完成”即告成功。</li>
+    </ol>
+  </section>
+
+  <!-- 12. 主题切换、语法高亮、快捷键与配置管理 -->
+  <section id="sec12">
+    <h2>12. 主题切换、语法高亮、快捷键与配置管理</h2>
+
+    <h3>12.1 主题、高亮与交互特效</h3>
+    <ul>
+      <li><strong>三套全局主题：</strong>通过菜单 <code>系统(X) → 切换主题</code> 可在<strong>酷黑模式（默认）</strong>、<strong>炫白模式</strong>与<strong>浅蓝护眼模式</strong>间一键切换，主界面、曲线画布、分布拟合画布、PID 画布、滤波器画布、授权徽章与日志语法高亮全部同步联动。</li>
+      <li><strong>工业日志语法高亮：</strong>数据显示区与数据编辑区内置实时词法高亮，自动着色 C/C++ 关键字、<code>0x</code> 十六进制数、<code>IP:Port</code>、<code>COMx</code> 串口号、AT 指令、JSON 键名、时间戳及状态词（<code>OK / PASS</code> 绿、<code>WARN</code> 黄、<code>ERROR / FAIL / TIMEOUT</code> 红）；同时支持彩色前缀协议（行首以 <code>red:</code>、<code>green:</code>、<code>blue:</code>、<code>cyan:</code>、<code>yellow:</code> 开头时自动整行染色）。</li>
+      <li><strong>点击水滴特效：</strong>全局鼠标左键点击水波纹视觉反馈（默认开启，内置防抖且鼠标事件完全穿透不抢夺焦点），可在菜单 <code>系统(X) → 点击水滴特效</code> 中随时开关。</li>
+      <li><strong>全量自动配置保存：</strong>正常关闭软件时弹出退出确认提示，确认后自动递归保存窗口尺寸、主题、特效开关以及主界面与所有通信/分析模块的输入值、下拉框和勾选框状态至程序同级目录 <code>DragonSoar-Premium.ini</code>（<code>[UIState]</code> 分组），下次启动自动无缝还原。</li>
+    </ul>
+
+    <h3>12.2 全局快捷键一览</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">快捷键</th>
+          <th style="width: 76%;">对应功能（均兼容主键盘与小键盘 Enter）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><kbd>Ctrl + Enter</kbd></td><td>立即发送 / 发布 / 请求数据编辑区内容</td></tr>
+        <tr><td><kbd>Alt + Enter</kbd></td><td>触发内置命令解析器，或当编辑区含 <code>clear / CLEAR</code> 时清空收发数据并释放缓存</td></tr>
+        <tr><td><kbd>Ctrl + S</kbd></td><td>保存「数据显示」区日志为 <code>.txt</code> 文件</td></tr>
+        <tr><td><kbd>Ctrl + O</kbd></td><td>切换至「文件操作」页签并弹出文件选择框</td></tr>
+        <tr><td><kbd>Ctrl + L</kbd></td><td>切换至「程序下载」页签并弹出固件（Hex/Bin）选择框</td></tr>
+        <tr><td><kbd>T</kbd></td><td>切换窗口置顶 / 取消置顶（焦点位于文本/数值输入框打字时自动防误触）</td></tr>
+        <tr><td><kbd>Shift + W</kbd> / <kbd>Shift + B</kbd> / <kbd>Shift + L</kbd></td><td>快速切换为炫白模式 / 酷黑模式 / 浅蓝护眼模式</td></tr>
+        <tr><td><kbd>Shift + U</kbd> / <kbd>Shift + M</kbd> / <kbd>Shift + A</kbd></td><td>打开项目发布页检查更新 / 在显示区打开内置用户手册 / 查看关于与编译版本信息</td></tr>
+        <tr><td><kbd>Ctrl + Q</kbd></td><td>安全退出软件（退出前自动保存全部配置）</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 13. 常见问题快速排查 -->
+  <section id="sec13">
+    <h2>13. 常见问题快速排查</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 28%;">常见现象</th>
+          <th style="width: 72%;">原因分析与解决方法</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>接收区中文显示乱码</strong></td>
+          <td>检查左侧「功能选项」中的<strong>编码格式</strong>，在 <code>GBK</code> 与 <code>UTF-8</code> 之间切换；同时确认未误勾选 <strong>Hex 接收</strong>，或改用英文半角 ASCII 字符测试。</td>
+        </tr>
+        <tr>
+          <td><strong>发送提示“HEX 格式错误”</strong></td>
+          <td>勾选 <strong>Hex 发送</strong> 时编辑区只能包含 <code>0-9</code>、<code>A-F</code>（大小写均可）与空格，不能混入中文、<code>0x</code> 前缀或逗号等标点符号。</td>
+        </tr>
+        <tr>
+          <td><strong>定时发送或队列无法启动</strong></td>
+          <td>请先确认最左侧当前选中的通信端口已处于<strong>打开 / 连接 / 监听</strong>状态，且顶部标题栏授权状态胶囊未处于红色锁定状态。</td>
+        </tr>
+        <tr>
+          <td><strong>串口 ISP 烧录握手失败</strong></td>
+          <td>确认串口未被其他软件占用、波特率未超出晶振容差；若目标板无 DTR/RTS 自动下载电路，请取消勾选“自动复位/握手”并手动拉高 BOOT0 按复位键进入 Bootloader 后重试。</td>
+        </tr>
+        <tr>
+          <td><strong>CAN FD 发送被拦截</strong></td>
+          <td>CAN FD 协议禁止 RTR 遥控帧，且有效数据字节数必须严格等于 <code>0~8、12、16、20、24、32、48 或 64</code>，请补齐或删减字节数后重发。</td>
+        </tr>
+        <tr>
+          <td><strong>曲线显示无波形绘制</strong></td>
+          <td>在“数据协议”模式下，下位机每帧末尾必须包含换行符（<code>\r\n</code> 或 <code>\n</code>）且帧内全为纯数字；若下位机发的是非数值文本或二进制协议，请先切至“数据流”模式排查。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+</body>
+</html>
