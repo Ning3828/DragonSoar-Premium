@@ -76,7 +76,7 @@
     margin-top: 14px;
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
+    gap: 10px 18px;
     font-size: 12.5px;
     color: var(--text-muted);
   }
@@ -340,10 +340,11 @@
 
   <!-- 封面页眉 -->
   <header class="doc-header">
-    <div class="doc-badge">用户手册 · USER MANUAL</div>
+    <div class="doc-badge">用户手册 · USER MANUAL · v26.12.15</div>
     <h1 class="doc-title">DragonSoar-Premium 用户手册</h1>
-    <p class="doc-subtitle">多协议嵌入式通信调试、实时波形绘图、统计分布拟合、PID 仿真调试、数字滤波器设计与多芯片串口 ISP 烧录一体化工具</p>
+    <p class="doc-subtitle">多协议嵌入式通信调试、实时波形绘图、统计分布拟合、PID 仿真调试、数字滤波器设计、电阻计算与多芯片串口 ISP 烧录一体化工具</p>
     <div class="doc-meta">
+      <span><strong>适用版本：</strong>v26.12.15（更新日期：2026-12-15）</span>
       <span><strong>适用平台：</strong>Windows 64-bit（高分屏 DPI 自适应）</span>
       <span><strong>配置文件：</strong>DragonSoar-Premium.ini / ImitateDevice.json / license.lic</span>
       <span><strong>默认编码：</strong>GBK（支持无缝切换 UTF-8）</span>
@@ -365,15 +366,16 @@
       <li><a href="#sec9">9. 曲线显示、分布拟合、PID 与滤波器设计</a></li>
       <li><a href="#sec10">10. 多条发送、文件操作与模拟设备</a></li>
       <li><a href="#sec11">11. 内置多芯片串口 ISP 程序下载</a></li>
-      <li><a href="#sec12">12. 主题切换、语法高亮、快捷键与配置管理</a></li>
-      <li><a href="#sec13">13. 常见问题快速排查</a></li>
+      <li><a href="#sec12">12. 贴片丝印与色环电阻计算器</a></li>
+      <li><a href="#sec13">13. 日志搜索、主题高亮、快捷键与配置管理</a></li>
+      <li><a href="#sec14">14. 常见问题快速排查</a></li>
     </ul>
   </nav>
 
   <!-- 1. 软件概述与主界面布局详解 -->
   <section id="sec1">
     <h2>1. 软件概述与主界面布局详解</h2>
-    <p><strong>DragonSoar-Premium</strong> 是一款面向嵌入式研发、硬件测试、传感器标定与工业协议联调的桌面级综合调试套件。软件采用原生 C++ / Qt 无边框高分屏自适应架构，零外部命令行依赖，集成了六大独立通信通道（串口、MQTT、TCP/UDP、Modbus、HTTP、CAN）、四大信号分析与设计工具（实时波形绘图、统计分布拟合、PID 仿真调参、FIR/IIR 数字滤波器设计）、100 条快捷队列发送、流控文件传输、规则化模拟设备应答以及内置多芯片串口 ISP 烧录引擎。</p>
+    <p><strong>DragonSoar-Premium</strong> 是一款面向嵌入式研发、硬件测试、传感器标定与工业协议联调的桌面级综合调试套件。软件采用原生 C++ / Qt 无边框高分屏自适应架构，零外部命令行依赖，集成了六大独立通信通道（串口、MQTT、TCP/UDP、Modbus、HTTP、CAN）、四大信号分析与设计工具（实时波形绘图、统计分布拟合、PID 仿真调参、FIR/IIR 数字滤波器设计）、贴片丝印与色环电阻计算器、数据显示区实时搜索、100 条快捷队列发送、流控文件传输、规则化模拟设备应答以及内置多芯片串口 ISP 烧录引擎。</p>
 
     <h3>1.1 主界面六大功能分区</h3>
     <p>主界面主体采用三栏水平 + 中栏上下可自由拖拽的分割器（<code>Splitter</code>）布局，用户可根据显示器分辨率任意拖动分隔条调整各面板比例。</p>
@@ -387,7 +389,7 @@
       <tbody>
         <tr>
           <td><strong>顶部标题栏</strong></td>
-          <td>支持原生 Windows 阴影、拖拽移动、贴边分屏、双击最大化/还原及四边四角缩放。右侧依次提供：<strong>授权状态胶囊</strong>（实时显示授权状态与有效期，点击弹出授权管理窗）、<strong>获取最新版</strong>（跳转发布页）、<strong>快速工具菜单</strong>（含反馈、命令帮助及内部扩展工具入口）、<strong>窗口置顶</strong>（置顶后图钉图标变为绿色高亮，快捷键 <kbd>T</kbd>）、最小化、最大化/还原、关闭按钮。</td>
+          <td>支持原生 Windows 阴影、拖拽移动、贴边分屏、双击最大化/还原及四边四角缩放。右侧依次提供：<strong>授权状态胶囊</strong>（实时显示授权状态与有效期，点击弹出授权管理窗）、<strong>获取最新版</strong>（检查更新并跳转发布页）、<strong>快速工具菜单</strong>（含贴片丝印/色环电阻计算器、反馈与命令帮助等内置辅助工具入口）、<strong>窗口置顶</strong>（置顶后图钉图标变为绿色高亮，快捷键 <kbd>T</kbd>）、最小化、最大化/还原、关闭按钮。</td>
         </tr>
         <tr>
           <td><strong>顶部菜单栏</strong></td>
@@ -399,7 +401,7 @@
         </tr>
         <tr>
           <td><strong>中上结果显示与分析区</strong></td>
-          <td>包含五个功能页签：<strong>数据显示</strong>（工业日志语法高亮，50 ms 批量刷屏防卡顿，最多保留 5000 行缓冲）、<strong>曲线显示</strong>（多通道实时波形绘制）、<strong>分布拟合器</strong>（6 种统计视图与 9 种概率分布拟合）、<strong>PID 调试工具</strong>（实时仿真、6 项指标与参数下发）和<strong>滤波器设计</strong>（FIR/IIR 设计、7 种分析视图、C 代码生成与系数下发）。</td>
+          <td>包含五个功能页签：<strong>数据显示</strong>（工业日志语法高亮，内置可收起 <kbd>Ctrl+F</kbd> 实时搜索栏，50 ms 批量刷屏防卡顿，最多保留 5000 行缓冲）、<strong>曲线显示</strong>（多通道实时波形绘制）、<strong>分布拟合器</strong>（6 种统计视图与 9 种概率分布拟合）、<strong>PID 调试工具</strong>（实时仿真、6 项指标与参数下发）和<strong>滤波器设计</strong>（FIR/IIR 设计、7 种分析视图、C 代码生成与系数下发）。</td>
         </tr>
         <tr>
           <td><strong>中下发送与操作区</strong></td>
@@ -657,7 +659,7 @@
       <li><strong>自动识别与响应展示：</strong>发送 <code>POST / PUT / DELETE</code> 时，软件自动探测请求体特征并设置对应的 <code>Content-Type</code>（<code>application/json</code>、<code>application/x-www-form-urlencoded</code> 或 <code>text/plain</code>）；<code>HEAD</code> 请求会自动拼装 HTTP 状态码、请求耗时（ms）及全部响应头展示在数据显示区；配合左侧<strong>Json 格式化显示</strong>可自动美化 JSON 响应体。</li>
     </ol>
     <div class="callout callout-info">
-      <strong>说明：</strong>HTTP 请求默认超时 <code>10000 ms</code> 并自动跟随 3xx 重定向；如需请求 <code>HTTPS</code> 接口，请确保运行目录或系统路径具备匹配的 OpenSSL 动态库（<code>libssl / libcrypto</code>）。
+      <strong>说明：</strong>HTTP 请求默认超时 <code>10000 ms</code> 并自动跟随 3xx 重定向；发行包已内置匹配的 OpenSSL 与对应运行库（<code>libssl-1_1.dll</code>、<code>libcrypto-1_1.dll</code>、<code>msvcr100.dll</code> 等），解压后即可直接支持 <code>HTTPS</code> 接口调试与在线检查更新，请勿删除程序同级目录下的运行库文件。
     </div>
   </section>
 
@@ -996,29 +998,121 @@
     </ol>
   </section>
 
-  <!-- 12. 主题切换、语法高亮、快捷键与配置管理 -->
+  <!-- 12. 贴片丝印与色环电阻计算器 -->
   <section id="sec12">
-    <h2>12. 主题切换、语法高亮、快捷键与配置管理</h2>
+    <h2>12. 贴片丝印与色环电阻计算器</h2>
+    <p>面向硬件焊接、板级维修与元器件来料核对场景，软件内置独立的<strong>贴片丝印 / 色环电阻计算器</strong>工具，免去联网查表步骤。点击顶部标题栏右侧的<strong>快速工具菜单</strong>即可打开独立计算器窗口，关闭后自动释放内存资源，界面自动跟随主程序主题配色。</p>
 
-    <h3>12.1 主题、高亮与交互特效</h3>
+    <h3>12.1 贴片电阻丝印计算（SMD）</h3>
+    <p>支持主流贴片电阻（0402 / 0603 / 0805 / 1206 等封装）的全部标准丝印编码格式，输入丝印字符后实时换算标称阻值（自动格式化为 <code>Ω / kΩ / MΩ</code>）并提示对应编码规范与典型精度：</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 22%;">编码类型</th>
+          <th style="width: 24%;">编码规则</th>
+          <th style="width: 54%;">典型丝印示例与解析结果</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>3 位标准码（±5%）</strong></td>
+          <td>前 2 位为有效数字，第 3 位为 10 的幂次倍率</td>
+          <td><code>103</code> → <code>10 × 10³ = 10 kΩ</code>；<code>472</code> → <code>4.7 kΩ</code>；<code>100</code> → <code>10 Ω</code>；<code>000</code> / <code>0</code> → <code>0 Ω</code>（跳线电阻）。</td>
+        </tr>
+        <tr>
+          <td><strong>4 位精密码（±1%）</strong></td>
+          <td>前 3 位为有效数字，第 4 位为 10 的幂次倍率</td>
+          <td><code>1002</code> → <code>100 × 10² = 10 kΩ</code>；<code>4991</code> → <code>4.99 kΩ</code>；<code>2000</code> → <code>200 Ω</code>。</td>
+        </tr>
+        <tr>
+          <td><strong>含 R / M / K 小数点码</strong></td>
+          <td>字母表示小数点及单位位置（<code>R</code>=Ω、<code>K</code>=kΩ、<code>M</code>=MΩ）</td>
+          <td><code>4R7</code> → <code>4.7 Ω</code>；<code>R050</code> → <code>0.05 Ω</code>（50 mΩ 采样电阻）；<code>49R9</code> → <code>49.9 Ω</code>；<code>2K2</code> → <code>2.2 kΩ</code>。</td>
+        </tr>
+        <tr>
+          <td><strong>EIA-96 精密码（±1%）</strong></td>
+          <td>2 位数字代码（<code>01 ~ 96</code> 查 E96 基数表）+ 1 位倍率字母</td>
+          <td><code>01C</code> → <code>100 × 100 = 10 kΩ</code>；<code>68X</code> → <code>499 × 0.1 = 49.9 Ω</code>；<code>01Y</code> → <code>100 × 0.01 = 1 Ω</code>。<br>倍率字母速查：<code>Z=0.001</code>、<code>Y/R=0.01</code>、<code>X/S=0.1</code>、<code>A=1</code>、<code>B/H=10</code>、<code>C=100</code>、<code>D=10³</code>、<code>E=10⁴</code>、<code>F=10⁵</code>。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>12.2 色环电阻计算（4 环 / 5 环 / 6 环）</h3>
+    <p>切换至色环电阻模式后，按实物电阻环数选择 <strong>4 环（普通电阻）</strong>、<strong>5 环（精密金属膜电阻）</strong> 或 <strong>6 环（高精度低温漂电阻）</strong>，依次点选各环颜色即可实时渲染电阻外观示意图，同步输出<strong>标称阻值</strong>、<strong>允许误差及上下限阻值范围</strong>（6 环额外显示<strong>温度系数 TCR</strong>，单位 <code>ppm/℃</code>）。</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 14%;">色环颜色</th>
+          <th style="width: 14%;">有效数字</th>
+          <th style="width: 24%;">倍率（Multiplier）</th>
+          <th style="width: 24%;">允许误差（Tolerance）</th>
+          <th style="width: 24%;">温度系数（6 环 TCR）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>黑</strong></td><td>0</td><td><code>× 1 Ω</code></td><td>—</td><td><code>250 ppm/℃</code></td></tr>
+        <tr><td><strong>棕</strong></td><td>1</td><td><code>× 10 Ω</code></td><td><code>± 1%</code></td><td><code>100 ppm/℃</code></td></tr>
+        <tr><td><strong>红</strong></td><td>2</td><td><code>× 100 Ω</code></td><td><code>± 2%</code></td><td><code>50 ppm/℃</code></td></tr>
+        <tr><td><strong>橙</strong></td><td>3</td><td><code>× 1 kΩ</code></td><td>—</td><td><code>15 ppm/℃</code></td></tr>
+        <tr><td><strong>黄</strong></td><td>4</td><td><code>× 10 kΩ</code></td><td>—</td><td><code>25 ppm/℃</code></td></tr>
+        <tr><td><strong>绿</strong></td><td>5</td><td><code>× 100 kΩ</code></td><td><code>± 0.5%</code></td><td><code>20 ppm/℃</code></td></tr>
+        <tr><td><strong>蓝</strong></td><td>6</td><td><code>× 1 MΩ</code></td><td><code>± 0.25%</code></td><td><code>10 ppm/℃</code></td></tr>
+        <tr><td><strong>紫</strong></td><td>7</td><td><code>× 10 MΩ</code></td><td><code>± 0.1%</code></td><td><code>5 ppm/℃</code></td></tr>
+        <tr><td><strong>灰</strong></td><td>8</td><td><code>× 100 MΩ</code></td><td><code>± 0.05%</code></td><td><code>1 ppm/℃</code></td></tr>
+        <tr><td><strong>白</strong></td><td>9</td><td><code>× 1 GΩ</code></td><td>—</td><td>—</td></tr>
+        <tr><td><strong>金</strong></td><td>—</td><td><code>× 0.1 Ω</code></td><td><code>± 5%</code></td><td>—</td></tr>
+        <tr><td><strong>银</strong></td><td>—</td><td><code>× 0.01 Ω</code></td><td><code>± 10%</code></td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <div class="example-box">
+      <div class="example-title">快速核对示例：板级维修与元件分拣常用识读</div>
+      <ul style="margin-bottom: 0;">
+        <li><strong>0603 精密分压电阻丝印 <code>01C</code>：</strong>输入 <code>01C</code>，按 EIA-96 规则查得基数 <code>100</code>、倍率 <code>C (×100)</code>，结果为 <strong><code>10 kΩ ±1%</code></strong>。</li>
+        <li><strong>低阻值电流采样电阻丝印 <code>R100</code>：</strong>输入 <code>R100</code>，<code>R</code> 位于首位代表小数点，结果为 <strong><code>0.1 Ω (100 mΩ)</code></strong>。</li>
+        <li><strong>5 环金属膜电阻「棕-黑-黑-红-棕」：</strong>依次点选 <code>1-0-0 × 100 Ω</code>、误差 <code>±1%</code>，结果为 <strong><code>10 kΩ ±1%</code></strong>（阻值合格区间 <code>9.90 kΩ ~ 10.10 kΩ</code>）。</li>
+      </ul>
+    </div>
+
+    <div class="callout callout-info">
+      <strong>识读小贴士：</strong>实际观察直插色环电阻时，误差环（常见为金、银、棕或红）通常与前几环之间的间距略宽，应将该环置于<strong>最右侧</strong>，再从左到右依次录入各环颜色；若 4 环与 5 环读法产生歧义，可配合万用表实测阻值交叉确认。
+    </div>
+  </section>
+
+  <!-- 13. 日志搜索、主题高亮、快捷键与配置管理 -->
+  <section id="sec13">
+    <h2>13. 日志搜索、主题高亮、快捷键与配置管理</h2>
+
+    <h3>13.1 数据显示区搜索（Ctrl+F）</h3>
+    <p>「数据显示」页签顶部内置可收起搜索栏，便于在长日志与高频收发数据流中快速定位关键字、报错码或特定报文帧：</p>
+    <ul>
+      <li><strong>快捷呼出与跳转：</strong>按 <kbd>Ctrl+F</kbd> 呼出或聚焦搜索框（若显示区已有选中文本会自动填入搜索框）；按 <kbd>Enter</kbd> 或 <kbd>F3</kbd> 跳转到下一处匹配，按 <kbd>Shift+Enter</kbd> 或 <kbd>Shift+F3</kbd> 跳转到上一处匹配；按 <kbd>Esc</kbd> 或点击关闭按钮隐藏搜索栏并清除所有搜索高亮。</li>
+      <li><strong>匹配选项与高亮不冲突：</strong>支持<strong>区分大小写（<code>Aa</code>）</strong>与<strong>正则表达式（<code>.*</code>）</strong>匹配；搜索命中结果采用独立叠加高亮层渲染，不破坏原有工业日志语法着色。</li>
+      <li><strong>实时流防抖刷新：</strong>在串口、网络或 MQTT 持续高速接收新数据时，搜索栏会自动执行防抖重算，实时更新总匹配数与高亮定位，不影响收发吞吐与界面流畅度。</li>
+    </ul>
+
+    <h3>13.2 主题、高亮、交互特效与资源管理</h3>
     <ul>
       <li><strong>三套全局主题：</strong>通过菜单 <code>系统(X) → 切换主题</code> 可在<strong>酷黑模式（默认）</strong>、<strong>炫白模式</strong>与<strong>浅蓝护眼模式</strong>间一键切换，主界面、曲线画布、分布拟合画布、PID 画布、滤波器画布、授权徽章与日志语法高亮全部同步联动。</li>
       <li><strong>工业日志语法高亮：</strong>数据显示区与数据编辑区内置实时词法高亮，自动着色 C/C++ 关键字、<code>0x</code> 十六进制数、<code>IP:Port</code>、<code>COMx</code> 串口号、AT 指令、JSON 键名、时间戳及状态词（<code>OK / PASS</code> 绿、<code>WARN</code> 黄、<code>ERROR / FAIL / TIMEOUT</code> 红）；同时支持彩色前缀协议（行首以 <code>red:</code>、<code>green:</code>、<code>blue:</code>、<code>cyan:</code>、<code>yellow:</code> 开头时自动整行染色）。</li>
       <li><strong>点击水滴特效：</strong>全局鼠标左键点击水波纹视觉反馈（默认开启，内置防抖且鼠标事件完全穿透不抢夺焦点），可在菜单 <code>系统(X) → 点击水滴特效</code> 中随时开关。</li>
-      <li><strong>全量自动配置保存：</strong>正常关闭软件时弹出退出确认提示，确认后自动递归保存窗口尺寸、主题、特效开关以及主界面与所有通信/分析模块的输入值、下拉框和勾选框状态至程序同级目录 <code>DragonSoar-Premium.ini</code>（<code>[UIState]</code> 分组），下次启动自动无缝还原。</li>
+      <li><strong>高精度调度与资源回收：</strong>底层采用高精度定时器调度与固定步长补偿机制以提升高频刷新流畅度；各独立扩展子窗口采用关闭即释放策略，窗口关闭后自动停止后台任务并彻底回收内存，长时间运行稳定不卡顿。</li>
+      <li><strong>全量配置保存与 I/O 优化：</strong>正常关闭软件时弹出退出确认提示，确认后自动递归保存窗口尺寸、主题、特效开关以及主界面与所有通信/分析模块的输入值、下拉框和勾选框状态至程序同级目录 <code>DragonSoar-Premium.ini</code>（<code>[UIState]</code> 分组），下次启动自动无缝还原；高频状态变更采用节点统一落盘策略，有效降低磁盘 I/O 开销。</li>
     </ul>
 
-    <h3>12.2 全局快捷键一览</h3>
+    <h3>13.3 全局快捷键一览</h3>
     <table>
       <thead>
         <tr>
-          <th style="width: 24%;">快捷键</th>
-          <th style="width: 76%;">对应功能（均兼容主键盘与小键盘 Enter）</th>
+          <th style="width: 28%;">快捷键</th>
+          <th style="width: 72%;">对应功能（均兼容主键盘与小键盘 Enter）</th>
         </tr>
       </thead>
       <tbody>
         <tr><td><kbd>Ctrl + Enter</kbd></td><td>立即发送 / 发布 / 请求数据编辑区内容</td></tr>
         <tr><td><kbd>Alt + Enter</kbd></td><td>触发内置命令解析器，或当编辑区含 <code>clear / CLEAR</code> 时清空收发数据并释放缓存</td></tr>
+        <tr><td><kbd>Ctrl + F</kbd></td><td>在「数据显示」区呼出或聚焦搜索栏（已有选中文本时自动填入）</td></tr>
+        <tr><td><kbd>Enter</kbd> / <kbd>F3</kbd> · <kbd>Shift + Enter</kbd> / <kbd>Shift + F3</kbd></td><td>搜索栏中跳转下一处 / 上一处匹配结果（按 <kbd>Esc</kbd> 关闭搜索栏并清除高亮）</td></tr>
         <tr><td><kbd>Ctrl + S</kbd></td><td>保存「数据显示」区日志为 <code>.txt</code> 文件</td></tr>
         <tr><td><kbd>Ctrl + O</kbd></td><td>切换至「文件操作」页签并弹出文件选择框</td></tr>
         <tr><td><kbd>Ctrl + L</kbd></td><td>切换至「程序下载」页签并弹出固件（Hex/Bin）选择框</td></tr>
@@ -1030,9 +1124,9 @@
     </table>
   </section>
 
-  <!-- 13. 常见问题快速排查 -->
-  <section id="sec13">
-    <h2>13. 常见问题快速排查</h2>
+  <!-- 14. 常见问题快速排查 -->
+  <section id="sec14">
+    <h2>14. 常见问题快速排查</h2>
     <table>
       <thead>
         <tr>
@@ -1052,6 +1146,10 @@
         <tr>
           <td><strong>定时发送或队列无法启动</strong></td>
           <td>请先确认最左侧当前选中的通信端口已处于<strong>打开 / 连接 / 监听</strong>状态，且顶部标题栏授权状态胶囊未处于红色锁定状态。</td>
+        </tr>
+        <tr>
+          <td><strong>检查更新或 HTTPS 报 TLS 错误</strong></td>
+          <td>若提示 <code>TLS initialization failed</code>，请确认程序同级目录下的内置运行库（<code>libssl-1_1.dll</code>、<code>libcrypto-1_1.dll</code>、<code>msvcr100.dll</code> 等）完整存在且未被安全软件误隔离，重新解压完整发行包即可恢复。</td>
         </tr>
         <tr>
           <td><strong>串口 ISP 烧录握手失败</strong></td>
