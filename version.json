@@ -1,7 +1,7 @@
 {
-  "version": "26.12.14",
-  "date": "2026-12-14",
+  "version": "26.12.15",
+  "date": "2026-12-15",
   "url": "https://github.com/Ning3828/DragonSoar-Premium/releases/latest",
   "gitee_url": "https://gitee.com/dark_zheng_xuan_huang/serial-tools-pro",
-  "notes": "1. 新增数据显示区搜索功能（Ctrl+F 呼出，Enter/F3 下一个，Shift+Enter/Shift+F3 上一个，Esc 关闭并清除高亮）\n2. 支持区分大小写、正则表达式及实时数据防抖刷新匹配\n3. 修复部分电脑下 TLS 初始化失败导致的检查更新报错"
+  "notes": "1. 优化高精度定时器调度与界面重绘机制，提升整体操作流畅度与键盘响应速度\n2. 优化独立子窗口生命周期管理，关闭后自动清理后台任务并彻底释放内存资源\n3. 优化配置项持久化写入策略，减少高频状态变更时的磁盘 I/O 开销"
 }
