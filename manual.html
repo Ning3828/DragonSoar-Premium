@@ -218,11 +218,6 @@
     background: #fffbeb;
     border-left: 3px solid #d97706;
   }
-  .callout-internal {
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    border-left: 3px solid var(--danger);
-  }
 
   code {
     font-family: "Consolas", "Courier New", monospace;
@@ -340,11 +335,11 @@
 
   <!-- 封面页眉 -->
   <header class="doc-header">
-    <div class="doc-badge">用户手册 · USER MANUAL · v26.12.15</div>
+    <div class="doc-badge">用户手册 · USER MANUAL · v26.12.17</div>
     <h1 class="doc-title">DragonSoar-Premium 用户手册</h1>
     <p class="doc-subtitle">多协议嵌入式通信调试、实时波形绘图、统计分布拟合、PID 仿真调试、数字滤波器设计、电阻计算与多芯片串口 ISP 烧录一体化工具</p>
     <div class="doc-meta">
-      <span><strong>适用版本：</strong>v26.12.15（更新日期：2026-12-15）</span>
+      <span><strong>适用版本：</strong>v26.12.17（更新日期：2026-12-17）</span>
       <span><strong>适用平台：</strong>Windows 64-bit（高分屏 DPI 自适应）</span>
       <span><strong>配置文件：</strong>DragonSoar-Premium.ini / ImitateDevice.json / license.lic</span>
       <span><strong>默认编码：</strong>GBK（支持无缝切换 UTF-8）</span>
@@ -367,7 +362,7 @@
       <li><a href="#sec10">10. 多条发送、文件操作与模拟设备</a></li>
       <li><a href="#sec11">11. 内置多芯片串口 ISP 程序下载</a></li>
       <li><a href="#sec12">12. 贴片丝印与色环电阻计算器</a></li>
-      <li><a href="#sec13">13. 日志搜索、主题高亮、快捷键与配置管理</a></li>
+      <li><a href="#sec13">13. 日志搜索、内置命令、独立窗口与快捷键</a></li>
       <li><a href="#sec14">14. 常见问题快速排查</a></li>
     </ul>
   </nav>
@@ -375,7 +370,7 @@
   <!-- 1. 软件概述与主界面布局详解 -->
   <section id="sec1">
     <h2>1. 软件概述与主界面布局详解</h2>
-    <p><strong>DragonSoar-Premium</strong> 是一款面向嵌入式研发、硬件测试、传感器标定与工业协议联调的桌面级综合调试套件。软件采用原生 C++ / Qt 无边框高分屏自适应架构，零外部命令行依赖，集成了六大独立通信通道（串口、MQTT、TCP/UDP、Modbus、HTTP、CAN）、四大信号分析与设计工具（实时波形绘图、统计分布拟合、PID 仿真调参、FIR/IIR 数字滤波器设计）、贴片丝印与色环电阻计算器、数据显示区实时搜索、100 条快捷队列发送、流控文件传输、规则化模拟设备应答以及内置多芯片串口 ISP 烧录引擎。</p>
+    <p><strong>DragonSoar-Premium</strong> 是一款面向嵌入式研发、硬件测试、传感器标定与工业协议联调的桌面级综合调试套件。软件采用原生 C++ / Qt 无边框高分屏自适应架构，零外部命令行依赖，集成了六大独立通信通道（串口、MQTT、TCP/UDP、Modbus、HTTP、CAN）、四大信号分析与设计工具（实时波形绘图、统计分布拟合、PID 仿真调参、FIR/IIR 数字滤波器设计）、贴片丝印与色环电阻计算器、数据显示区实时搜索、支持 Tab 自动补全的内置命令解析器、100 条快捷队列发送、流控文件传输、规则化模拟设备应答以及内置多芯片串口 ISP 烧录引擎。</p>
 
     <h3>1.1 主界面六大功能分区</h3>
     <p>主界面主体采用三栏水平 + 中栏上下可自由拖拽的分割器（<code>Splitter</code>）布局，用户可根据显示器分辨率任意拖动分隔条调整各面板比例。</p>
@@ -389,11 +384,11 @@
       <tbody>
         <tr>
           <td><strong>顶部标题栏</strong></td>
-          <td>支持原生 Windows 阴影、拖拽移动、贴边分屏、双击最大化/还原及四边四角缩放。右侧依次提供：<strong>授权状态胶囊</strong>（实时显示授权状态与有效期，点击弹出授权管理窗）、<strong>获取最新版</strong>（检查更新并跳转发布页）、<strong>快速工具菜单</strong>（含贴片丝印/色环电阻计算器、反馈与命令帮助等内置辅助工具入口）、<strong>窗口置顶</strong>（置顶后图钉图标变为绿色高亮，快捷键 <kbd>T</kbd>）、最小化、最大化/还原、关闭按钮。</td>
+          <td>支持原生 Windows 阴影、拖拽移动、贴边分屏、双击最大化/还原及四边四角缩放；<strong>双击左上角 Logo 图标</strong>可在默认浏览器中快速打开官方主页。右侧依次提供：<strong>授权状态胶囊</strong>（实时显示授权状态与有效期，点击弹出授权管理窗）、<strong>获取最新版</strong>（检查更新并跳转发布页）、<strong>快速工具菜单</strong>（含反馈、命令帮助、贴片丝印/色环电阻计算器及按需通过命令解锁的专用扩展工具；所有独立扩展工具窗口均与主窗口彻底解耦并拥有独立任务栏图标）、<strong>窗口置顶</strong>（置顶后图钉图标变为绿色高亮，快捷键 <kbd>T</kbd>）、最小化、最大化/还原、关闭按钮。</td>
         </tr>
         <tr>
           <td><strong>顶部菜单栏</strong></td>
-          <td>包含 <code>系统(X)</code>（主题切换、点击水滴特效开关、模拟设备设置、导入授权、获取最新版、退出）与 <code>帮助(Y)</code>（内置用户手册、授权管理、关于 DragonSoar-Premium）。</td>
+          <td>包含 <code>系统(X)</code>（主题切换、点击水滴特效开关、模拟设备设置、导入授权、检查更新、退出）与 <code>帮助(Y)</code>（内置用户手册、授权管理、关于 DragonSoar-Premium）。</td>
         </tr>
         <tr>
           <td><strong>左侧通道与配置区</strong></td>
@@ -405,7 +400,7 @@
         </tr>
         <tr>
           <td><strong>中下发送与操作区</strong></td>
-          <td>包含三个操作页签：<strong>数据编辑</strong>（文本/HEX 输入与发送/清空，按钮文案随协议自动切换为“发送数据 / 发布数据 / 请求数据”）、<strong>文件操作</strong>（最大 20 MB 文件预览与流控分块发送）和<strong>程序下载</strong>（多芯片串口 ISP 固件加载与烧录进度显示）。</td>
+          <td>包含三个操作页签：<strong>数据编辑</strong>（文本/HEX 输入、内置命令输入与发送/清空，按钮文案随协议自动切换为“发送数据 / 发布数据 / 请求数据”）、<strong>文件操作</strong>（最大 20 MB 文件预览与流控分块发送）和<strong>程序下载</strong>（多芯片串口 ISP 固件加载与烧录进度显示）。</td>
         </tr>
         <tr>
           <td><strong>右栏与底部状态栏</strong></td>
@@ -1001,7 +996,7 @@
   <!-- 12. 贴片丝印与色环电阻计算器 -->
   <section id="sec12">
     <h2>12. 贴片丝印与色环电阻计算器</h2>
-    <p>面向硬件焊接、板级维修与元器件来料核对场景，软件内置独立的<strong>贴片丝印 / 色环电阻计算器</strong>工具，免去联网查表步骤。点击顶部标题栏右侧的<strong>快速工具菜单</strong>即可打开独立计算器窗口，关闭后自动释放内存资源，界面自动跟随主程序主题配色。</p>
+    <p>面向硬件焊接、板级维修与元器件来料核对场景，软件内置独立的<strong>贴片丝印 / 色环电阻计算器</strong>工具，免去联网查表步骤。点击顶部标题栏右侧的<strong>快速工具菜单 → 电阻计算器(K)</strong>即可打开。该窗口与主窗口完全解耦并拥有独立任务栏图标，最小化或关闭主窗口不影响继续使用，关闭后自动释放内存资源。</p>
 
     <h3>12.1 贴片电阻丝印计算（SMD）</h3>
     <p>支持主流贴片电阻（0402 / 0603 / 0805 / 1206 等封装）的全部标准丝印编码格式，输入丝印字符后实时换算标称阻值（自动格式化为 <code>Ω / kΩ / MΩ</code>）并提示对应编码规范与典型精度：</p>
@@ -1079,9 +1074,9 @@
     </div>
   </section>
 
-  <!-- 13. 日志搜索、主题高亮、快捷键与配置管理 -->
+  <!-- 13. 日志搜索、内置命令、独立窗口与快捷键 -->
   <section id="sec13">
-    <h2>13. 日志搜索、主题高亮、快捷键与配置管理</h2>
+    <h2>13. 日志搜索、内置命令、独立窗口与快捷键</h2>
 
     <h3>13.1 数据显示区搜索（Ctrl+F）</h3>
     <p>「数据显示」页签顶部内置可收起搜索栏，便于在长日志与高频收发数据流中快速定位关键字、报错码或特定报文帧：</p>
@@ -1091,26 +1086,57 @@
       <li><strong>实时流防抖刷新：</strong>在串口、网络或 MQTT 持续高速接收新数据时，搜索栏会自动执行防抖重算，实时更新总匹配数与高亮定位，不影响收发吞吐与界面流畅度。</li>
     </ul>
 
-    <h3>13.2 主题、高亮、交互特效与资源管理</h3>
+    <h3>13.2 内置命令解析器与专用扩展工具</h3>
+    <p>软件在底部「数据编辑」区内置了交互式命令解析器，统一采用 <code>dr -指令</code> 格式（与普通待发通信数据彻底隔离），支持快捷前缀填入、<kbd>Tab</kbd> 自动补全与大小写自适应：</p>
     <ul>
-      <li><strong>三套全局主题：</strong>通过菜单 <code>系统(X) → 切换主题</code> 可在<strong>酷黑模式（默认）</strong>、<strong>炫白模式</strong>与<strong>浅蓝护眼模式</strong>间一键切换，主界面、曲线画布、分布拟合画布、PID 画布、滤波器画布、授权徽章与日志语法高亮全部同步联动。</li>
-      <li><strong>工业日志语法高亮：</strong>数据显示区与数据编辑区内置实时词法高亮，自动着色 C/C++ 关键字、<code>0x</code> 十六进制数、<code>IP:Port</code>、<code>COMx</code> 串口号、AT 指令、JSON 键名、时间戳及状态词（<code>OK / PASS</code> 绿、<code>WARN</code> 黄、<code>ERROR / FAIL / TIMEOUT</code> 红）；同时支持彩色前缀协议（行首以 <code>red:</code>、<code>green:</code>、<code>blue:</code>、<code>cyan:</code>、<code>yellow:</code> 开头时自动整行染色）。</li>
-      <li><strong>点击水滴特效：</strong>全局鼠标左键点击水波纹视觉反馈（默认开启，内置防抖且鼠标事件完全穿透不抢夺焦点），可在菜单 <code>系统(X) → 点击水滴特效</code> 中随时开关。</li>
-      <li><strong>高精度调度与资源回收：</strong>底层采用高精度定时器调度与固定步长补偿机制以提升高频刷新流畅度；各独立扩展子窗口采用关闭即释放策略，窗口关闭后自动停止后台任务并彻底回收内存，长时间运行稳定不卡顿。</li>
-      <li><strong>全量配置保存与 I/O 优化：</strong>正常关闭软件时弹出退出确认提示，确认后自动递归保存窗口尺寸、主题、特效开关以及主界面与所有通信/分析模块的输入值、下拉框和勾选框状态至程序同级目录 <code>DragonSoar-Premium.ini</code>（<code>[UIState]</code> 分组），下次启动自动无缝还原；高频状态变更采用节点统一落盘策略，有效降低磁盘 I/O 开销。</li>
+      <li><strong>快捷输入前缀：</strong>在「数据编辑」框中输入三个顿号或逗号（<code>、、、</code> / <code>,,,</code> / <code>，，，</code>，不区分中英文），直接按回车键（主键盘 <code>Return</code> 或小键盘 <code>Enter</code> 均可），编辑区会自动填入 <code>dr -</code> 并将光标移至末尾。</li>
+      <li><strong>Tab 自动补全：</strong>输入命令前缀（如 <code>dr</code> 或 <code>dr -d</code>）后按 <kbd>Tab</kbd> 键自动补全并规范化为小写；命中多个候选命令时，连续按 <kbd>Tab</kbd> 可在候选列表间循环切换；输入普通待发数据时不拦截 <kbd>Tab</kbd>。</li>
+      <li><strong>大小写自动归一与容错提醒：</strong>所有命令均支持大小写及大小写混用（例如 <code>DR -HeLp</code>），执行时会自动识别并转成小写；若格式有误（如缺少空格或 <code>-</code>）或指令未知，会在「数据显示」区打印具体修正提醒。</li>
+      <li><strong>全键盘触发执行：</strong>输完命令后按任意 <kbd>Alt + Enter</kbd>（兼容左右 <code>Alt</code> 及主键盘 <code>Return</code> / 小键盘 <code>Enter</code>）即可触发执行。</li>
     </ul>
 
-    <h3>13.3 全局快捷键一览</h3>
     <table>
       <thead>
         <tr>
-          <th style="width: 28%;">快捷键</th>
-          <th style="width: 72%;">对应功能（均兼容主键盘与小键盘 Enter）</th>
+          <th style="width: 24%;">命令</th>
+          <th style="width: 76%;">功能说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>dr -help</code></td><td>在「数据显示」区打印全部可用命令列表（与右上角工具菜单【命令帮助(O)】效果一致）。</td></tr>
+        <tr><td><code>dr -web</code></td><td>在默认浏览器中打开官方主页（也可直接双击窗口左上角 Logo 图标快速访问）。</td></tr>
+        <tr><td><code>dr -linearity</code></td><td>解锁右上角菜单项并打开<strong>位移传感器线性度校验</strong>独立工具窗口。</td></tr>
+        <tr><td><code>dr -resistor</code></td><td>解锁右上角菜单项并打开<strong>精密电阻组合计算器</strong>独立工具窗口。</td></tr>
+        <tr><td><code>dr -dmqr</code></td><td>解锁右上角菜单项并打开<strong>二维码高清重绘</strong>独立工具窗口。</td></tr>
+        <tr><td><code>clear</code></td><td>「数据编辑」区包含 <code>clear</code>（不区分大小写）时按 <kbd>Alt + Enter</kbd>，清空收发数据显示并释放缓存。</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-info">
+      <strong>说明：</strong>上述扩展工具并非不开放，而是面向特定工程场景、专用性较强且日常通用性较低，因此默认在右上角快速工具菜单中置灰，通过对应命令按需触发即可解锁使用。
+    </div>
+
+    <h3>13.3 独立窗口架构、主题高亮与配置管理</h3>
+    <ul>
+      <li><strong>独立扩展工具窗口架构：</strong>所有独立扩展工具窗口均与主窗口彻底解耦，各自拥有独立的 Windows 任务栏图标，可自由切换前后层级与独立最小化；即便先关闭主窗口，已打开的扩展工具窗口仍可继续正常使用，直至所有窗口全部关闭后进程自动干净退出。各扩展窗口统一采用安全指针与关闭即释放策略，主窗口关闭时自动停止后台刷屏定时任务，避免后台资源空转。</li>
+      <li><strong>三套全局主题：</strong>通过菜单 <code>系统(X) → 切换主题</code> 可在<strong>酷黑模式（默认）</strong>、<strong>炫白模式</strong>与<strong>浅蓝护眼模式</strong>间一键切换，主界面、曲线画布、分布拟合画布、PID 画布、滤波器画布、授权徽章与日志语法高亮全部同步联动。</li>
+      <li><strong>工业日志语法高亮：</strong>数据显示区与数据编辑区内置实时词法高亮，自动着色 C/C++ 关键字、<code>0x</code> 十六进制数、<code>IP:Port</code>、<code>COMx</code> 串口号、AT 指令、JSON 键名、时间戳及状态词（<code>OK / PASS</code> 绿、<code>WARN</code> 黄、<code>ERROR / FAIL / TIMEOUT</code> 红）；同时支持彩色前缀协议（行首以 <code>red:</code>、<code>green:</code>、<code>blue:</code>、<code>cyan:</code>、<code>yellow:</code> 开头时自动整行染色）。</li>
+      <li><strong>点击水滴特效：</strong>全局鼠标左键点击水波纹视觉反馈（默认开启，内置防抖且鼠标事件完全穿透不抢夺焦点），可在菜单 <code>系统(X) → 点击水滴特效</code> 中随时开关。</li>
+      <li><strong>高精度调度与配置持久化：</strong>底层采用高精度定时器调度与固定步长补偿提升高频刷新流畅度；正常关闭主窗口时弹出退出确认提示，确认后自动保存窗口尺寸、主题、特效开关以及各模块配置至程序同级目录 <code>DragonSoar-Premium.ini</code>，高频状态变更采用防抖/节点统一落盘策略，有效降低磁盘 I/O 开销。</li>
+    </ul>
+
+    <h3>13.4 全局快捷键一览</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 30%;">快捷键</th>
+          <th style="width: 70%;">对应功能（均兼容左右修饰键及主键盘 Return / 小键盘 Enter）</th>
         </tr>
       </thead>
       <tbody>
         <tr><td><kbd>Ctrl + Enter</kbd></td><td>立即发送 / 发布 / 请求数据编辑区内容</td></tr>
-        <tr><td><kbd>Alt + Enter</kbd></td><td>触发内置命令解析器，或当编辑区含 <code>clear / CLEAR</code> 时清空收发数据并释放缓存</td></tr>
+        <tr><td><kbd>Alt + Enter</kbd></td><td>触发内置命令解析器（<code>dr -指令</code>），或当编辑区含 <code>clear</code> 时清空收发数据并释放缓存</td></tr>
+        <tr><td><kbd>Tab</kbd></td><td>在「数据编辑」区输入命令前缀时触发自动补全与多候选循环切换</td></tr>
         <tr><td><kbd>Ctrl + F</kbd></td><td>在「数据显示」区呼出或聚焦搜索栏（已有选中文本时自动填入）</td></tr>
         <tr><td><kbd>Enter</kbd> / <kbd>F3</kbd> · <kbd>Shift + Enter</kbd> / <kbd>Shift + F3</kbd></td><td>搜索栏中跳转下一处 / 上一处匹配结果（按 <kbd>Esc</kbd> 关闭搜索栏并清除高亮）</td></tr>
         <tr><td><kbd>Ctrl + S</kbd></td><td>保存「数据显示」区日志为 <code>.txt</code> 文件</td></tr>
@@ -1118,8 +1144,8 @@
         <tr><td><kbd>Ctrl + L</kbd></td><td>切换至「程序下载」页签并弹出固件（Hex/Bin）选择框</td></tr>
         <tr><td><kbd>T</kbd></td><td>切换窗口置顶 / 取消置顶（焦点位于文本/数值输入框打字时自动防误触）</td></tr>
         <tr><td><kbd>Shift + W</kbd> / <kbd>Shift + B</kbd> / <kbd>Shift + L</kbd></td><td>快速切换为炫白模式 / 酷黑模式 / 浅蓝护眼模式</td></tr>
-        <tr><td><kbd>Shift + U</kbd> / <kbd>Shift + M</kbd> / <kbd>Shift + A</kbd></td><td>打开项目发布页检查更新 / 在显示区打开内置用户手册 / 查看关于与编译版本信息</td></tr>
-        <tr><td><kbd>Ctrl + Q</kbd></td><td>安全退出软件（退出前自动保存全部配置）</td></tr>
+        <tr><td><kbd>Shift + U</kbd> / <kbd>Shift + M</kbd> / <kbd>Shift + A</kbd></td><td>检查更新 / 在显示区打开内置用户手册 / 查看关于与编译版本信息</td></tr>
+        <tr><td><kbd>Ctrl + Q</kbd></td><td>安全退出主窗口（退出前自动保存全部配置）</td></tr>
       </tbody>
     </table>
   </section>
