@@ -4,10 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DragonSoar-Premium | 嵌入式多协议通信与硬件综合调试套件</title>
+  <script>
+    (function () {
+      function getAutoTheme() {
+        var sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var hour = new Date().getHours();
+        var isNight = (hour >= 19 || hour < 7);
+        return (sysDark || isNight) ? "dark" : "light";
+      }
+      try {
+        var manual = sessionStorage.getItem("dragonsoar-theme-manual");
+        document.documentElement.setAttribute("data-theme", manual || getAutoTheme());
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", getAutoTheme());
+      }
+    })();
+  </script>
   <style>
     :root {
       --bg: #ffffff;
       --bg-subtle: #fafafa;
+      --header-bg: rgba(255, 255, 255, 0.94);
       --border: #e5e7eb;
       --border-strong: #d1d5db;
       --text: #111827;
@@ -15,8 +32,29 @@
       --muted: #6b7280;
       --link: #0078d4;
       --btn-bg: #111827;
+      --btn-text: #ffffff;
       --btn-hover: #27272a;
       --code-bg: #f3f4f6;
+      --modal-overlay: rgba(17, 24, 39, 0.45);
+      --modal-shadow: 0 16px 40px rgba(17, 24, 39, 0.16);
+    }
+
+    [data-theme="dark"] {
+      --bg: #111317;
+      --bg-subtle: #171a21;
+      --header-bg: rgba(17, 19, 23, 0.92);
+      --border: #262b36;
+      --border-strong: #374151;
+      --text: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --muted: #6b7280;
+      --link: #60a5fa;
+      --btn-bg: #f3f4f6;
+      --btn-text: #111827;
+      --btn-hover: #ffffff;
+      --code-bg: #1f242e;
+      --modal-overlay: rgba(0, 0, 0, 0.65);
+      --modal-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
     }
 
     * { box-sizing: border-box; }
@@ -28,6 +66,7 @@
       color: var(--text);
       line-height: 1.68;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
     a { color: var(--link); text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -43,7 +82,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.94);
+      background: var(--header-bg);
       border-bottom: 1px solid var(--border);
     }
     .nav {
@@ -67,13 +106,14 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
     }
     .nav-links {
       display: flex;
       align-items: center;
       gap: 20px;
       font-size: 0.88rem;
+      margin-right: 4px;
     }
     .nav-links a {
       color: var(--text-secondary);
@@ -83,8 +123,14 @@
       text-decoration: none;
     }
 
-    .btn-group-nav {
-      padding: 5px 12px;
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-group-nav,
+    .btn-theme-nav {
+      height: 32px;
       border-radius: 6px;
       background: var(--bg);
       color: var(--text);
@@ -94,22 +140,37 @@
       cursor: pointer;
       font-family: inherit;
       white-space: nowrap;
-      transition: background-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-    .btn-group-nav:hover {
+    .btn-group-nav {
+      padding: 0 12px;
+    }
+    .btn-theme-nav {
+      width: 32px;
+      padding: 0;
+      color: var(--text-secondary);
+    }
+    .btn-group-nav:hover,
+    .btn-theme-nav:hover {
       background: var(--bg-subtle);
+      color: var(--text);
     }
+    .btn-theme-nav svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+    .icon-sun { display: none; }
+    [data-theme="dark"] .icon-moon { display: none; }
+    [data-theme="dark"] .icon-sun { display: block; }
 
     /* 首屏 */
     .hero {
       padding: 64px 0 56px;
       text-align: center;
-    }
-    .version-line {
-      font-family: Consolas, "SF Mono", monospace;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 14px;
     }
     .hero h1 {
       font-size: 2.35rem;
@@ -150,7 +211,7 @@
     }
     .btn-primary {
       background: var(--btn-bg);
-      color: #ffffff;
+      color: var(--btn-text);
     }
     .btn-primary:hover {
       background: var(--btn-hover);
@@ -171,9 +232,9 @@
       color: var(--muted);
     }
 
-    /* 多图画廊（去假窗框，保留纯线条与下划线切换） */
+    /* 多图画廊 */
     .gallery-section {
-      margin: 40px auto 0;
+      margin: 36px auto 0;
       display: none;
     }
     .gallery-section.visible {
@@ -209,6 +270,8 @@
       border-bottom-color: var(--text);
     }
     .preview-frame {
+      max-width: 780px;
+      margin: 0 auto;
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
@@ -217,7 +280,8 @@
     .preview-frame img {
       display: block;
       width: 100%;
-      height: auto;
+      max-height: 520px;
+      object-fit: contain;
     }
 
     /* 通用区块 */
@@ -244,7 +308,7 @@
       font-size: 0.94rem;
     }
 
-    /* 通信协议：细线拼合网格，无多余装饰 */
+    /* 通信协议：细线拼合网格 */
     .spec-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -346,7 +410,7 @@
       padding: 14px 18px;
       border: 1px solid var(--border);
       border-radius: 6px;
-      background: var(--bg-subtle);
+      background: var(--bg);
       font-size: 0.86rem;
       color: var(--text-secondary);
       display: flex;
@@ -371,7 +435,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(17, 24, 39, 0.45);
+      background: var(--modal-overlay);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -387,7 +451,7 @@
       padding: 24px 22px;
       text-align: center;
       position: relative;
-      box-shadow: 0 16px 40px rgba(17, 24, 39, 0.16);
+      box-shadow: var(--modal-shadow);
     }
     .modal-close {
       position: absolute;
@@ -442,7 +506,7 @@
     }
     .copy-btn {
       background: var(--btn-bg);
-      color: #ffffff;
+      color: var(--btn-text);
       border: none;
       border-radius: 5px;
       padding: 5px 12px;
@@ -501,16 +565,33 @@
           <a href="manual.html" target="_blank">用户手册</a>
           <a id="nav-gitee" href="#" target="_blank">Gitee</a>
         </div>
-        <button class="btn-group-nav" onclick="openGroupModal()">
-          <span id="nav-group-text">交流群</span>
-        </button>
+        <div class="nav-actions">
+          <button class="btn-group-nav" onclick="openGroupModal()">
+            <span id="nav-group-text">交流群</span>
+          </button>
+          <button class="btn-theme-nav" id="theme-toggle" onclick="toggleTheme()" title="切换白天 / 夜间模式" aria-label="切换白天或夜间模式">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
   <main>
     <div class="container hero">
-      <div class="version-line" id="version-badge">Windows 64-bit 原生 C++ / Qt · 高分屏 DPI 自适应 · 绿色免安装</div>
       <h1>嵌入式多协议通信与硬件综合调试套件</h1>
       <p class="lead">在一个轻量桌面客户端内完成六大通信协议收发、实时波形绘图、分布拟合、PID 仿真、数字滤波器设计与多芯片串口 ISP 烧录。</p>
 
@@ -729,7 +810,6 @@
 
     const repoUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}`;
     const downloadBtn = document.getElementById("download-btn");
-    const versionBadge = document.getElementById("version-badge");
     const releaseMeta = document.getElementById("release-meta");
 
     document.getElementById("gitee-btn").href = GITEE_URL;
@@ -740,6 +820,39 @@
     document.getElementById("nav-group-text").textContent = `交流群 ${GROUP_NUMBER}`;
     document.getElementById("modal-group-title").textContent = GROUP_TITLE;
     document.getElementById("modal-group-number").textContent = `群号：${GROUP_NUMBER}`;
+
+    // 白天 / 夜间模式（自动跟随系统 + 19:00~07:00 自动夜间，支持手动临时切换）
+    function getAutoTheme() {
+      const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const hour = new Date().getHours();
+      const isNight = (hour >= 19 || hour < 7);
+      return (sysDark || isNight) ? "dark" : "light";
+    }
+
+    function applyAutoThemeIfNotManual() {
+      try {
+        if (!sessionStorage.getItem("dragonsoar-theme-manual")) {
+          document.documentElement.setAttribute("data-theme", getAutoTheme());
+        }
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try {
+        sessionStorage.setItem("dragonsoar-theme-manual", next);
+      } catch (e) {}
+    }
+
+    if (window.matchMedia) {
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      if (mq.addEventListener) {
+        mq.addEventListener("change", applyAutoThemeIfNotManual);
+      }
+    }
+    setInterval(applyAutoThemeIfNotManual, 60000);
 
     // 多图切换画廊
     const gallerySection = document.getElementById("gallery-section");
@@ -795,9 +908,6 @@
     fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/releases/latest`)
       .then(res => res.ok ? res.json() : Promise.reject())
       .then(data => {
-        if (data.tag_name) {
-          versionBadge.textContent = `${data.tag_name} · Windows 64-bit 原生 C++ / Qt · 高分屏 DPI 自适应`;
-        }
         if (data.assets && data.assets.length > 0) {
           const asset = data.assets[0];
           const sizeMB = (asset.size / (1024 * 1024)).toFixed(1);
