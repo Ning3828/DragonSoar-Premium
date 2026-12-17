@@ -7,24 +7,16 @@
   <style>
     :root {
       --bg: #ffffff;
-      --bg-subtle: #f7f8fa;
-      --surface: #ffffff;
+      --bg-subtle: #fafafa;
       --border: #e5e7eb;
       --border-strong: #d1d5db;
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --muted: #64748b;
-      --primary-btn: #111827;
-      --primary-btn-hover: #1f2937;
-      --accent: #059669;
-      --accent-soft: #ecfdf5;
-      --accent-border: #a7f3d0;
-      --code-bg: #f1f5f9;
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
-      --shadow-window: 0 24px 60px -16px rgba(15, 23, 42, 0.14), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
-      --radius-md: 12px;
-      --radius-lg: 16px;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --muted: #6b7280;
+      --link: #0078d4;
+      --btn-bg: #111827;
+      --btn-hover: #27272a;
+      --code-bg: #f3f4f6;
     }
 
     * { box-sizing: border-box; }
@@ -34,58 +26,40 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.68;
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
     }
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--link); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
     .container {
-      max-width: 1120px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 0 28px;
+      padding: 0 24px;
     }
 
     /* 顶部导航 */
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--border);
     }
     .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 64px;
+      height: 58px;
     }
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
       color: var(--text);
+      letter-spacing: -0.01em;
     }
     .brand:hover { text-decoration: none; }
-    .brand-mark {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      background: var(--primary-btn);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--shadow-xs);
-    }
-    .brand-mark svg { width: 15px; height: 15px; }
-    .brand-suffix {
+    .brand span {
       color: var(--muted);
       font-weight: 500;
     }
@@ -93,18 +67,16 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
-      font-size: 0.9rem;
+      gap: 20px;
+      font-size: 0.88rem;
     }
     .nav-links a {
       color: var(--text-secondary);
-      font-weight: 500;
-      transition: color 0.15s ease;
     }
     .nav-links a:hover {
       color: var(--text);
@@ -112,506 +84,286 @@
     }
 
     .btn-group-nav {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--surface);
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: var(--bg);
       color: var(--text);
       font-size: 0.84rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
       cursor: pointer;
-      box-shadow: var(--shadow-xs);
-      transition: all 0.16s ease;
       font-family: inherit;
       white-space: nowrap;
+      transition: background-color 0.15s ease;
     }
     .btn-group-nav:hover {
       background: var(--bg-subtle);
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
-      flex-shrink: 0;
     }
 
-    /* 首屏 Hero */
-    .hero-wrap {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(65% 45% at 50% 0%, rgba(16, 185, 129, 0.08) 0%, rgba(255, 255, 255, 0) 100%),
-        linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-wrap::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
-      background-size: 24px 24px;
-      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 68%);
-      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 68%);
-      pointer-events: none;
-    }
-
+    /* 首屏 */
     .hero {
-      position: relative;
-      padding: 76px 0 68px;
+      padding: 64px 0 56px;
       text-align: center;
     }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-xs);
-      color: var(--text-secondary);
-      font-size: 0.83rem;
-      font-weight: 500;
-      margin-bottom: 22px;
+    .version-line {
+      font-family: Consolas, "SF Mono", monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
     }
-    .pill strong {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
     .hero h1 {
-      font-size: 2.95rem;
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.18;
-      margin: 0 auto 18px;
-      max-width: 820px;
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin: 0 auto 14px;
+      max-width: 720px;
       color: var(--text);
     }
     .hero p.lead {
-      font-size: 1.08rem;
+      font-size: 1rem;
       color: var(--text-secondary);
-      max-width: 680px;
-      margin: 0 auto 30px;
-      line-height: 1.75;
+      max-width: 640px;
+      margin: 0 auto 28px;
     }
 
     .actions {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 24px;
-      border-radius: 10px;
+      padding: 10px 20px;
+      border-radius: 6px;
       font-weight: 600;
-      font-size: 0.94rem;
-      transition: all 0.16s ease;
+      font-size: 0.9rem;
       cursor: pointer;
       border: 1px solid transparent;
       font-family: inherit;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
     .btn-primary {
-      background: var(--primary-btn);
+      background: var(--btn-bg);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
     }
     .btn-primary:hover {
-      background: var(--primary-btn-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.2);
+      background: var(--btn-hover);
       text-decoration: none;
     }
     .btn-secondary {
-      background: var(--surface);
+      background: var(--bg);
       color: var(--text);
-      border-color: var(--border);
-      box-shadow: var(--shadow-xs);
+      border-color: var(--border-strong);
     }
     .btn-secondary:hover {
       background: var(--bg-subtle);
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
       text-decoration: none;
     }
 
     .release-meta {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-bottom: 28px;
     }
 
-    /* 核心规格指标带 */
-    .metrics-bar {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px 24px;
-      padding: 12px 24px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: var(--shadow-xs);
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-    .metric-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .metric-item strong {
-      color: var(--text);
-      font-weight: 700;
-      font-family: Consolas, "SF Mono", monospace;
-    }
-    .metric-sep {
-      width: 1px;
-      height: 14px;
-      background: var(--border);
-    }
-
-    /* 多图切换画廊 + 浅色桌面窗框 */
+    /* 多图画廊（去假窗框，保留纯线条与下划线切换） */
     .gallery-section {
-      margin: 44px auto 0;
+      margin: 40px auto 0;
       display: none;
     }
     .gallery-section.visible {
       display: block;
     }
     .gallery-tabs {
-      display: inline-flex;
+      display: flex;
       justify-content: center;
-      gap: 4px;
+      gap: 20px;
       flex-wrap: wrap;
-      padding: 4px;
-      border-radius: 999px;
-      background: #eef1f5;
-      border: 1px solid rgba(15, 23, 42, 0.06);
-      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
     }
     .gallery-tab {
       display: none;
-      align-items: center;
-      padding: 6px 16px;
-      border-radius: 999px;
+      padding: 8px 4px;
       background: transparent;
       border: none;
-      color: var(--text-secondary);
-      font-size: 0.85rem;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      color: var(--muted);
+      font-size: 0.88rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.16s ease;
       font-family: inherit;
     }
-    .gallery-tab:hover { color: var(--text); }
+    .gallery-tab:hover {
+      color: var(--text);
+    }
     .gallery-tab.active {
-      background: var(--surface);
       color: var(--text);
       font-weight: 600;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+      border-bottom-color: var(--text);
     }
-
-    .window-frame {
-      border-radius: var(--radius-lg);
+    .preview-frame {
+      border: 1px solid var(--border);
+      border-radius: 8px;
       overflow: hidden;
-      border: 1px solid rgba(15, 23, 42, 0.1);
-      box-shadow: var(--shadow-window);
-      background: var(--surface);
+      background: var(--bg-subtle);
     }
-    .window-chrome {
-      height: 36px;
-      padding: 0 14px;
-      background: #f8fafc;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .window-dots {
-      display: flex;
-      gap: 6px;
-    }
-    .window-dots span {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #e2e8f0;
-      border: 1px solid #cbd5e1;
-    }
-    .window-title {
-      font-family: Consolas, "SF Mono", monospace;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .window-spacer { width: 42px; }
-    .window-frame img {
+    .preview-frame img {
       display: block;
       width: 100%;
       height: auto;
-      background: #f1f5f9;
     }
 
     /* 通用区块 */
-    .section {
-      padding: 76px 0;
-    }
-    .section-alt {
-      background: var(--bg-subtle);
+    section {
+      padding: 56px 0;
       border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+    }
+    .section-subtle {
+      background: var(--bg-subtle);
     }
     .section-head {
-      max-width: 640px;
-      margin-bottom: 40px;
-    }
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-      font-family: Consolas, "SF Mono", monospace;
+      margin-bottom: 28px;
     }
     .section-title {
-      font-size: 1.8rem;
-      font-weight: 750;
-      letter-spacing: -0.025em;
-      margin: 0 0 10px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0 0 6px;
       color: var(--text);
     }
     .section-desc {
       color: var(--text-secondary);
       margin: 0;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
     }
 
-    /* 六大通信通道：清爽线性图标 3 列网格 */
-    .protocol-grid {
+    /* 通信协议：细线拼合网格，无多余装饰 */
+    .spec-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      background: var(--bg);
     }
-    .protocol-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      box-shadow: var(--shadow-xs);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    .spec-item {
+      padding: 20px 22px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
-    .protocol-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-md);
-    }
-    .card-top {
+    .spec-head {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
     }
-    .icon-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .icon-badge svg { width: 19px; height: 19px; }
-    .protocol-card:hover .icon-badge {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
-    .micro-tag {
-      font-family: Consolas, "SF Mono", monospace;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-    .protocol-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .protocol-card p {
+    .spec-item h3 {
       margin: 0;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
+      font-size: 0.98rem;
+      font-weight: 650;
+      color: var(--text);
     }
-
-    /* 核心工具：Bento Grid 错落布局 */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .bento-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 26px 28px;
-      box-shadow: var(--shadow-xs);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-    .bento-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-md);
-    }
-    .span-7 { grid-column: span 7; }
-    .span-5 { grid-column: span 5; }
-    .span-12 { grid-column: span 12; }
-
-    .bento-card.featured {
-      background: linear-gradient(135deg, #ffffff 0%, #f6fef9 100%);
-      border-color: #d1fae5;
-    }
-    .bento-card.featured:hover {
-      border-color: #6ee7b7;
-    }
-    .bento-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .spec-code {
       font-family: Consolas, "SF Mono", monospace;
       font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-      width: fit-content;
+      color: var(--muted);
+      white-space: nowrap;
     }
-    .bento-card h3 {
-      margin: 0 0 10px;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.015em;
-    }
-    .bento-card p {
-      margin: 0 0 16px;
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      line-height: 1.7;
-    }
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: auto;
-    }
-    .chip {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      padding: 3px 10px;
-      border-radius: 6px;
-      font-weight: 500;
-    }
-
-    /* 上手与授权：四步清爽步骤卡片 */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      box-shadow: var(--shadow-xs);
-    }
-    .step-num {
-      font-family: Consolas, "SF Mono", monospace;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      width: 32px;
-      height: 26px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-    .step-card h3 {
-      margin: 0 0 8px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .step-card p {
+    .spec-item p {
       margin: 0;
       font-size: 0.88rem;
       color: var(--text-secondary);
       line-height: 1.65;
     }
 
-    .tip-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 22px;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
+    /* 核心工程工具：简洁两列清单 */
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 44px;
     }
-    .tip-banner strong { color: var(--text); }
+    .feature-item {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .feature-item h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 650;
+      color: var(--text);
+    }
+    .feature-meta {
+      font-family: Consolas, "SF Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .feature-item p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+
+    /* 上手与授权：四步文字列表 */
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .step-item {
+      padding-top: 12px;
+      border-top: 2px solid var(--border);
+    }
+    .step-idx {
+      font-family: Consolas, "SF Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .step-item h3 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      font-weight: 650;
+      color: var(--text);
+    }
+    .step-item p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .note-line {
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .note-line strong { color: var(--text); }
 
     code {
       font-family: Consolas, "SF Mono", "Courier New", monospace;
       background: var(--code-bg);
-      padding: 2px 6px;
-      border-radius: 5px;
+      padding: 1px 5px;
+      border-radius: 4px;
       font-size: 0.86em;
-      color: #0f172a;
-      border: 1px solid #e2e8f0;
+      color: var(--text);
     }
 
     /* 交流群弹窗 */
@@ -619,9 +371,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.42);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(17, 24, 39, 0.45);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -629,61 +379,51 @@
     }
     .modal-overlay.show { display: flex; }
     .modal {
-      background: var(--surface);
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      max-width: 380px;
+      border-radius: 8px;
+      max-width: 360px;
       width: 100%;
-      padding: 28px 24px;
+      padding: 24px 22px;
       text-align: center;
       position: relative;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
+      box-shadow: 0 16px 40px rgba(17, 24, 39, 0.16);
     }
     .modal-close {
       position: absolute;
-      top: 14px;
-      right: 16px;
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
+      top: 12px;
+      right: 14px;
       background: transparent;
       border: none;
       color: var(--muted);
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       cursor: pointer;
       line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
-    .modal-close:hover {
-      background: var(--bg-subtle);
-      color: var(--text);
-    }
+    .modal-close:hover { color: var(--text); }
     .modal h3 {
       margin: 0 0 6px;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       color: var(--text);
     }
     .modal p {
-      margin: 0 0 18px;
-      font-size: 0.88rem;
+      margin: 0 0 16px;
+      font-size: 0.86rem;
       color: var(--muted);
     }
     .qr-box {
-      background: var(--bg-subtle);
       border: 1px solid var(--border);
-      padding: 10px;
-      border-radius: 10px;
+      padding: 8px;
+      border-radius: 6px;
       display: inline-block;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      background: #ffffff;
     }
     .qr-box img {
       display: block;
-      width: 180px;
-      height: 180px;
+      width: 176px;
+      height: 176px;
       object-fit: contain;
-      border-radius: 4px;
     }
     .group-num-row {
       display: flex;
@@ -691,34 +431,32 @@
       justify-content: space-between;
       background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
+      border-radius: 6px;
+      padding: 8px 12px;
     }
     .group-num-row span {
       font-family: Consolas, "SF Mono", monospace;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--text);
     }
     .copy-btn {
-      background: var(--primary-btn);
+      background: var(--btn-bg);
       color: #ffffff;
       border: none;
-      border-radius: 7px;
-      padding: 6px 13px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      border-radius: 5px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
-    .copy-btn:hover { background: var(--primary-btn-hover); }
+    .copy-btn:hover { background: var(--btn-hover); }
 
     /* 页脚 */
     footer {
       border-top: 1px solid var(--border);
-      background: var(--bg);
-      padding: 36px 0;
-      font-size: 0.86rem;
+      padding: 28px 0;
+      font-size: 0.84rem;
       color: var(--muted);
     }
     .footer-inner {
@@ -732,28 +470,20 @@
       display: flex;
       gap: 18px;
     }
-    .footer-links a {
-      color: var(--muted);
-    }
-    .footer-links a:hover {
-      color: var(--text);
-      text-decoration: none;
-    }
+    .footer-links a { color: var(--muted); }
+    .footer-links a:hover { color: var(--text); text-decoration: none; }
 
-    /* 响应式适配 */
-    @media (max-width: 960px) {
-      .protocol-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .span-7, .span-5 { grid-column: span 12; }
-      .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 860px) {
+      .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 720px) {
+    @media (max-width: 680px) {
       .container { padding: 0 18px; }
-      .hero { padding: 56px 0 48px; }
-      .hero h1 { font-size: 2rem; }
+      .hero { padding: 48px 0 40px; }
+      .hero h1 { font-size: 1.75rem; }
       .nav-links { display: none; }
-      .protocol-grid, .steps-grid { grid-template-columns: 1fr; }
-      .metric-sep { display: none; }
-      .section { padding: 56px 0; }
+      .spec-grid, .feature-list, .steps-row { grid-template-columns: 1fr; }
+      section { padding: 44px 0; }
       .footer-inner { justify-content: center; text-align: center; }
     }
   </style>
@@ -762,14 +492,7 @@
 
   <header>
     <div class="container nav">
-      <a class="brand" href="#">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-          </svg>
-        </span>
-        DragonSoar<span class="brand-suffix">-Premium</span>
-      </a>
+      <a class="brand" href="#">DragonSoar<span>-Premium</span></a>
       <div class="nav-right">
         <div class="nav-links">
           <a href="#protocols">通信协议</a>
@@ -779,304 +502,180 @@
           <a id="nav-gitee" href="#" target="_blank">Gitee</a>
         </div>
         <button class="btn-group-nav" onclick="openGroupModal()">
-          <span class="status-dot" aria-hidden="true"></span>
           <span id="nav-group-text">交流群</span>
         </button>
       </div>
     </div>
   </header>
 
-  <div class="hero-wrap">
+  <main>
     <div class="container hero">
-      <div class="pill" id="version-badge"><strong>v26.12.15</strong> · Windows 64-bit 原生桌面端 · 高分屏 DPI 自适应</div>
-      <h1>把多协议通信、波形分析与烧录<br>装进一个原生桌面工具</h1>
-      <p class="lead">面向嵌入式研发、硬件测试与工业协议联调的一体化调试套件。无需拼凑多个客户端，原生 C++ / Qt 驱动，绿色解压即用。</p>
+      <div class="version-line" id="version-badge">Windows 64-bit 原生 C++ / Qt · 高分屏 DPI 自适应 · 绿色免安装</div>
+      <h1>嵌入式多协议通信与硬件综合调试套件</h1>
+      <p class="lead">在一个轻量桌面客户端内完成六大通信协议收发、实时波形绘图、分布拟合、PID 仿真、数字滤波器设计与多芯片串口 ISP 烧录。</p>
 
       <div class="actions">
-        <a id="download-btn" class="btn btn-primary" href="#" target="_blank">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span id="download-btn-text">下载最新版本 (Windows)</span>
-        </a>
-        <a class="btn btn-secondary" href="manual.html" target="_blank">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-          </svg>
-          在线用户手册
-        </a>
+        <a id="download-btn" class="btn btn-primary" href="#" target="_blank">下载最新版本 (Windows)</a>
+        <a class="btn btn-secondary" href="manual.html" target="_blank">在线用户手册</a>
         <a id="gitee-btn" class="btn btn-secondary" href="#" target="_blank">历史版本 (Gitee)</a>
       </div>
 
-      <div class="release-meta" id="release-meta">适用平台：Windows 64-bit · 绿色免安装 · 配置文件：DragonSoar-Premium.ini</div>
-
-      <div class="metrics-bar">
-        <span class="metric-item"><strong>6</strong> 大原生通信协议</span>
-        <span class="metric-sep"></span>
-        <span class="metric-item"><strong>20,000</strong> 点/通道实时波形</span>
-        <span class="metric-sep"></span>
-        <span class="metric-item"><strong>0</strong> 外部命令行依赖</span>
-        <span class="metric-sep"></span>
-        <span class="metric-item"><strong>3</strong> 套主题自适应</span>
-      </div>
+      <div class="release-meta" id="release-meta">适用平台：Windows 64-bit · 配置文件：DragonSoar-Premium.ini</div>
 
       <!-- 多图切换画廊 -->
       <div class="gallery-section" id="gallery-section">
         <div class="gallery-tabs" id="gallery-tabs"></div>
-        <div class="window-frame">
-          <div class="window-chrome">
-            <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="window-title" id="gallery-caption">DragonSoar-Premium — 主界面</div>
-            <div class="window-spacer"></div>
-          </div>
+        <div class="preview-frame">
           <img id="gallery-main" src="" alt="DragonSoar-Premium 软件界面" />
         </div>
       </div>
     </div>
-  </div>
 
-  <main>
     <!-- 六大通信通道 -->
-    <section class="section" id="protocols">
+    <section class="section-subtle" id="protocols">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">PROTOCOLS</div>
           <h2 class="section-title">六大原生通信通道</h2>
-          <p class="section-desc">独立后台线程异步收发，通道状态互不干扰，覆盖从板级串口总线到物联网云端的全链路调试。</p>
+          <p class="section-desc">独立后台线程收发，通道状态互不干扰，零第三方运行库依赖。</p>
         </div>
 
-        <div class="protocol-grid">
-          <div class="protocol-card">
-            <div class="card-top">
-              <span class="icon-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-                  <rect x="9" y="9" width="6" height="6"></rect>
-                  <line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line>
-                  <line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line>
-                  <line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line>
-                  <line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line>
-                </svg>
-              </span>
-              <span class="micro-tag">Serial</span>
+        <div class="spec-grid">
+          <div class="spec-item">
+            <div class="spec-head">
+              <h3>串行端口调试</h3>
+              <span class="spec-code">Serial</span>
             </div>
-            <h3>串行端口调试</h3>
-            <p>每秒自动热插拔扫描，支持自定义波特率、RTS/DTR 硬件引脚控制、0~5000 ms 智能超时断帧与收发 LED 瞬闪反馈。</p>
+            <p>每秒自动扫描热插拔端口，支持自定义波特率、RTS/DTR 引脚控制、0~5000 ms 超时断帧与收发 LED 反馈。</p>
           </div>
 
-          <div class="protocol-card">
-            <div class="card-top">
-              <span class="icon-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
-                  <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
-                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
-                  <line x1="12" y1="20" x2="12.01" y2="20"></line>
-                </svg>
-              </span>
-              <span class="micro-tag">3.1 / 3.1.1 / 5.0</span>
+          <div class="spec-item">
+            <div class="spec-head">
+              <h3>MQTT 物联网调试</h3>
+              <span class="spec-code">3.1 / 3.1.1 / 5.0</span>
             </div>
-            <h3>MQTT 物联网调试</h3>
-            <p>内置原生客户端协议栈，完整支持 QoS 0/1/2 握手、KeepAlive 心跳保活、断线重连自动恢复订阅与 RETAIN 保留消息。</p>
+            <p>原生内置客户端，支持 QoS 0/1/2 握手、KeepAlive 心跳保活、断线重连自动恢复订阅与 RETAIN 保留消息。</p>
           </div>
 
-          <div class="protocol-card">
-            <div class="card-top">
-              <span class="icon-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="2" y1="12" x2="22" y2="12"></line>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                </svg>
-              </span>
-              <span class="micro-tag">TCP / UDP</span>
+          <div class="spec-item">
+            <div class="spec-head">
+              <h3>NETWORK 网络调试</h3>
+              <span class="spec-code">TCP / UDP</span>
             </div>
-            <h3>NETWORK 网络调试</h3>
             <p>支持 TCP/UDP Client 与 Server 四种模式，自动枚举本机 IPv4 网卡，服务端支持多客户端定向发送与一键群发。</p>
           </div>
 
-          <div class="protocol-card">
-            <div class="card-top">
-              <span class="icon-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="3" width="20" height="7" rx="2"></rect>
-                  <rect x="2" y="14" width="20" height="7" rx="2"></rect>
-                  <line x1="6" y1="6.5" x2="6.01" y2="6.5"></line>
-                  <line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>
-                </svg>
-              </span>
-              <span class="micro-tag">RTU / TCP</span>
+          <div class="spec-item">
+            <div class="spec-head">
+              <h3>Modbus 与 Modbus Tools</h3>
+              <span class="spec-code">RTU / TCP</span>
             </div>
-            <h3>Modbus 与 Modbus Tools</h3>
-            <p>主界面支持 CRC-16 自动校验与实时报文解析；附带独立专业 Modbus Tools，覆盖 0~8191 地址空间与从站模拟。</p>
+            <p>主界面支持 CRC-16 自动校验与帧预览；附带独立 Modbus Tools，覆盖 0~8191 地址空间与从站模拟。</p>
           </div>
 
-          <div class="protocol-card">
-            <div class="card-top">
-              <span class="icon-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
-              </span>
-              <span class="micro-tag">RESTful</span>
+          <div class="spec-item">
+            <div class="spec-head">
+              <h3>HTTP / HTTPS 接口调试</h3>
+              <span class="spec-code">RESTful</span>
             </div>
-            <h3>HTTP / HTTPS 接口调试</h3>
-            <p>支持 GET / POST / PUT / HEAD / DELETE，自动识别 JSON 与表单 Content-Type，内置 TLS 运行库与响应耗时统计。</p>
+            <p>支持 GET / POST / PUT / HEAD / DELETE，自动识别 JSON 与表单 Content-Type，内置 TLS 与耗时统计。</p>
           </div>
 
-          <div class="protocol-card">
-            <div class="card-top">
-              <span class="icon-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="6" cy="6" r="3"></circle>
-                  <circle cx="18" cy="6" r="3"></circle>
-                  <circle cx="12" cy="18" r="3"></circle>
-                  <line x1="8.59" y1="7.5" x2="15.42" y2="7.5"></line>
-                  <line x1="7.5" y1="8.59" x2="10.5" y2="15.42"></line>
-                  <line x1="16.5" y1="8.59" x2="13.5" y2="15.42"></line>
-                </svg>
-              </span>
-              <span class="micro-tag">CAN / CAN FD</span>
+          <div class="spec-item">
+            <div class="spec-head">
+              <h3>CAN 总线调试</h3>
+              <span class="spec-code">CAN / CAN FD</span>
             </div>
-            <h3>CAN 总线调试</h3>
-            <p>支持 29 位扩展帧、CAN FD 速率切换 (BRS)、ID 过滤与非法 DLC 拦截；无硬件时支持 <code>virtualcan</code> 环回验证。</p>
+            <p>支持 29 位扩展帧、CAN FD 速率切换 (BRS)、ID 过滤与非法载荷拦截；无硬件时支持 <code>virtualcan</code> 环回测试。</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 核心工具 Bento Grid -->
-    <section class="section section-alt" id="tools">
+    <!-- 内置分析、仿真与硬件工具 -->
+    <section id="tools">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">ENGINEERING SUITE</div>
-          <h2 class="section-title">内置数据分析、仿真与硬件工具</h2>
-          <p class="section-desc">不必在示波器、MATLAB 脚本和第三方烧录器间反复切换，高频工程工具直接在同一个桌面窗口闭环。</p>
+          <h2 class="section-title">内置数据分析、仿真与工程工具</h2>
+          <p class="section-desc">常用硬件分析与烧录工具原生集成，扩展工具采用独立窗口架构，与主窗口解耦并行运行。</p>
         </div>
 
-        <div class="bento-grid">
-          <div class="bento-card featured span-7">
-            <div>
-              <span class="bento-label">REAL-TIME PLOTTER</span>
-              <h3>多通道实时波形绘图</h3>
-              <p>同时支持换行协议分帧（空格/逗号/分号自动拆列）与逐字节原始数据流绘图。单条曲线缓存高达 20,000 点，支持 PLOT 连续折线与 STEM 散点实时切换、十字准星吸附读数与滚轮缩放。</p>
-            </div>
-            <div class="chip-row">
-              <span class="chip">PLOT / STEM 双模式</span>
-              <span class="chip">20,000 点/通道</span>
-              <span class="chip">PNG / CSV 导出</span>
-            </div>
+        <div class="feature-list">
+          <div class="feature-item">
+            <h3>实时多通道波形绘图</h3>
+            <div class="feature-meta">PLOT / STEM · 20,000 点/通道 · PNG / CSV 导出</div>
+            <p>支持换行协议分帧与逐字节数据流两种模式，提供十字准星吸附读数、滚轮缩放与图例单通道显隐控制。</p>
           </div>
 
-          <div class="bento-card span-5">
-            <div>
-              <span class="bento-label">STATISTICS</span>
-              <h3>统计分布拟合器</h3>
-              <p>内置正态、威布尔、伽马、KDE 平滑等 9 种概率模型与 PDF/CDF/生存函数等 6 种视图，支持上下限剔除野值并量化评估产品合格率。</p>
-            </div>
-            <div class="chip-row">
-              <span class="chip">9 种分布模型</span>
-              <span class="chip">野值过滤</span>
-              <span class="chip">合格率评估</span>
-            </div>
+          <div class="feature-item">
+            <h3>统计分布拟合器</h3>
+            <div class="feature-meta">9 种分布模型 · 6 种统计视图 · 野值过滤</div>
+            <p>内置正态、威布尔、伽马、KDE 平滑等模型及 PDF/CDF/生存函数视图，支持上下限剔除异常点并量化评估合格率。</p>
           </div>
 
-          <div class="bento-card span-5">
-            <div>
-              <span class="bento-label">CONTROL LOOP</span>
-              <h3>PID 仿真与在线调参</h3>
-              <p>位置式 PID（带积分抗饱和）与一阶惯性纯滞后对象实时仿真，自动统计超调、调节时间、IAE 等 6 项指标，整定后一键按 JSON/KV/CSV 下发端口。</p>
-            </div>
-            <div class="chip-row">
-              <span class="chip">6 套典型预设</span>
-              <span class="chip">6 项响应指标</span>
-              <span class="chip">一键参数下发</span>
-            </div>
+          <div class="feature-item">
+            <h3>PID 仿真与在线调参</h3>
+            <div class="feature-meta">位置式 PID · 6 项响应指标 · 5 种协议下发</div>
+            <p>内置一阶惯性纯滞后对象实时仿真与 6 套典型预设，自动计算超调、调节时间与 IAE，整定后一键下发至当前端口。</p>
           </div>
 
-          <div class="bento-card featured span-7">
-            <div>
-              <span class="bento-label">DSP FILTER DESIGN</span>
-              <h3>FIR / IIR 数字滤波器设计</h3>
-              <p>支持 7 种窗函数 FIR 与 Butterworth / Chebyshev I & II（SOS 二阶节级联）IIR，自动估算最小阶数，提供幅频、相频、群延迟、冲激/阶跃与 Z 平面零极点 7 种分析视图。</p>
-            </div>
-            <div class="chip-row">
-              <span class="chip">SOS 级联稳定</span>
-              <span class="chip">一键复制 CMSIS-DSP 代码</span>
-              <span class="chip">串口 JSON 下发</span>
-            </div>
+          <div class="feature-item">
+            <h3>FIR / IIR 数字滤波器设计</h3>
+            <div class="feature-meta">7 种窗函数 · SOS 二阶节 · CMSIS-DSP 代码导出</div>
+            <p>支持最小阶自动估算与幅频/相频/群延迟/冲激/阶跃/零极点 7 种视图，一键复制 STM32 C 代码或通过串口下发系数。</p>
           </div>
 
-          <div class="bento-card span-5">
-            <div>
-              <span class="bento-label">NATIVE ISP</span>
-              <h3>多芯片串口程序烧录</h3>
-              <p>零外部命令行工具依赖，原生内置 STM32 (AN3155)、8051 与 NXP 串口 ISP 协议栈，支持 <code>.hex/.bin</code> 固件加载、DTR/RTS 自动复位与校验运行。</p>
-            </div>
-            <div class="chip-row">
-              <span class="chip">STM32 / 8051 / NXP</span>
-              <span class="chip">自动复位握手</span>
-            </div>
+          <div class="feature-item">
+            <h3>多芯片串口程序烧录</h3>
+            <div class="feature-meta">STM32 (AN3155) / 8051 / NXP · 零外部依赖</div>
+            <p>原生内置多芯片串口 ISP 协议栈，支持 <code>.hex/.bin</code> 固件加载、DTR/RTS 自动复位握手、芯片擦除与校验运行。</p>
           </div>
 
-          <div class="bento-card span-7">
-            <div>
-              <span class="bento-label">WORKBENCH & EFFICIENCY</span>
-              <h3>日志搜索 · 电阻计算 · 队列与模拟应答</h3>
-              <p>数据显示区内置 <code>Ctrl+F</code> 实时防抖搜索（支持大小写与正则）；集成贴片丝印（3/4 位与 EIA-96）及 4/5/6 环色环电阻计算器；支持 100 条快捷队列、20 MB 流控文件传输与 <code>ImitateDevice.json</code> 规则化自动应答。</p>
-            </div>
-            <div class="chip-row">
-              <span class="chip">Ctrl+F 正则搜索</span>
-              <span class="chip">贴片/色环电阻计算</span>
-              <span class="chip">100 条队列</span>
-              <span class="chip">20 MB 流控传输</span>
-            </div>
+          <div class="feature-item">
+            <h3>日常效率与独立扩展工具</h3>
+            <div class="feature-meta">Ctrl+F 搜索 · 电阻计算器 · dr - 命令解析 · 100 条队列</div>
+            <p>数据显示区内置正则搜索与日志高亮；集成贴片丝印/色环电阻计算器、20 MB 流控文件传输、<code>ImitateDevice.json</code> 模拟应答及支持 Tab 补全的内置命令系统，所有独立扩展窗口均拥有独立任务栏图标且关主窗不影响继续使用。</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 快速上手与授权 -->
-    <section class="section" id="quickstart">
+    <!-- 上手与授权 -->
+    <section class="section-subtle" id="quickstart">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow">GET STARTED</div>
-          <h2 class="section-title">快速上手与本地授权说明</h2>
-          <p class="section-desc">单包解压即用，纯本地离线机器码授权，退出时自动保存全部界面与通道配置。</p>
+          <h2 class="section-title">快速上手与本地授权</h2>
+          <p class="section-desc">解压即用，纯本地离线机器码授权，退出时自动保存全部界面与通道配置。</p>
         </div>
 
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-num">01</div>
+        <div class="steps-row">
+          <div class="step-item">
+            <div class="step-idx">01</div>
             <h3>下载并解压</h3>
-            <p>通过顶部按钮从 GitHub Releases 下载最新压缩包，解压至任意目录即可运行；早期版本可前往 <a id="inline-gitee" href="#" target="_blank">Gitee 仓库</a> 获取。</p>
+            <p>点击顶部按钮从 GitHub Releases 下载最新压缩包，解压后直接运行；早期版本可前往 <a id="inline-gitee" href="#" target="_blank">Gitee 仓库</a>。</p>
           </div>
-          <div class="step-card">
-            <div class="step-num">02</div>
-            <h3>快速试用体验</h3>
+
+          <div class="step-item">
+            <div class="step-idx">02</div>
+            <h3>60 秒快速试用</h3>
             <p>首次运行未检测到 <code>license.lic</code> 时，自动进入一次性 60 秒试用模式，完整体验各通道与分析工具。</p>
           </div>
-          <div class="step-card">
-            <div class="step-num">03</div>
+
+          <div class="step-item">
+            <div class="step-idx">03</div>
             <h3>导入本地授权</h3>
             <p>点击软件右上角授权状态栏复制 32 位机器码，加入 <a href="javascript:void(0)" onclick="openGroupModal()">技术交流群</a> 获取 <code>license.lic</code> 并导入即可长期解锁。</p>
           </div>
-          <div class="step-card">
-            <div class="step-num">04</div>
+
+          <div class="step-item">
+            <div class="step-idx">04</div>
             <h3>查阅完整手册</h3>
-            <p>协议参数说明、分布拟合实例、PID 整定与滤波器设计教程，直接打开 <a href="manual.html" target="_blank">在线用户手册</a> 随时查阅。</p>
+            <p>各协议配置、分布拟合实战、PID 整定、滤波器设计及命令说明，请直接查看 <a href="manual.html" target="_blank">在线用户手册</a>。</p>
           </div>
         </div>
 
-        <div class="tip-banner">
-          <div>
-            <strong>编码与配置提示：</strong>软件默认采用 <code>GBK</code> 编码，若下位机中文日志显示乱码，在左侧「功能选项」中一键切换为 <code>UTF-8</code> 即可；退出时自动保存状态至 <code>DragonSoar-Premium.ini</code>。
-          </div>
-          <a href="manual.html" target="_blank" style="font-weight: 600; white-space: nowrap;">阅读完整手册 →</a>
+        <div class="note-line">
+          <div><strong>编码与配置：</strong>默认采用 <code>GBK</code> 编码，中文乱码可在左侧一键切换 <code>UTF-8</code>；退出自动保存状态至 <code>DragonSoar-Premium.ini</code>。</div>
+          <a href="manual.html" target="_blank">阅读完整手册 →</a>
         </div>
       </div>
     </section>
@@ -1130,11 +729,9 @@
 
     const repoUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}`;
     const downloadBtn = document.getElementById("download-btn");
-    const downloadBtnText = document.getElementById("download-btn-text");
     const versionBadge = document.getElementById("version-badge");
     const releaseMeta = document.getElementById("release-meta");
 
-    // 绑定外链与交流群信息
     document.getElementById("gitee-btn").href = GITEE_URL;
     document.getElementById("nav-gitee").href = GITEE_URL;
     document.getElementById("inline-gitee").href = GITEE_URL;
@@ -1144,18 +741,16 @@
     document.getElementById("modal-group-title").textContent = GROUP_TITLE;
     document.getElementById("modal-group-number").textContent = `群号：${GROUP_NUMBER}`;
 
-    // 多图切换画廊（仅展示仓库中实际存在的截图，自动选中第一张可用图）
+    // 多图切换画廊
     const gallerySection = document.getElementById("gallery-section");
     const tabsEl = document.getElementById("gallery-tabs");
     const mainImg = document.getElementById("gallery-main");
-    const captionEl = document.getElementById("gallery-caption");
     let loadedCount = 0;
     let hasActiveImage = false;
 
     function selectScreenshot(item, activeBtn) {
       mainImg.src = item.src;
       mainImg.alt = `DragonSoar-Premium - ${item.title}`;
-      captionEl.textContent = `DragonSoar-Premium — ${item.title}`;
       document.querySelectorAll(".gallery-tab").forEach(b => b.classList.remove("active"));
       activeBtn.classList.add("active");
     }
@@ -1169,14 +764,14 @@
 
       const probe = new Image();
       probe.onload = () => {
-        btn.style.display = "inline-flex";
+        btn.style.display = "inline-block";
         loadedCount++;
         gallerySection.classList.add("visible");
         if (!hasActiveImage) {
           hasActiveImage = true;
           selectScreenshot(item, btn);
         }
-        tabsEl.style.display = loadedCount > 1 ? "inline-flex" : "none";
+        tabsEl.style.display = loadedCount > 1 ? "flex" : "none";
       };
       probe.src = item.src;
     });
@@ -1201,14 +796,14 @@
       .then(res => res.ok ? res.json() : Promise.reject())
       .then(data => {
         if (data.tag_name) {
-          versionBadge.innerHTML = `<strong>${data.tag_name}</strong> · Windows 64-bit 原生桌面端 · 高分屏 DPI 自适应`;
+          versionBadge.textContent = `${data.tag_name} · Windows 64-bit 原生 C++ / Qt · 高分屏 DPI 自适应`;
         }
         if (data.assets && data.assets.length > 0) {
           const asset = data.assets[0];
           const sizeMB = (asset.size / (1024 * 1024)).toFixed(1);
           const date = data.published_at ? data.published_at.slice(0, 10) : "";
           downloadBtn.href = asset.browser_download_url;
-          downloadBtnText.textContent = `立即下载 ${data.tag_name} (${sizeMB} MB)`;
+          downloadBtn.textContent = `立即下载 ${data.tag_name} (${sizeMB} MB)`;
           releaseMeta.textContent = `文件名：${asset.name} · 发布日期：${date} · 适用平台：Windows 64-bit`;
         }
       })
