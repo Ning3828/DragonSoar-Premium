@@ -1,7 +1,7 @@
 {
-  "version": "26.12.17",
-  "date": "2026-12-17",
+  "version": "26.12.18",
+  "date": "2026-12-18",
   "url": "https://github.com/Ning3828/DragonSoar-Premium/releases/latest",
   "gitee_url": "https://gitee.com/dark_zheng_xuan_huang/serial-tools-pro",
-  "notes": "1. 升级内置命令解析器：统一采用 dr -指令 格式，新增 Tab 自动补全与多候选循环切换、大小写混用自动转小写及格式错误提示；、、、 回车自动填入 dr -，接通右上角「命令帮助(O)」并开放专用扩展工具按需命令解锁（含 dr -dmqr 等）\n2. 优化全键盘组合键兼容性，完整支持左右 Alt 及主键盘 Return / 小键盘 Enter 触发 Alt+Enter 命令执行与 Ctrl+Enter 数据发送，消除 Windows 下菜单焦点抢占与提示音干扰\n3. 修复「关于」页面与检查更新模块的版本号生成逻辑，统一改由编译日期动态解析，并同步更新内置用户手册"
+  "notes": "1. 增强本地授权鉴权机制，提升授权校验的安全性与稳定性\n2. 修复若干已知 Bug，优化软件整体运行体验"
 }
