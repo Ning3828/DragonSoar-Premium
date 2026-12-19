@@ -1,7 +1,7 @@
 {
-  "version": "26.12.18",
-  "date": "2026-12-18",
+  "version": "26.12.19",
+  "date": "2026-12-19",
   "url": "https://github.com/Ning3828/DragonSoar-Premium/releases/latest",
   "gitee_url": "https://gitee.com/dark_zheng_xuan_huang/serial-tools-pro",
-  "notes": "1. 增强本地授权鉴权机制，提升授权校验的安全性与稳定性\n2. 修复若干已知 Bug，优化软件整体运行体验"
+  "notes": "1. 修复特定分辨率、高 DPI 缩放及窗口缩小场景下主界面控件挤压、文字截断与布局重叠的问题，优化左侧配置区与底部状态栏的排布稳定性\n2. 界面多分辨率与高分屏自适应调优仍在持续完善中，若有更好的Qt界面布局或DPI适配方案，欢迎加群或通过反馈渠道与作者联系交流"
 }
