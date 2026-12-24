@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DragonSoar-Premium | 嵌入式多协议通信与硬件综合调试套件</title>
+  <title>DragonSoar-Premium | 嵌入式多协议通信与信号分析综合调试套件</title>
   <script>
     (function () {
       function getAutoTheme() {
@@ -35,6 +35,9 @@
       --btn-text: #ffffff;
       --btn-hover: #27272a;
       --code-bg: #f3f4f6;
+      --badge-bg: #eef6fc;
+      --badge-text: #0078d4;
+      --badge-border: #c7dff5;
       --modal-overlay: rgba(17, 24, 39, 0.45);
       --modal-shadow: 0 16px 40px rgba(17, 24, 39, 0.16);
     }
@@ -53,6 +56,9 @@
       --btn-text: #111827;
       --btn-hover: #ffffff;
       --code-bg: #1f242e;
+      --badge-bg: rgba(96, 165, 250, 0.14);
+      --badge-text: #60a5fa;
+      --badge-border: rgba(96, 165, 250, 0.35);
       --modal-overlay: rgba(0, 0, 0, 0.65);
       --modal-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
     }
@@ -169,7 +175,7 @@
 
     /* 首屏 */
     .hero {
-      padding: 64px 0 56px;
+      padding: 60px 0 36px;
       text-align: center;
     }
     .hero h1 {
@@ -178,13 +184,13 @@
       letter-spacing: -0.025em;
       line-height: 1.25;
       margin: 0 auto 14px;
-      max-width: 720px;
+      max-width: 760px;
       color: var(--text);
     }
     .hero p.lead {
       font-size: 1rem;
       color: var(--text-secondary);
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto 28px;
     }
 
@@ -232,57 +238,221 @@
       color: var(--muted);
     }
 
-    /* 多图画廊 */
+    /* 无边框无缝循环轮播图（左右箭头 + 底部指示点 + 真正无缝循环 + 点击看原图） */
     .gallery-section {
-      margin: 36px auto 0;
       display: none;
+      margin: 0 auto 48px;
+      padding: 0 24px;
     }
     .gallery-section.visible {
       display: block;
     }
-    .gallery-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
+    .carousel-wrap {
+      max-width: 960px;
+      margin: 0 auto;
     }
-    .gallery-tab {
-      display: none;
-      padding: 8px 4px;
+    .carousel-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .carousel-stage {
+      flex: 1 1 auto;
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
       background: transparent;
       border: none;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -1px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 500;
-      cursor: pointer;
-      font-family: inherit;
+      box-shadow: none;
+      touch-action: pan-y;
     }
-    .gallery-tab:hover {
-      color: var(--text);
+    .carousel-track {
+      display: flex;
+      will-change: transform;
     }
-    .gallery-tab.active {
-      color: var(--text);
-      font-weight: 600;
-      border-bottom-color: var(--text);
+    .carousel-track.is-animating {
+      transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
-    .preview-frame {
-      max-width: 780px;
-      margin: 0 auto;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      background: var(--bg-subtle);
-    }
-    .preview-frame img {
-      display: block;
+    .carousel-slide {
+      flex: 0 0 100%;
       width: 100%;
-      max-height: 520px;
-      object-fit: contain;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 4px;
+      cursor: zoom-in;
+      user-select: none;
     }
+    .carousel-slide img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+      -webkit-user-drag: none;
+    }
+    [data-theme="dark"] .carousel-slide img {
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
+    }
+
+    .carousel-arrow {
+      flex: 0 0 auto;
+      z-index: 5;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1.45rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+      transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+    }
+    [data-theme="dark"] .carousel-arrow {
+      background: var(--bg-subtle);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+    .carousel-arrow:hover {
+      background: var(--bg-subtle);
+      border-color: var(--muted);
+      transform: scale(1.07);
+    }
+
+    .carousel-footer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 12px;
+      padding: 0 12px;
+    }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: width 0.22s ease, background-color 0.22s ease;
+    }
+    .carousel-dot:hover {
+      background: var(--muted);
+    }
+    .carousel-dot.active {
+      width: 24px;
+      background: var(--link);
+    }
+    .carousel-counter {
+      font-family: Consolas, "SF Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      user-select: none;
+    }
+
+    /* 原图放大灯箱（Lightbox） */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(10, 14, 22, 0.86);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px 64px;
+    }
+    .lightbox-overlay.show {
+      display: flex;
+    }
+    .lightbox-dialog {
+      position: relative;
+      max-width: 92vw;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .lightbox-dialog img {
+      display: block;
+      max-width: 90vw;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0f172a;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: #e5e7eb;
+      font-size: 0.86rem;
+    }
+    .lightbox-bar a {
+      color: #93c5fd;
+      font-size: 0.82rem;
+    }
+    .lightbox-close,
+    .lightbox-nav {
+      position: fixed;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(17, 24, 39, 0.72);
+      color: #f9fafb;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+    .lightbox-close:hover,
+    .lightbox-nav:hover {
+      background: rgba(31, 41, 55, 0.95);
+    }
+    .lightbox-close {
+      top: 18px;
+      right: 22px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+    .lightbox-nav {
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+    .lightbox-prev { left: 18px; }
+    .lightbox-next { right: 18px; }
 
     /* 通用区块 */
     section {
@@ -357,11 +527,29 @@
       padding-top: 16px;
       border-top: 1px solid var(--border);
     }
+    .feature-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
     .feature-item h3 {
-      margin: 0 0 6px;
+      margin: 0;
       font-size: 1rem;
       font-weight: 650;
       color: var(--text);
+    }
+    .tag-new {
+      display: inline-block;
+      font-family: Consolas, "SF Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--badge-border);
     }
     .feature-meta {
       font-family: Consolas, "SF Mono", monospace;
@@ -549,6 +737,14 @@
       .spec-grid, .feature-list, .steps-row { grid-template-columns: 1fr; }
       section { padding: 44px 0; }
       .footer-inner { justify-content: center; text-align: center; }
+      .gallery-section { padding: 0 10px; margin-bottom: 36px; }
+      .carousel-row { gap: 6px; }
+      .carousel-slide { height: 240px; padding: 4px 2px; }
+      .carousel-arrow { width: 30px; height: 30px; font-size: 1.15rem; }
+      .lightbox-overlay { padding: 18px 14px; }
+      .lightbox-nav { width: 34px; height: 34px; font-size: 1.15rem; }
+      .lightbox-prev { left: 8px; }
+      .lightbox-next { right: 8px; }
     }
   </style>
 </head>
@@ -592,8 +788,8 @@
 
   <main>
     <div class="container hero">
-      <h1>嵌入式多协议通信与硬件综合调试套件</h1>
-      <p class="lead">在一个轻量桌面客户端内完成六大通信协议收发、实时波形绘图、分布拟合、PID 仿真、数字滤波器设计与多芯片串口 ISP 烧录。</p>
+      <h1>嵌入式多协议通信与信号分析综合调试套件</h1>
+      <p class="lead">在一个轻量桌面客户端内完成六大通信协议收发、实时波形与 FFT 频谱、分布拟合、PID 仿真、数字滤波器设计、卡尔曼滤波调参与多芯片串口 ISP 烧录。</p>
 
       <div class="actions">
         <a id="download-btn" class="btn btn-primary" href="#" target="_blank">下载最新版本 (Windows)</a>
@@ -601,13 +797,23 @@
         <a id="gitee-btn" class="btn btn-secondary" href="#" target="_blank">历史版本 (Gitee)</a>
       </div>
 
-      <div class="release-meta" id="release-meta">适用平台：Windows 64-bit · 配置文件：DragonSoar-Premium.ini</div>
+      <div class="release-meta" id="release-meta">最新版本：V26.12.24 · Rev 5.4 · 适用平台：Windows 32-bit（兼容 Win10/11 64 位）· 配置：DragonSoar-Premium.ini</div>
 
-      <!-- 多图切换画廊 -->
-      <div class="gallery-section" id="gallery-section">
-        <div class="gallery-tabs" id="gallery-tabs"></div>
-        <div class="preview-frame">
-          <img id="gallery-main" src="" alt="DragonSoar-Premium 软件界面" />
+    </div>
+
+    <!-- 无边框无缝循环原图轮播展示（左右切换 + 底部指示点 + 自动循环轮播） -->
+    <div class="gallery-section" id="gallery-section">
+      <div class="carousel-wrap" id="carousel-wrap">
+        <div class="carousel-row">
+          <button class="carousel-arrow prev" id="carousel-prev" onclick="stepCarousel(-1)" aria-label="上一张">&#8249;</button>
+          <div class="carousel-stage" id="carousel-stage">
+            <div class="carousel-track" id="carousel-track"></div>
+          </div>
+          <button class="carousel-arrow next" id="carousel-next" onclick="stepCarousel(1)" aria-label="下一张">&#8250;</button>
+        </div>
+        <div class="carousel-footer" id="carousel-footer">
+          <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="图片切换指示点"></div>
+          <span class="carousel-counter" id="carousel-counter"></span>
         </div>
       </div>
     </div>
@@ -626,7 +832,7 @@
               <h3>串行端口调试</h3>
               <span class="spec-code">Serial</span>
             </div>
-            <p>每秒自动扫描热插拔端口，支持自定义波特率、RTS/DTR 引脚控制、0~5000 ms 超时断帧与收发 LED 反馈。</p>
+            <p>每秒自动扫描热插拔端口，支持自定义波特率、RTS/DTR 引脚控制、0~5000 ms 超时断帧与收发 LED 双色反馈。</p>
           </div>
 
           <div class="spec-item">
@@ -658,7 +864,7 @@
               <h3>HTTP / HTTPS 接口调试</h3>
               <span class="spec-code">RESTful</span>
             </div>
-            <p>支持 GET / POST / PUT / HEAD / DELETE，自动识别 JSON 与表单 Content-Type，内置 TLS 与耗时统计。</p>
+            <p>支持 GET / POST / PUT / HEAD / DELETE，自动识别 JSON 与表单 Content-Type，内置 32 位 TLS 与耗时统计。</p>
           </div>
 
           <div class="spec-item">
@@ -676,45 +882,76 @@
     <section id="tools">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title">内置数据分析、仿真与工程工具</h2>
-          <p class="section-desc">常用硬件分析与烧录工具原生集成，扩展工具采用独立窗口架构，与主窗口解耦并行运行。</p>
+          <h2 class="section-title">内置信号分析、仿真与工程工具</h2>
+          <p class="section-desc">五大专业信号工作台与串口 ISP 原生集成，扩展工程工具采用独立窗口架构，与主窗口解耦并行运行。</p>
         </div>
 
         <div class="feature-list">
           <div class="feature-item">
-            <h3>实时多通道波形绘图</h3>
-            <div class="feature-meta">PLOT / STEM · 20,000 点/通道 · PNG / CSV 导出</div>
-            <p>支持换行协议分帧与逐字节数据流两种模式，提供十字准星吸附读数、滚轮缩放与图例单通道显隐控制。</p>
+            <div class="feature-title-row">
+              <h3>实时波形与 FFT 频谱分析</h3>
+              <span class="tag-new">UPGRADED</span>
+            </div>
+            <div class="feature-meta">时域 PLOT/STEM · 6 窗 FFT · CSV/TXT 导入 (200,000 点)</div>
+            <p>支持协议分帧、数据流与本地多编码文件导入（含时间列自动反推采样率 <code>Fs</code>）；时/频双域独立视野，频域支持 6 种窗函数、幅度/dB、去直流、主峰标注及物理边界钳制。</p>
           </div>
 
           <div class="feature-item">
-            <h3>统计分布拟合器</h3>
-            <div class="feature-meta">9 种分布模型 · 6 种统计视图 · 野值过滤</div>
-            <p>内置正态、威布尔、伽马、KDE 平滑等模型及 PDF/CDF/生存函数视图，支持上下限剔除异常点并量化评估合格率。</p>
+            <div class="feature-title-row">
+              <h3>卡尔曼助手与内置公式指南</h3>
+              <span class="tag-new">NEW</span>
+            </div>
+            <div class="feature-meta">1D / 2D(CV) · 3σ 野值门控 · 实时流热调参 · C99 代码</div>
+            <p>内置 5 套工况预设、Joseph 数值稳定协方差更新与对数刻度 Q/R 滑块；支持接入通信通道实时流（2,000 点在线瞬间回算）、一键导出零依赖嵌入式 C99 代码，并内置 8 大传感器实战公式指南。</p>
           </div>
 
           <div class="feature-item">
-            <h3>PID 仿真与在线调参</h3>
-            <div class="feature-meta">位置式 PID · 6 项响应指标 · 5 种协议下发</div>
-            <p>内置一阶惯性纯滞后对象实时仿真与 6 套典型预设，自动计算超调、调节时间与 IAE，整定后一键下发至当前端口。</p>
+            <div class="feature-title-row">
+              <h3>FIR / IIR 数字滤波器设计</h3>
+              <span class="tag-new">UPGRADED</span>
+            </div>
+            <div class="feature-meta">14 种响应 · 椭圆 / 等波纹 / 7 窗 · 9 种视图 · CMSIS-DSP</div>
+            <p>对标 MATLAB Filter Designer，支持椭圆 IIR、等波纹/最小二乘 FIR 与峰/陷波；提供双 Y 轴幅相、解析群延迟、FIR/IIR 零极点及 FFT 滤波前后双子图对比，一键复制 STM32 代码或下发系数。</p>
           </div>
 
           <div class="feature-item">
-            <h3>FIR / IIR 数字滤波器设计</h3>
-            <div class="feature-meta">7 种窗函数 · SOS 二阶节 · CMSIS-DSP 代码导出</div>
-            <p>支持最小阶自动估算与幅频/相频/群延迟/冲激/阶跃/零极点 7 种视图，一键复制 STM32 C 代码或通过串口下发系数。</p>
+            <div class="feature-title-row">
+              <h3>PID 仿真与在线调参</h3>
+            </div>
+            <div class="feature-meta">位置式抗饱和 PID · 6 项响应指标 · 5 种协议下发</div>
+            <p>内置一阶惯性纯滞后对象实时仿真与 6 套典型预设，支持运行中动态改 SP、自动计算超调、调节时间与 IAE，整定后一键下发至当前端口。</p>
           </div>
 
           <div class="feature-item">
-            <h3>多芯片串口程序烧录</h3>
-            <div class="feature-meta">STM32 (AN3155) / 8051 / NXP · 零外部依赖</div>
-            <p>原生内置多芯片串口 ISP 协议栈，支持 <code>.hex/.bin</code> 固件加载、DTR/RTS 自动复位握手、芯片擦除与校验运行。</p>
+            <div class="feature-title-row">
+              <h3>统计分布拟合器</h3>
+            </div>
+            <div class="feature-meta">9 种分布模型 · 6 种统计视图 · 后台实时采集与野值过滤</div>
+            <p>内置正态、威布尔、伽马、GPD、KDE 平滑等模型及 PDF/CDF/生存函数视图，支持上下限剔除异常点自动重拟合，并量化评估合格率与风险。</p>
           </div>
 
           <div class="feature-item">
-            <h3>日常效率与独立扩展工具</h3>
-            <div class="feature-meta">Ctrl+F 搜索 · 电阻计算器 · dr - 命令解析 · 100 条队列</div>
-            <p>数据显示区内置正则搜索与日志高亮；集成贴片丝印/色环电阻计算器、20 MB 流控文件传输、<code>ImitateDevice.json</code> 模拟应答及支持 Tab 补全的内置命令系统，所有独立扩展窗口均拥有独立任务栏图标且关主窗不影响继续使用。</p>
+            <div class="feature-title-row">
+              <h3>多芯片串口 ISP 烧录</h3>
+            </div>
+            <div class="feature-meta">STM32 (AN3155) / 8051 / NXP · 芯片探测 · 零外部依赖</div>
+            <p>原生内置多芯片串口 ISP 协议栈，支持 <code>.hex/.bin</code> 固件解析、芯片信息探测、DTR/RTS 自动复位握手、擦除校验与跳转运行。</p>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-title-row">
+              <h3>日志检索、队列发送与模拟应答</h3>
+            </div>
+            <div class="feature-meta">Ctrl+F 正则搜索 · 100 条队列 · 20 MB 流控传输 · ImitateDevice</div>
+            <p>数据显示区内置正则搜索与工业日志高亮；支持 0~99 快捷队列单发/循环、管道流控大文件发送，以及 <code>ImitateDevice.json</code> 规则化防环自动应答。</p>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-title-row">
+              <h3>独立硬件扩展工程工具集</h3>
+            </div>
+            <div class="feature-meta">电阻计算器 · 位移线性度 · 精密电阻组合 · 二维码高清重绘</div>
+            <p>内置贴片丝印/色环电阻计算器及支持 Tab 补全的 <code>dr -</code> 命令系统，可按需解锁线性度校验、0.1% 精密电阻组合计算与 1200 DPI 二维码重绘工具，所有扩展窗口独立运行互不阻塞。</p>
           </div>
         </div>
       </div>
@@ -725,7 +962,7 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">快速上手与本地授权</h2>
-          <p class="section-desc">解压即用，纯本地离线机器码授权，退出时自动保存全部界面与通道配置。</p>
+          <p class="section-desc">解压即用，单实例防多开，纯本地离线机器码授权，退出时自动保存全部界面与通道配置。</p>
         </div>
 
         <div class="steps-row">
@@ -750,7 +987,7 @@
           <div class="step-item">
             <div class="step-idx">04</div>
             <h3>查阅完整手册</h3>
-            <p>各协议配置、分布拟合实战、PID 整定、滤波器设计及命令说明，请直接查看 <a href="manual.html" target="_blank">在线用户手册</a>。</p>
+            <p>各协议配置、FFT 频谱、分布拟合、PID、滤波器设计、卡尔曼滤波实战指南及命令说明，请查看 <a href="manual.html" target="_blank">在线用户手册</a>。</p>
           </div>
         </div>
 
@@ -790,6 +1027,20 @@
     </div>
   </div>
 
+  <!-- 原图放大灯箱 -->
+  <div class="lightbox-overlay" id="lightbox" onclick="if(event.target === this) closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="关闭大图">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" onclick="stepLightbox(-1)" aria-label="上一张">&#8249;</button>
+    <div class="lightbox-dialog">
+      <img id="lightbox-img" src="" alt="原图预览" />
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <a id="lightbox-raw" href="#" target="_blank" rel="noopener">新窗口打开原图 ↗</a>
+      </div>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" onclick="stepLightbox(1)" aria-label="下一张">&#8250;</button>
+  </div>
+
   <script>
     // ====== 配置区 ======
     const GITHUB_USER = "Ning3828";
@@ -798,15 +1049,15 @@
     const GROUP_TITLE = "DragonSoar 技术交流群 (QQ)";
     const GROUP_NUMBER = "453705020";
 
-    // 软件截图列表：上传对应文件名到仓库后，切换按钮自动显示；未上传的自动忽略
-    const SCREENSHOTS = [
-      { title: "主界面", src: "preview.png" },
-      { title: "实时波形", src: "preview2.png" },
-      { title: "分布拟合", src: "preview3.png" },
-      { title: "PID 调试", src: "preview4.png" },
-      { title: "滤波器设计", src: "preview5.png" }
-    ];
-    // ====================
+    // ====== 软件原图轮播配置（已为你写好，无需修改代码！）======
+    // 使用方法：
+    //   1. 在 index.html 同级目录新建一个名为 screenshots 的文件夹
+    //   2. 把你的软件原图放进去，按顺序改名为：1.png、2.png、3.png ……（.jpg 同样自动识别）
+    //   3. 最多自动识别 60 张，不操作时每 4 秒自动向左切换下一张，可点左右箭头或底部圆点切换
+    const SCREENSHOT_DIR = "screenshots/";
+    const MAX_SCREENSHOTS = 60;
+    const AUTOPLAY_INTERVAL_MS = 4000; // 自动轮播间隔（毫秒），4000 = 4 秒切一张
+    // =============================================================
 
     const repoUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}`;
     const downloadBtn = document.getElementById("download-btn");
@@ -854,39 +1105,330 @@
     }
     setInterval(applyAutoThemeIfNotManual, 60000);
 
-    // 多图切换画廊
+    // ====== 自动识别 screenshots/1.png ~ 60.png（兼容 .jpg）+ 无缝循环轮播 + 原图灯箱 ======
     const gallerySection = document.getElementById("gallery-section");
-    const tabsEl = document.getElementById("gallery-tabs");
-    const mainImg = document.getElementById("gallery-main");
-    let loadedCount = 0;
-    let hasActiveImage = false;
+    const carouselWrap = document.getElementById("carousel-wrap");
+    const carouselStage = document.getElementById("carousel-stage");
+    const carouselTrack = document.getElementById("carousel-track");
+    const carouselPrev = document.getElementById("carousel-prev");
+    const carouselNext = document.getElementById("carousel-next");
+    const carouselFooter = document.getElementById("carousel-footer");
+    const carouselDots = document.getElementById("carousel-dots");
+    const carouselCounter = document.getElementById("carousel-counter");
 
-    function selectScreenshot(item, activeBtn) {
-      mainImg.src = item.src;
-      mainImg.alt = `DragonSoar-Premium - ${item.title}`;
-      document.querySelectorAll(".gallery-tab").forEach(b => b.classList.remove("active"));
-      activeBtn.classList.add("active");
+    let validShots = [];
+    let currentSlide = 0;       // 逻辑索引：0 ~ validShots.length - 1
+    let trackIndex = 0;         // 物理轨道索引（多图时 0=末张克隆, 1..N=真实图, N+1=首张克隆）
+    let autoplayTimer = null;
+    let boundaryFallbackTimer = null;
+    let isHoveringCarousel = false;
+    let lightboxOpen = false;
+    let lightboxIndex = 0;
+
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
     }
 
-    SCREENSHOTS.forEach(item => {
-      const btn = document.createElement("button");
-      btn.className = "gallery-tab";
-      btn.textContent = item.title;
-      btn.onclick = () => selectScreenshot(item, btn);
-      tabsEl.appendChild(btn);
+    function startAutoplay() {
+      stopAutoplay();
+      if (validShots.length <= 1 || isHoveringCarousel || lightboxOpen || document.hidden) {
+        return;
+      }
+      autoplayTimer = setInterval(() => {
+        stepCarousel(1, false);
+      }, AUTOPLAY_INTERVAL_MS);
+    }
 
-      const probe = new Image();
-      probe.onload = () => {
-        btn.style.display = "inline-block";
-        loadedCount++;
-        gallerySection.classList.add("visible");
-        if (!hasActiveImage) {
-          hasActiveImage = true;
-          selectScreenshot(item, btn);
+    function applyTrackTransform(idx, animate) {
+      if (animate) {
+        carouselTrack.classList.add("is-animating");
+      } else {
+        carouselTrack.classList.remove("is-animating");
+      }
+      carouselTrack.style.transform = `translate3d(-${idx * 100}%, 0, 0)`;
+      if (!animate) {
+        // 强制回流，确保关闭过渡的无感瞬移立即生效，避免与下一次动画合并
+        void carouselTrack.offsetWidth;
+      }
+    }
+
+    function updateIndicators() {
+      const dots = carouselDots.querySelectorAll(".carousel-dot");
+      dots.forEach((dot, i) => {
+        const active = (i === currentSlide);
+        dot.classList.toggle("active", active);
+        dot.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      carouselCounter.textContent = `${currentSlide + 1} / ${validShots.length}`;
+    }
+
+    // 若当前停在首尾克隆位，立即无感瞬移回对应的真实轨道位
+    function settleLoopBoundary() {
+      if (boundaryFallbackTimer) {
+        clearTimeout(boundaryFallbackTimer);
+        boundaryFallbackTimer = null;
+      }
+      const n = validShots.length;
+      if (n <= 1) return;
+      if (trackIndex === n + 1) {
+        trackIndex = 1;
+        applyTrackTransform(trackIndex, false);
+      } else if (trackIndex === 0) {
+        trackIndex = n;
+        applyTrackTransform(trackIndex, false);
+      }
+    }
+
+    carouselTrack.addEventListener("transitionend", (e) => {
+      if (e.target !== carouselTrack || e.propertyName !== "transform") return;
+      settleLoopBoundary();
+    });
+
+    function stepCarousel(delta, resetTimer = true) {
+      const n = validShots.length;
+      if (n <= 1) return;
+
+      // 连点防越界：先完成上一次可能尚未落定的克隆位无感瞬移
+      settleLoopBoundary();
+
+      trackIndex += delta;
+      // 防护钳制在 [0, n + 1]
+      if (trackIndex > n + 1) trackIndex = n + 1;
+      if (trackIndex < 0) trackIndex = 0;
+
+      currentSlide = (currentSlide + delta + n) % n;
+      applyTrackTransform(trackIndex, true);
+      updateIndicators();
+
+      if (trackIndex === 0 || trackIndex === n + 1) {
+        boundaryFallbackTimer = setTimeout(settleLoopBoundary, 500);
+      }
+      if (resetTimer) {
+        startAutoplay();
+      }
+    }
+
+    function goToSlide(targetIdx, resetTimer = true) {
+      const n = validShots.length;
+      if (!n) return;
+      settleLoopBoundary();
+
+      currentSlide = (targetIdx + n) % n;
+      trackIndex = n > 1 ? currentSlide + 1 : 0;
+      applyTrackTransform(trackIndex, true);
+      updateIndicators();
+
+      if (resetTimer) {
+        startAutoplay();
+      }
+    }
+
+    function createSlideNode(shot, realIdx, eager) {
+      const slide = document.createElement("div");
+      slide.className = "carousel-slide";
+      slide.setAttribute("title", "点击查看高清原图");
+      slide.onclick = () => openLightbox(realIdx);
+
+      const img = document.createElement("img");
+      img.src = shot.src;
+      img.alt = `DragonSoar-Premium 软件界面原图 ${realIdx + 1}`;
+      img.loading = eager ? "eager" : "lazy";
+      slide.appendChild(img);
+      return slide;
+    }
+
+    function renderCarousel() {
+      const n = validShots.length;
+      if (!n) return;
+
+      carouselTrack.innerHTML = "";
+      carouselDots.innerHTML = "";
+      gallerySection.classList.add("visible");
+
+      if (n === 1) {
+        carouselTrack.appendChild(createSlideNode(validShots[0], 0, true));
+        carouselPrev.style.display = "none";
+        carouselNext.style.display = "none";
+        carouselFooter.style.display = "none";
+        currentSlide = 0;
+        trackIndex = 0;
+        applyTrackTransform(0, false);
+        return;
+      }
+
+      // 首部克隆：最后一张（用于从第 1 张向右无缝滑到最后一张）
+      const headClone = createSlideNode(validShots[n - 1], n - 1, true);
+      headClone.setAttribute("aria-hidden", "true");
+      carouselTrack.appendChild(headClone);
+
+      // 真实全部图片 0 ~ n-1
+      validShots.forEach((shot, idx) => {
+        const eager = (idx === 0 || idx === 1 || idx === n - 1);
+        carouselTrack.appendChild(createSlideNode(shot, idx, eager));
+
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "carousel-dot";
+        dot.setAttribute("role", "tab");
+        dot.setAttribute("aria-label", `切换到第 ${idx + 1} 张图片`);
+        dot.onclick = () => goToSlide(idx, true);
+        carouselDots.appendChild(dot);
+      });
+
+      // 尾部克隆：第 1 张（用于从最后一张继续向左无缝滑到第 1 张）
+      const tailClone = createSlideNode(validShots[0], 0, true);
+      tailClone.setAttribute("aria-hidden", "true");
+      carouselTrack.appendChild(tailClone);
+
+      carouselPrev.style.display = "inline-flex";
+      carouselNext.style.display = "inline-flex";
+      carouselFooter.style.display = "flex";
+
+      currentSlide = 0;
+      trackIndex = 1;
+      applyTrackTransform(trackIndex, false);
+      updateIndicators();
+      startAutoplay();
+    }
+
+    // 鼠标移入轮播区域时暂缓切换，移出恢复
+    carouselWrap.addEventListener("mouseenter", () => {
+      isHoveringCarousel = true;
+      stopAutoplay();
+    });
+    carouselWrap.addEventListener("mouseleave", () => {
+      isHoveringCarousel = false;
+      startAutoplay();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopAutoplay();
+      else {
+        settleLoopBoundary();
+        startAutoplay();
+      }
+    });
+
+    // 移动端左右滑动切图支持
+    let touchStartX = 0;
+    let touchStartY = 0;
+    carouselStage.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      stopAutoplay();
+    }, { passive: true });
+    carouselStage.addEventListener("touchend", (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        stepCarousel(dx < 0 ? 1 : -1, true);
+      } else {
+        startAutoplay();
+      }
+    }, { passive: true });
+
+    function tryLoadImage(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve({ src: url, w: img.naturalWidth, h: img.naturalHeight });
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
+
+    async function probeIndex(num) {
+      const png = await tryLoadImage(`${SCREENSHOT_DIR}${num}.png`);
+      if (png) return png;
+      return await tryLoadImage(`${SCREENSHOT_DIR}${num}.jpg`);
+    }
+
+    async function discoverScreenshots() {
+      const found = [];
+      const batchSize = 8;
+
+      for (let start = 1; start <= MAX_SCREENSHOTS; start += batchSize) {
+        const end = Math.min(start + batchSize - 1, MAX_SCREENSHOTS);
+        const tasks = [];
+        for (let i = start; i <= end; i++) {
+          tasks.push(probeIndex(i));
         }
-        tabsEl.style.display = loadedCount > 1 ? "flex" : "none";
-      };
-      probe.src = item.src;
+        const batchResults = await Promise.all(tasks);
+
+        let batchHits = 0;
+        let trailingMisses = 0;
+        for (const item of batchResults) {
+          if (item) {
+            found.push(item);
+            batchHits++;
+            trailingMisses = 0;
+          } else {
+            trailingMisses++;
+          }
+        }
+
+        if (batchHits === 0 || trailingMisses >= 3) {
+          break;
+        }
+      }
+
+      if (found.length > 0) {
+        validShots = found;
+        renderCarousel();
+      }
+    }
+
+    discoverScreenshots();
+
+    // Lightbox 原图放大查看
+    const lightboxEl = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const lightboxRaw = document.getElementById("lightbox-raw");
+    const lightboxPrev = document.getElementById("lightbox-prev");
+    const lightboxNext = document.getElementById("lightbox-next");
+
+    function updateLightboxView() {
+      const shot = validShots[lightboxIndex];
+      if (!shot) return;
+      lightboxImg.src = shot.src;
+      lightboxImg.alt = `原图 ${lightboxIndex + 1}`;
+      lightboxRaw.href = shot.src;
+      lightboxCaption.textContent = `原图预览 · 第 ${lightboxIndex + 1} / ${validShots.length} 张`;
+      const multi = validShots.length > 1;
+      lightboxPrev.style.display = multi ? "inline-flex" : "none";
+      lightboxNext.style.display = multi ? "inline-flex" : "none";
+    }
+
+    function openLightbox(idx) {
+      if (!validShots.length) return;
+      lightboxIndex = (idx + validShots.length) % validShots.length;
+      lightboxOpen = true;
+      stopAutoplay();
+      updateLightboxView();
+      lightboxEl.classList.add("show");
+    }
+
+    function closeLightbox() {
+      lightboxOpen = false;
+      lightboxEl.classList.remove("show");
+      goToSlide(lightboxIndex, true);
+    }
+
+    function stepLightbox(delta) {
+      if (validShots.length <= 1) return;
+      lightboxIndex = (lightboxIndex + delta + validShots.length) % validShots.length;
+      updateLightboxView();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightboxOpen) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") stepLightbox(-1);
+      else if (e.key === "ArrowRight") stepLightbox(1);
     });
 
     function openGroupModal() {
@@ -914,7 +1456,7 @@
           const date = data.published_at ? data.published_at.slice(0, 10) : "";
           downloadBtn.href = asset.browser_download_url;
           downloadBtn.textContent = `立即下载 ${data.tag_name} (${sizeMB} MB)`;
-          releaseMeta.textContent = `文件名：${asset.name} · 发布日期：${date} · 适用平台：Windows 64-bit`;
+          releaseMeta.textContent = `文件名：${asset.name} · 发布日期：${date} · 适用平台：Windows 32-bit（兼容 Win10/11）`;
         }
       })
       .catch(() => {});
