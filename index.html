@@ -789,7 +789,7 @@
   <main>
     <div class="container hero">
       <h1>嵌入式多协议通信与信号分析综合调试套件</h1>
-      <p class="lead">在一个轻量桌面客户端内完成六大通信协议收发、实时波形与 FFT 频谱、分布拟合、PID 仿真、数字滤波器设计、卡尔曼滤波调参与多芯片串口 ISP 烧录。</p>
+      <p class="lead">在一个轻量桌面客户端内完成六大通信协议收发、实时波形（JustFloat）/ FFT-CZT / Z域极点图 / 李萨如图分析、分布拟合、PIDF 一键整定、数字滤波器设计、卡尔曼滤波调参与多芯片串口 ISP 烧录。</p>
 
       <div class="actions">
         <a id="download-btn" class="btn btn-primary" href="#" target="_blank">下载最新版本 (Windows)</a>
@@ -797,7 +797,7 @@
         <a id="gitee-btn" class="btn btn-secondary" href="#" target="_blank">历史版本 (Gitee)</a>
       </div>
 
-      <div class="release-meta" id="release-meta">最新版本：V26.12.24 · Rev 5.4 · 适用平台：Windows 32-bit（兼容 Win10/11 64 位）· 配置：DragonSoar-Premium.ini</div>
+      <div class="release-meta" id="release-meta">最新版本：V26.12.26 · Rev 5.4 · 适用平台：Windows 32-bit（兼容 Win10/11 64 位）· 配置：DragonSoar-Premium.ini</div>
 
     </div>
 
@@ -832,7 +832,7 @@
               <h3>串行端口调试</h3>
               <span class="spec-code">Serial</span>
             </div>
-            <p>每秒自动扫描热插拔端口，支持自定义波特率、RTS/DTR 引脚控制、0~5000 ms 超时断帧与收发 LED 双色反馈。</p>
+            <p>每秒自动扫描热插拔端口，支持自定义波特率、RTS/DTR 控制、可选<strong>换行优先断帧</strong>（Hex 自动旁路）、0~5000 ms 超时断帧与 500 ms 首包防憋包兜底及 LED 双色反馈。</p>
           </div>
 
           <div class="spec-item">
@@ -856,7 +856,7 @@
               <h3>Modbus 与 Modbus Tools</h3>
               <span class="spec-code">RTU / TCP</span>
             </div>
-            <p>主界面支持 CRC-16 自动校验与帧预览；附带独立 Modbus Tools，覆盖 0~8191 地址空间与从站模拟。</p>
+            <p>主界面支持自动组包、CRC-16 校验与解析摘要；独立 Modbus Tools 已移除导航页，支持 <code>Ctrl+M</code> 客户端/服务端直切与 0~8191 从站模拟。</p>
           </div>
 
           <div class="spec-item">
@@ -889,11 +889,11 @@
         <div class="feature-list">
           <div class="feature-item">
             <div class="feature-title-row">
-              <h3>实时波形与 FFT 频谱分析</h3>
+              <h3>波形、FFT/CZT、Z域极点图与李萨如</h3>
               <span class="tag-new">UPGRADED</span>
             </div>
-            <div class="feature-meta">时域 PLOT/STEM · 6 窗 FFT · CSV/TXT 导入 (200,000 点)</div>
-            <p>支持协议分帧、数据流与本地多编码文件导入（含时间列自动反推采样率 <code>Fs</code>）；时/频双域独立视野，频域支持 6 种窗函数、幅度/dB、去直流、主峰标注及物理边界钳制。</p>
+            <div class="feature-meta">JustFloat (64路) · 100,000 点 · CZT 细化 · AR(p) 极点 · dr -lissajous</div>
+            <p>兼容 <code>FireWater</code> 与 <code>JustFloat</code> 高速浮点流及 200,000 点文件导入；支持 6 窗 FFT（至 65536 点）、CZT 窄带细化、前向最小二乘 Z域极点图，及命令按需解锁的 X-Y 李萨如图（余辉渐隐与同频相位差 Δφ 估算）。</p>
           </div>
 
           <div class="feature-item">
@@ -901,8 +901,8 @@
               <h3>卡尔曼助手与内置公式指南</h3>
               <span class="tag-new">NEW</span>
             </div>
-            <div class="feature-meta">1D / 2D(CV) · 3σ 野值门控 · 实时流热调参 · C99 代码</div>
-            <p>内置 5 套工况预设、Joseph 数值稳定协方差更新与对数刻度 Q/R 滑块；支持接入通信通道实时流（2,000 点在线瞬间回算）、一键导出零依赖嵌入式 C99 代码，并内置 8 大传感器实战公式指南。</p>
+            <div class="feature-meta">1D / 2D(CV) · 3σ 门控 · 文本/JustFloat 64路实时流 · C99 代码</div>
+            <p>内置 5 套工况预设、Joseph 数值稳定协方差更新与对数刻度 Q/R 滑块；支持接入文本或 <code>JustFloat</code> 64 路实时流（2,000 点在线瞬间回算）、一键导出零依赖 C99 代码，并内置 8 大传感器实战公式指南。</p>
           </div>
 
           <div class="feature-item">
@@ -916,10 +916,11 @@
 
           <div class="feature-item">
             <div class="feature-title-row">
-              <h3>PID 仿真与在线调参</h3>
+              <h3>PIDF 仿真、一键整定与抗扰验证</h3>
+              <span class="tag-new">UPGRADED</span>
             </div>
-            <div class="feature-meta">位置式抗饱和 PID · 6 项响应指标 · 5 种协议下发</div>
-            <p>内置一阶惯性纯滞后对象实时仿真与 6 套典型预设，支持运行中动态改 SP、自动计算超调、调节时间与 IAE，整定后一键下发至当前端口。</p>
+            <div class="feature-meta">不完全微分 Tf · 4 种 FOPDT 整定 · 扰动/白噪声验证 · 5 种下发</div>
+            <p>内置位置式 PIDF（带一阶低通不完全微分）与 4 种闭式一键参考整定（IMC-PID / IMC-PI / Cohen-Coon / Z-N）；支持负载阶跃扰动、固定种子白噪声抑噪对比、6 项指标计算与一键下发。</p>
           </div>
 
           <div class="feature-item">
@@ -951,7 +952,7 @@
               <h3>独立硬件扩展工程工具集</h3>
             </div>
             <div class="feature-meta">电阻计算器 · 位移线性度 · 精密电阻组合 · 二维码高清重绘</div>
-            <p>内置贴片丝印/色环电阻计算器及支持 Tab 补全的 <code>dr -</code> 命令系统，可按需解锁线性度校验、0.1% 精密电阻组合计算与 1200 DPI 二维码重绘工具，所有扩展窗口独立运行互不阻塞。</p>
+            <p>内置贴片丝印/色环电阻计算器及支持 Tab 补全的 <code>dr -</code> 命令系统，可按需解锁 X-Y 李萨如图（<code>dr -lissajous</code>）、线性度校验、0.1% 精密电阻组合与 1200 DPI 二维码重绘工具，独立窗口并行运行互不阻塞。</p>
           </div>
         </div>
       </div>
@@ -987,7 +988,7 @@
           <div class="step-item">
             <div class="step-idx">04</div>
             <h3>查阅完整手册</h3>
-            <p>各协议配置、FFT 频谱、分布拟合、PID、滤波器设计、卡尔曼滤波实战指南及命令说明，请查看 <a href="manual.html" target="_blank">在线用户手册</a>。</p>
+            <p>各协议配置、JustFloat/CZT/Z域极点图/李萨如图、分布拟合、PIDF 一键整定、滤波器设计、卡尔曼实战指南及命令说明，请查看 <a href="manual.html" target="_blank">在线用户手册</a>。</p>
           </div>
         </div>
 

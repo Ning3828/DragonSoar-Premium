@@ -472,11 +472,11 @@
 
   <!-- 封面页眉 -->
   <header class="doc-header">
-    <div class="doc-badge">用户手册 · USER MANUAL · V26.12.24 · Rev 5.4</div>
+    <div class="doc-badge">用户手册 · USER MANUAL · V26.12.26 · Rev 5.4</div>
     <h1 class="doc-title">DragonSoar-Premium 用户手册</h1>
-    <p class="doc-subtitle">多协议嵌入式通信调试、实时波形与 FFT 频谱分析、统计分布拟合、PID 仿真调参、数字滤波器设计、卡尔曼滤波助手、电阻计算与多芯片串口 ISP 烧录一体化工具</p>
+    <p class="doc-subtitle">多协议嵌入式通信调试、实时波形（JustFloat）/ FFT-CZT 频谱 / Z域极点图 / 李萨如图分析、统计分布拟合、PIDF 仿真与一键整定、数字滤波器设计、卡尔曼滤波助手、电阻计算与多芯片串口 ISP 烧录一体化工具</p>
     <div class="doc-meta">
-      <span><strong>适用版本：</strong>V26.12.24 · Rev 5.4 [0x3598.433]（更新日期：2026-12-24）</span>
+      <span><strong>适用版本：</strong>V26.12.26 · Rev 5.4（手册同步日期：2026-12-26）</span>
       <span><strong>适用平台：</strong>Windows 32-bit（原生兼容 Windows 10 / 11 32 位与 64 位系统，高分屏 DPI 自适应）</span>
       <span><strong>配置文件：</strong>DragonSoar-Premium.ini / ImitateDevice.json / license.lic</span>
       <span><strong>默认编码：</strong>GBK（支持无缝切换 UTF-8）</span>
@@ -495,20 +495,21 @@
       <li><a href="#sec6">6. Modbus 调试与独立 Modbus Tools</a></li>
       <li><a href="#sec7">7. HTTP 接口调试</a></li>
       <li><a href="#sec8">8. CAN / CAN FD 总线调试</a></li>
-      <li><a href="#sec9">9. 曲线与 FFT、分布拟合、PID 与滤波器设计</a></li>
+      <li><a href="#sec9">9. 曲线分析（FFT/CZT/Z域/李萨如）、拟合、PIDF 与滤波器</a></li>
       <li><a href="#sec10">10. 卡尔曼助手与滤波实战指南（完整版）</a></li>
       <li><a href="#sec11">11. 多条发送、文件操作与模拟设备</a></li>
       <li><a href="#sec12">12. 内置多芯片串口 ISP 程序下载</a></li>
       <li><a href="#sec13">13. 贴片丝印与色环电阻计算器</a></li>
       <li><a href="#sec14">14. 日志搜索、内置命令、独立窗口与快捷键</a></li>
       <li><a href="#sec15">15. 常见问题快速排查</a></li>
+      <li><a href="#sec16">16. 附录：版本演进、声明与致谢</a></li>
     </ul>
   </nav>
 
   <!-- 1. 软件概述与主界面布局详解 -->
   <section id="sec1">
     <h2>1. 软件概述与主界面布局详解</h2>
-    <p><strong>DragonSoar-Premium</strong> 是一款面向嵌入式研发、硬件测试、传感器标定与工业协议联调的桌面级综合调试套件。软件采用原生 C++ / Qt（MinGW 32-bit）无边框高分屏自适应架构，零外部命令行工具依赖，集成了六大独立通信通道（串口、MQTT、TCP/UDP、Modbus、HTTP、CAN）、五大信号分析与算法工作台（实时波形与 FFT 频谱、统计分布拟合、PID 仿真调参、FIR/IIR 数字滤波器设计、卡尔曼滤波助手及内置公式指南）、贴片丝印与色环电阻计算器、数据显示区实时搜索、支持 Tab 自动补全的内置命令解析器、100 条快捷队列发送、流控文件传输、规则化模拟设备应答以及内置多芯片串口 ISP 烧录引擎。</p>
+    <p><strong>DragonSoar-Premium</strong> 是一款面向嵌入式研发、硬件测试、传感器标定与工业协议联调的桌面级综合调试套件。软件采用原生 C++ / Qt（MinGW 32-bit）无边框高分屏自适应架构，零外部命令行工具依赖，集成了六大独立通信通道（串口、MQTT、TCP/UDP、Modbus、HTTP、CAN）、五大信号分析与算法工作台（实时波形/JustFloat 与 FFT-CZT/Z域极点图/李萨如图、统计分布拟合、PIDF 仿真与一键整定、FIR/IIR 数字滤波器设计、卡尔曼滤波助手及内置公式指南）、贴片丝印与色环电阻计算器、数据显示区实时搜索、支持 Tab 自动补全的内置命令解析器、100 条快捷队列发送、流控文件传输、规则化模拟设备应答以及内置多芯片串口 ISP 烧录引擎。</p>
 
     <h3>1.1 主界面六大功能分区</h3>
     <p>主界面主体采用三栏水平 + 中栏上下可自由拖拽的分割器（<code>Splitter</code>）布局，用户可根据显示器分辨率任意拖动分隔条调整各面板比例。</p>
@@ -534,7 +535,7 @@
         </tr>
         <tr>
           <td><strong>中上结果显示与分析区</strong></td>
-          <td>包含六个功能页签：<strong>数据显示</strong>（工业日志语法高亮，内置可收起 <kbd>Ctrl+F</kbd> 实时搜索栏，50 ms 批量刷屏防卡顿，最多保留 5000 行缓冲；同时承载内置卡尔曼富文本公式指南）、<strong>曲线显示</strong>（多通道实时波形、本地 CSV/TXT 导入与 FFT 频谱分析）、<strong>分布拟合器</strong>（6 种统计视图与 9 种概率分布拟合）、<strong>PID 调试工具</strong>（实时仿真、6 项指标与参数下发）、<strong>滤波器设计</strong>（14 种响应、IIR/FIR 引擎、9 种分析视图、C/CMSIS-DSP 代码导出与系数下发）和<strong>卡尔曼助手</strong>（1D/2D CV 双模型、3σ 门控、实时通道流热调参、C99 代码生成与参数下发）。</td>
+          <td>包含六个功能页签：<strong>数据显示</strong>（工业日志语法高亮，内置可收起 <kbd>Ctrl+F</kbd> 实时搜索栏，50 ms 批量刷屏防卡顿，最多保留 5000 行缓冲；同时承载内置卡尔曼富文本公式指南）、<strong>曲线显示</strong>（多通道实时波形、<code>JustFloat</code> 高速浮点流、本地 CSV/TXT 导入、FFT/CZT 细化频谱、Z域 AR(p) 极点图及命令解锁的 X-Y 李萨如图）、<strong>分布拟合器</strong>（6 种统计视图与 9 种概率分布拟合）、<strong>PID 调试工具</strong>（位置式 PIDF 不完全微分、4 种一键参考整定、扰动/噪声验证、6 项指标与参数下发）、<strong>滤波器设计</strong>（14 种响应、IIR/FIR 引擎、9 种分析视图、C/CMSIS-DSP 代码导出与系数下发）和<strong>卡尔曼助手</strong>（1D/2D CV 双模型、3σ 门控、文本/JustFloat 64 路实时流热调参、C99 代码生成与参数下发）。</td>
         </tr>
         <tr>
           <td><strong>中下发送与操作区</strong></td>
@@ -575,7 +576,7 @@
         </tr>
         <tr>
           <td><strong>Json 格式化显示</strong></td>
-          <td>勾选后，文本接收模式下若收到的载荷为合法 JSON 字符串，软件会自动按缩进排版展开，大幅提升物联网与调试报文可读性。</td>
+          <td>勾选后，文本接收模式下若收到的载荷为合法 JSON 字符串，软件会自动按缩进排版展开，大幅提升物联网与调试报文可读性。<strong>注意：</strong>若串口设备上报的是带缩进换行的<strong>多行 JSON</strong>，请保持【换行断帧】关闭，以免被逐行拆碎导致解析失败。</td>
         </tr>
         <tr>
           <td><strong>编码格式</strong></td>
@@ -585,7 +586,7 @@
     </table>
 
     <h3>1.3 版本号标识规则说明</h3>
-    <p>自 <code>Rev 5.4</code> 起软件采用结构化嵌入式版本规范，完整格式形如 <code>V26.12.24 · Rev 5.4 [0x3598.433]</code>：其中 <code>V26.12.24</code> 为构建日期版本（<code>YY.MM.DD</code>），<code>Rev 5.4</code> 为主次修订号，方括号内 <code>0x3598</code> 为可逆 16 位十六进制日期编码（按 <code>[年-2000 (7bit) | 月 (4bit) | 日 (5bit)]</code> 位打包，覆盖 2000~2127 年且单调递增），后缀 <code>433</code> 为自动递增构建序号。可随时按 <kbd>Shift+A</kbd> 查看当前完整版本与编译时间。</p>
+    <p>自 <code>Rev 5.4</code> 起软件采用结构化嵌入式版本规范，完整格式形如 <code>V26.12.24 · Rev 5.4 [0x3598.434]</code>：其中 <code>V26.12.24</code> 为构建日期版本（<code>YY.MM.DD</code>），<code>Rev 5.4</code> 为主次修订号，方括号内 <code>0x3598</code> 为可逆 16 位十六进制日期编码（按 <code>[年-2000 (7bit) | 月 (4bit) | 日 (5bit)]</code> 位打包，覆盖 2000~2127 年且单调递增），后缀 <code>434</code> 为自动递增构建序号。各页面分组框顶部边距已统一标准化（<code>18 px</code>），保障高分屏多 DPI 缩放下标题与控件清晰不重叠。可随时按 <kbd>Shift+A</kbd> 查看当前完整版本与编译时间。</p>
   </section>
 
   <!-- 2. 首次启动、单实例与本地授权激活 -->
@@ -646,12 +647,17 @@
         <tr>
           <td><strong>RTS / DTR 控制</strong></td>
           <td>独立复选框，打开后可随时切换</td>
-          <td>直接控制硬件串口的 RTS / DTR 引脚电平，可用于手动复位单片机或切换 RS-485 方向。</td>
+          <td>直接控制硬件串口的 RTS / DTR 引脚电平，可用于手动复位单片机或切换 RS-485 方向（与右侧【换行断帧】等距两端对齐排布）。</td>
+        </tr>
+        <tr>
+          <td><strong>换行断帧</strong></td>
+          <td>复选框，<strong>默认不勾选</strong>（自动记忆至 <code>.ini</code>）</td>
+          <td>仅作用于<strong>接收端</strong>，可热切换。勾选后文本模式优先按 <code>\n</code>（<code>0x0A</code>）立即切帧，天然兼容 <code>\r\n</code> 与 <code>\n</code> 且避免跨包 <code>\r|\n</code> 误切出空行；未收到换行符的半帧仍按【断帧时间】兜底。若接收多行格式化 JSON 或多行 AT 菜单，建议保持关闭。</td>
         </tr>
         <tr>
           <td><strong>断帧时间 (ms)</strong></td>
           <td><code>0 ~ 5000 ms</code>（默认 <code>10 ms</code>）</td>
-          <td>用于合并被操作系统拆散的连续数据包：设为 <code>0</code> 时收到字节立即透传输出；设为大于 <code>0</code> 时在空闲超过设定毫秒数后合为一帧输出；单帧缓冲满 <code>64 KB</code> 时自动强制分包防内存暴涨。</td>
+          <td>与【换行断帧】和【Hex 接收】按四级优先级协同工作：<br>① <strong>设为 0（最高优先级）：</strong>立即清空残留并零缓冲直出，推荐用于 1 kHz+ 高速 <code>JustFloat</code> 波形透传；<br>② <strong>开启【换行断帧】且未勾【Hex 接收】：</strong>按 <code>\n</code> 立即切帧，单行无换行达 <code>4 KB</code> 或首包等待达 <code>500 ms</code> 强制刷出；<br>③ <strong>勾选【Hex 接收】（自动旁路）：</strong>主窗口自动联动旁路换行检测，严格走纯空闲超时断帧（上限 <code>64 KB</code>），避免二进制载荷撞上 <code>0x0A</code> 误切帧；<br>④ <strong>500 ms 首包最大等待兜底：</strong>所有缓冲模式下均从首包到达开始计时，满 <code>500 ms</code> 强制刷出，杜绝发送间隔小于断帧时间时“一直憋包、停发才吐出”的定时器饿死现象。</td>
         </tr>
       </tbody>
     </table>
@@ -755,7 +761,7 @@
     <ol>
       <li><strong>选择协议与底层链路：</strong>支持 <strong>Modbus RTU</strong>（基于串口，波特率 <code>9600 ~ 256000</code> 可编辑，自动附加并校验 2 字节 CRC-16，支持粘包错位自动滑窗恢复）与 <strong>Modbus TCP</strong>（默认 <code>127.0.0.1:502</code>，自动封装 6 字节 MBAP 头与自增事务 ID）。</li>
       <li><strong>配置寄存器请求：</strong>填写从站<strong>设备 ID</strong>（支持十进制如 <code>1</code> 或十六进制如 <code>0x01</code>）、选择功能码、输入起始地址及读写个数/写入值（写入多个寄存器或线圈时，数值可用空格、逗号或分号分隔）。</li>
-      <li><strong>实时帧预览与自动解析：</strong>修改任意参数时，软件会自动勾选左侧 <strong>Hex 收发</strong>并将完整标准报文同步填入底部<strong>数据编辑</strong>区；点击<strong>读取 / 写入</strong>后，返回报文会自动校验并解析显示在“读取值”框与数据显示区（若从站返回异常功能码如 <code>0x83</code>，会自动识别并提示异常码含义）。</li>
+      <li><strong>自动组包与两种发送方式：</strong>修改上述任意参数时，软件会自动实时组装完整 Modbus 报文（RTU 自动追加 CRC-16，TCP 自动封装 MBAP 头），自动勾选左侧 <strong>Hex 接收 / Hex 发送</strong>并同步填入底部<strong>数据编辑</strong>区。既可直接点击左侧<strong>读取 / 写入</strong>发起请求并查看解析结果（含 <code>[Modbus解析]</code> 摘要与异常码如 <code>0x83</code> 自动识别），也可在编辑区手动微调字节后点击【发送数据】（<kbd>Ctrl+Enter</kbd>）发送。</li>
     </ol>
 
     <h4>常用 Modbus 功能码速查</h4>
@@ -777,12 +783,13 @@
       </tbody>
     </table>
 
-    <h3>6.2 独立扩展窗口：Modbus Tools</h3>
-    <p>点击左侧 Modbus 页签底部的 <strong>Modbus Tools 导航 / 客户端 / 服务端</strong> 按钮，可弹出遵循 <code>Modbus-IEC 61158</code> 规范的独立专业联调窗口，覆盖 <code>0 ~ 8191</code> 完整地址空间：</p>
+    <h3>6.2 独立扩展窗口：Modbus 客户端 / 服务端（已移除导航页）</h3>
+    <p>独立工具已取消原中间“导航页”，改为直达工作流：直接点击左侧【Modbus】页签底部的 <strong>【Modbus 客户端】</strong> 或 <strong>【Modbus 服务端】</strong> 按钮，即可启动对应的独立调试窗口（可与主窗口并行操作），完整覆盖 <code>0 ~ 8191</code>（<code>0x0000 ~ 0x1FFF</code>）地址空间：</p>
     <ul>
-      <li><strong>Modbus Client（主站客户端）：</strong>支持 RTU / TCP 切换、从机地址 <code>1 ~ 247</code>、4 类寄存器（线圈、离散输入、输入寄存器、保持寄存器）单次 <code>1 ~ 10</code> 个连续读写，并额外支持保持寄存器专用的<strong>读取-写入（功能码 0x17）</strong>复合请求。按 <kbd>Shift+S</kbd> 打开扩展设置，可配置串口参数、响应超时（默认 <code>1000 ms</code>）与失败重试次数（默认 <code>3</code> 次）。</li>
-      <li><strong>Modbus Server（从站模拟器）：</strong>支持 RTU（填写 <code>COMx</code>）或 TCP（填写 <code>IP:Port</code>）启动从站；提供<strong>状态忙（返回 Busy 异常）</strong>与<strong>只监听（RTU 静默抓包不应答）</strong>开关；界面以 10 地址滑动窗口同步展示全部 4 类寄存器，切换起始地址时内部寄存器表数据持久保留不丢失，外部主站写入时界面实时高亮刷新。</li>
-      <li><strong>独立窗口快捷键：</strong><kbd>Ctrl+L</kbd> 连接/启动、<kbd>Ctrl+D</kbd> 断开/停止、<kbd>Shift+S</kbd> 扩展参数设置、<kbd>Ctrl+Q</kbd> 返回导航页。</li>
+      <li><strong>一键直切：</strong>在独立窗口顶部菜单栏选择【客户端/服务端切换】，或直接按快捷键 <kbd>Ctrl+M</kbd>，即可在主机与从机界面之间无缝直切（切换前建议先断开当前串口或 Socket 连接，避免端口占用冲突）。</li>
+      <li><strong>Modbus 客户端（主机）：</strong>支持 RTU / TCP 切换（共用【端口】输入框：RTU 填 <code>COM3</code>，TCP 填 <code>127.0.0.1:502</code>）、从机地址 <code>1 ~ 247</code>、4 类寄存器单次 <code>1 ~ 10</code> 个连续读写，并额外支持保持寄存器专用的<strong>读取-写入（功能码 0x17）</strong>复合请求。按 <kbd>Shift+S</kbd>（顶部【扩展选项 → 扩展设置】）可配置串口参数、响应超时（默认 <code>1000 ms</code>）与重试次数（默认 <code>3</code> 次）。</li>
+      <li><strong>Modbus 服务端（从机）：</strong>仅通过独立窗口使用；支持<strong>状态忙（返回 0x06 Busy 异常）</strong>与<strong>只监听（RTU 静默抓包不应答）</strong>开关；界面按【起始】地址滑动显示连续 10 个地址，切换起始地址不会丢失已写入的数据，外部主站写入时界面实时高亮刷新。</li>
+      <li><strong>独立窗口快捷键：</strong><kbd>Ctrl+M</kbd> 客户端/服务端直切、<kbd>Ctrl+L</kbd> 连接/启动、<kbd>Ctrl+D</kbd> 断开/停止、<kbd>Shift+S</kbd> 扩展参数设置。</li>
     </ul>
   </section>
 
@@ -814,30 +821,56 @@
 
   <!-- 9. 曲线与 FFT、分布拟合、PID 与滤波器设计 -->
   <section id="sec9">
-    <h2>9. 曲线与 FFT、分布拟合、PID 与滤波器设计</h2>
+    <h2>9. 曲线分析（FFT/CZT/Z域/李萨如）、分布拟合、PIDF 与滤波器设计</h2>
     <p>中上结果区集成了五大高频工程分析与设计工作台（本章介绍前四项，第 10 章专题详解<strong>卡尔曼助手</strong>），全部采用原生绘制引擎，支持主题自适应、悬停十字虚线准星与浮动精确坐标框、滚轮缩放、左键拖拽平移与双击画布一键复位。</p>
 
-    <h3>9.1 实时曲线显示与 FFT 频谱分析</h3>
-    <p>集成了多通道实时波形绘图、本地 <code>CSV / TXT</code> 大容量波形导入以及原生 <strong>FFT 频谱分析</strong>引擎，可一键在时域与频域间切换并独立保存各自视野。</p>
+    <h3>9.1 曲线显示：JustFloat、FFT/CZT、Z域极点图与 X-Y 李萨如图</h3>
+    <p>集成了多通道实时波形绘图（兼容文本与 <code>JustFloat</code> 高速二进制浮点流）、大容量 <code>CSV / TXT</code> 导入、<strong>频域 FFT / CZT 细化</strong>、<strong>Z域 AR(p) 极点辨识</strong>及按需命令解锁的 <strong>X-Y 李萨如图</strong>分析视图，各视图通过底部工具栏<strong>【视图】</strong>下拉框一键切换并各自保存独立视野。</p>
+
+    <h4>（1）三种实时解析模式与缓冲容量</h4>
     <ul>
-      <li><strong>两种实时采集解析模式：</strong>
-        <ul>
-          <li><strong>数据协议模式（推荐）：</strong>以换行符（<code>\r\n</code> 或 <code>\n</code>）作为一帧结束，帧内多个数值用空格、中英文逗号或分号分隔（例如 <code>12.5 24.8 36.1\r\n</code> 或 <code>25.1, 25.3\r\n</code>），非数值行自动跳过，软件自动按列拆分为 <code>CH1, CH2, CH3...</code> 独立曲线。</li>
-          <li><strong>数据流模式：</strong>不依赖分隔符与换行符，直接将接收到的每个原始字节转为 <code>0 ~ 255</code> 无符号整数逐点绘出。</li>
-        </ul>
-      </li>
-      <li><strong>时域显示样式与包络抽稀：</strong>支持 <strong>PLOT（连续折线）</strong> 与 <strong>STEM（离散散点）</strong> 切换；实时模式单通道缓存 <code>20,000</code> 点，高密度波形下 <code>PLOT</code> 模式自动按像素列执行 <code>min / max</code> 包络抽稀，既保证 60FPS 流畅刷新，又完整保留瞬态尖峰毛刺不丢失。</li>
-      <li><strong>本地波形文件导入（CSV / TXT）：</strong>点击顶部<strong>导入文件</strong>即可加载离线采集数据（单通道上限 <code>200,000</code> 点）。解析器自动识别 <strong>UTF-8 / UTF-16 / GB18030</strong> 编码与常见分隔符、跳过 <code>#</code> 注释与前 5 行非数值表头、单行多值自动转置；若首列识别为时间轴（如 <code>Time(ms)</code> / <code>Time(s)</code>），软件自动按相邻时间差中位数反推采样率 <code>Fs</code> 并同步填入 FFT 栏；重复导入同名文件时自动替换旧曲线。</li>
-      <li><strong>频域 FFT 频谱分析：</strong>点击顶部<strong>【当前: 时域】</strong>按钮可一键切至<strong>【当前: 频域】</strong>（自动展开 FFT 参数栏，同时置灰时域样式下拉框，频域固定采用垂直火柴棒谱线显示，高密度多通道半透明按列取峰）：
-        <ul>
-          <li><strong>完整 FFT 参数：</strong>支持自定义采样率 <code>Fs</code>（<code>0.001 ~ 1e9 Hz</code>）、<strong>6 种周期窗函数</strong>（<code>Hann</code> / <code>Hamming</code> / <code>Blackman</code> / <code>Rectangular</code> / <code>Flat Top</code> / <code>Bartlett</code>）、<strong>幅度 / dB</strong> 纵轴切换（dB 噪底钳制在 <code>-140 dB</code> 并绘制基准虚线）、<strong>自动或定长点数</strong>（<code>256 ~ 16384</code>）以及<strong>去直流（DC）</strong>开关（至少 4 个采样点起算，内置 90 ms 节流）。</li>
-          <li><strong>主峰标注与视野钳制：</strong>当可见曲线 ≤ 4 条时，画布自动在频谱最高峰处标注主峰频率与幅值，同时底部信息栏给出点数 <code>N</code> 与频率分辨率 <code>Δf = Fs / N</code>；频域滚轮缩放与拖拽严格执行物理边界钳制（横轴锁定 <code>[0, Fs/2]</code>，幅度 ≥ 0，dB 锁定 <code>[-140, 120] dB</code>），火柴棒杆底始终精准锚定。</li>
-        </ul>
-      </li>
-      <li><strong>交互与导出：</strong>鼠标靠近数据点（14 px 内）自动吸附高亮并弹出圆角读数卡片，空白处显示十字准星与光标坐标；单击右上角图例条目可独立隐藏/恢复对应通道；点击<strong>保存曲线</strong>可导出 <strong>PNG 图片</strong> 或 <strong>UTF-8 BOM CSV</strong>（时域默认前缀 <code>curve_</code>，频域默认前缀 <code>spectrum_</code>，同频网格合并单列频率，异网格按通道成对输出）。</li>
+      <li><strong>数据协议（兼容 VOFA+ FireWater 纯数值格式）：</strong>以 <code>\r\n</code>（或 <code>\n</code>、<code>\r</code>）结尾的一行数值，兼容空格、制表符及中英文逗号/分号分隔（如 <code>12.5 24.8 36.1\r\n</code>），非数值行自动跳过，自动拆分为 <code>CH1, CH2...</code> 独立曲线。</li>
+      <li><strong>数据流（RawData）：</strong>逐字节按 <code>0 ~ 255</code> 无符号整数直接解析原始字节流，生成 <code>Stream</code> 通道。</li>
+      <li><strong>JustFloat（高速二进制小端浮点流）：</strong>专为电机 FOC、传感器 1 kHz+ 高频采样设计，帧格式为 <code>[ch0(4B float 小端)] ... [chN-1(4B float 小端)] + {0x00, 0x00, 0x80, 0x7F}</code>。单帧最多支持 <strong>64 路浮点通道</strong>（同源混有文本协议时自动命名为 <code>JF1, JF2...</code>）；内置 4 字节对齐帧尾探测、粘包/拆包缓存、半帧/丢字节自动重同步及 <code>NaN/Inf</code> 过滤。<strong>高速串口建议：</strong>1 kHz 以上请将左侧【断帧时间】设为 <code>0 ms</code> 零缓冲直出。<br>
+        免硬件快速自测帧（勾选 Hex 发送，<code>CH1 = 1.5, CH2 = -2.25</code>）：<code>00 00 C0 3F 00 00 10 C0 00 00 80 7F</code></li>
+      <li><strong>实时缓冲与时域样式：</strong>单通道最多保留最新 <strong><code>100,000</code> 点</strong>（均摊批量裁剪，高频满缓冲无卡顿）；底部【形式】下拉框仅作用于时域波形，支持 <strong>PLOT（连续折线，高密度自动 pixel min/max 包络抽稀保留毛刺）</strong> 与 <strong>STEM（离散散点）</strong>。</li>
+    </ul>
+
+    <h4>（2）频域 FFT / CZT 局部细化视图</h4>
+    <ul>
+      <li><strong>常规 FFT 参数：</strong>采样率 <code>Fs</code>（<code>0.001 ~ 1e9 Hz</code>，与 Z 域双向联动）、<strong>6 种周期窗函数</strong>（<code>Hann</code> / <code>Hamming</code> / <code>Blackman</code> / <code>Rectangular</code> / <code>Flat Top</code> / <code>Bartlett</code>）、<strong>幅度 / dB</strong> 纵轴（dB 噪底锚定 <code>-140 dB</code>）、<strong>自动或定长点数（<code>256 ~ 65536</code>）</strong>及<strong>去直流（DC）</strong>（至少 4 点起算，90 ms 刷新节流）。实时频谱摘要已排布于第 1 行「去直流」右侧空位并支持悬停 ToolTip，避免长通道名被截断。</li>
+      <li><strong>CZT 细化（Bluestein 线性调频 Z 变换 / Zoom-FFT）：</strong>勾选第 2 行【CZT细化】后，沿单位圆弧段 <code>[f1, f2]</code> 高分辨率计算 <code>256 / 512 / 1024 / 2048</code> 个细化频点，无需超长采样即可消除常规 FFT 栅栏效应（可将窄带步进压至 <code>0.01 Hz</code> 级），横轴自动锁定在 <code>[f1, f2]</code>，摘要标出 <code>[CZT]</code> 标签。</li>
+      <li><strong>主峰与物理边界钳制：</strong>可见曲线 ≤ 4 条时图内自动标注主峰；普通 FFT 横轴锁定 <code>[0, Fs/2]</code>、幅度 ≥ 0、dB 锁定 <code>[-140, 120] dB</code>；火柴棒杆底始终精准锚定。</li>
+    </ul>
+
+    <h4>（3）Z域 极点图（前向最小二乘 AR(p) 辨识）与工程取舍说明</h4>
+    <p>对实测波形拟合 <code>p</code> 阶前向最小二乘自回归模型 <strong>AR(p)</strong>（Covariance / Prony 法配合 Aberth-Ehrlich 复多项式求根），在严格 <strong>1:1 等比例</strong> Z 复平面上同时读取振荡频率与阻尼比 <code>ζ</code>（适合分析 PID 欠阻尼振铃、机械共振或发散振荡；参数栏与频域等高双行，切视图画布不跳动）。</p>
+    <div class="callout callout-info">
+      <strong>工程取舍说明（为何不做“直接 Z 变换”、为何“只画极点不画零点”）：</strong>
+      <ul style="margin: 6px 0 0; padding-left: 18px;">
+        <li><strong>为何不对波形做“直接 Z 变换”：</strong>Z 域极点本质是“系统传递函数”的属性。若直接对有限长 N 点实测序列套用 <code>X(z) = Σ x[n]·z⁻ⁿ</code>，展开后仅是一个 N-1 阶纯零点多项式（原点 <code>z=0</code> 处堆着 N-1 个平凡极点），复平面其余位置没有任何有效极点，无法反映系统共振与阻尼。不同于【滤波器设计】已知 <code>H(z)=B(z)/A(z)</code>，【曲线显示】仅有单路输出波形而无输入激励，必须依靠参数化 AR 辨识反推等效极点。</li>
+        <li><strong>为何“只画极点、不画零点”：</strong>对闭环振铃、共振及衰减/发散响应，核心指标（稳定性 <code>|z|</code>、振荡频率 <code>θ</code>、阻尼比 <code>ζ</code>）全部由极点决定。在未知输入激励下强行同时反推零点（ARMA 模型）需非线性迭代优化，计算慢、易陷局部最优且零点对噪声极度敏感，实战性价比远低于数值稳定的前向最小二乘全极点模型。</li>
+        <li><strong>与 FFT/CZT 的分工及阶数选型：</strong>看稳态频率成分、谐波与窄带频偏优先用无参数的【频域 FFT/CZT】；判断瞬态响应稳定裕度与阻尼比 <code>ζ</code> 再切至【Z域 极点图】。<strong>AR 阶数</strong>（<code>2 ~ 16</code>，默认 <code>6</code>）建议取 <code>4 ~ 8</code> 阶（每对共轭极点对应 1 个振荡模态，过小漏模态、过大易引入噪声伪极点）；分析长度 <code>256 ~ 4096 点 / 全部</code>（至少需 <code>2p + 4</code> 点）。</li>
+      </ul>
+    </div>
+    <p><strong>极点判读与告警：</strong>单位圆（红色虚线 <code>|z|=1</code>）内表示衰减稳定，越靠近圆心衰减越快；突破单位圆（<code>|z| &gt; 1.001</code>）自动加绘红色外圈并在摘要提示 <code>[发散]</code>。悬停任意极点 <code>×</code> 自动吸附显示 <code>z = Re ± Im·j</code>、<code>|z|</code>、极角 <code>∠</code>、频率 <code>f</code> 与阻尼比 <code>ζ</code>；默认叠加 <code>|z|=0.5 / 0.8</code> 同心圆与 <code>0 / Fs/8 / Fs/4 / 3Fs/8 / Fs/2</code> 频率射线刻度。</p>
+
+    <h4>（4）X-Y 李萨如图（默认隐藏，命令 <code>dr -lissajous</code> 解锁）</h4>
+    <p>为防止不了解前置条件时误用误判，李萨如图视图默认不出现在【视图】下拉框中，也不写入 <code>.ini</code> 配置文件（<strong>每次启动自动恢复隐藏</strong>）。在底部【数据编辑】区输入公开命令 <code>dr -lissajous</code> 并按 <kbd>Alt+Enter</kbd> 解锁（需有效授权）：执行后<strong>不自动跳转页签或切换视图</strong>，并在【数据显示】区完整输出以下 4 条使用前提：</p>
+    <ol>
+      <li><strong>同源同步采样：</strong>X / Y 须为同一帧内的 2 路同步通道（数据协议同行多列、JustFloat 同帧多通道或同一多列 CSV），异步通道无相位意义。</li>
+      <li><strong>余辉点数控制：</strong>通过【余辉】下拉框（<code>256 / 512 / 1024 / 2048 / 4096 / 全部</code>，默认 <code>512 点</code>）截取最新配对样本，并开启 <strong>12 级荧光青余辉渐隐 + 亮黄最新点</strong>，防止实时流轨迹糊成色块并直观标出旋转方向。</li>
+      <li><strong>去直流与等比例 1:1：</strong>默认勾选<strong>去直流</strong>（扣除偏置使图形居中原点）与<strong>等比例 1:1</strong>（测相位与正交圆必开）；两路幅值量纲悬殊时（如电压 vs 12 位 ADC 码值）取消勾选【等比例 1:1】即可各自铺满画布。</li>
+      <li><strong>同频相位差 Δφ 实时估算与防误导告警：</strong>基于交流分量实时计算皮尔逊相关系数 <code>r = cos(Δφ)</code> 与归一化有向面积 <code>sin(Δφ)</code>，直接给出 <code>同频Δφ ≈ ±xx.x°（Y超前X / Y滞后X / 同相 / 反相）</code>。当相干度 <code>√(r² + s²) &lt; 0.25</code>（如 1:2 八字形、2:3 异频结或白噪声）时自动提示<strong>“疑似异频/弱相关（同频相位差无定义）”</strong>，避免误报 90°；并自动提示 <code>[同通道自检]</code> 与 <code>[非同源/点数不等]</code>。悬停吸附显示 X/Y 值、极径 <code>r</code> 与极角 <code>∠</code>。</li>
+    </ol>
+
+    <h4>（5）本地导入（CSV / TXT）、交互与导出前缀</h4>
+    <ul>
+      <li><strong>大容量文件导入：</strong>单通道上限 <code>200,000</code> 点，自动识别 <strong>UTF-8 / UTF-16 / GB18030</strong> 编码、分隔符、<code>#</code> 注释与前 5 行表头、单行多值转置；首列含时间表头（如 <code>Time(ms)</code> / <code>Time(s)</code>）时自动按相邻差中位数反推采样率 <code>Fs</code> 并同步填入频域与 Z 域。重复导入同名文件自动替换。</li>
+      <li><strong>保存曲线（PNG / UTF-8 BOM CSV）：</strong>导出前缀按当前视图自动区分——时域 <code>curve_</code>、FFT <code>spectrum_</code>、CZT <code>czt_</code>、Z 域 <code>zplane_</code>（含全部极点 <code>Re/Im/|z|/Angle/Freq/Damping/Dominant/Stable</code>）、李萨如图 <code>lissajous_</code>（含 <code>Index, X, Y</code>）。</li>
     </ul>
     <div class="callout callout-info">
-      <strong>性能与隔离机制：</strong>实时采集遵循页签激活隔离原则——仅在停留在「曲线显示」页签时向曲线喂数，避免切去查看日志或调参时后台无谓消耗 CPU；导入离线大数据文件（最高 20 万点）则全程常驻画布，可随时切回进行时域/频域交互分析。
+      <strong>性能与隔离机制：</strong>实时采集仅在停留在「曲线显示」页签时喂入新数据，避免切去查看日志或调参时后台无谓消耗 CPU；导入离线大数据文件（最高 20 万点）则全程常驻画布，可随时切回各视图交互分析。
     </div>
 
     <h3>9.2 分布拟合器</h3>
@@ -931,10 +964,10 @@
       <p style="margin-bottom:0;"><strong>保存结果：</strong>点击顶部<strong>保存曲线</strong>可保存拟合图（<code>PNG</code>）或过滤后的样本数据（<code>CSV</code>）。</p>
     </div>
 
-    <h3 id="sec9-3">9.3 PID 调试工具</h3>
-    <p><strong>PID 调试工具</strong>内置<strong>位置式 PID 控制器（带积分抗饱和 Anti-Windup）</strong>与<strong>一阶惯性 + 纯滞后被控对象</strong>离散仿真引擎（固定步长 <code>10 ms</code>，50 FPS 定时驱动，支持 <code>1x / 2x / 5x / 10x</code> 倍速与 <code>5 ~ 600 s</code> 仿真时长）。支持实时曲线观察（红虚线设定值 <code>SP</code>、蓝实线实际值 <code>PV</code>、绿实线控制输出 <code>OUT</code>）、6 项响应品质指标自动计算、空画布与有数据画布全时十字准星读数、图像/CSV 导出，以及将整定好的参数按 5 种预设协议<strong>一键发送到左侧当前打开的通信通道</strong>。</p>
+    <h3 id="sec9-3">9.3 PID 调试工具（位置式 PIDF + 一键整定 + 扰动/噪声验证）</h3>
+    <p><strong>PID 调试工具</strong>内置<strong>位置式 PIDF 控制器（带积分抗饱和 + 不完全微分一阶低通滤波）</strong>与<strong>一阶惯性 + 纯滞后（FOPDT）被控对象</strong>离散仿真引擎（固定步长 <code>10 ms</code>，支持 <code>1x / 2x / 5x / 10x</code> 倍速与 <code>5 ~ 600 s</code> 仿真时长）。支持 4 种 FOPDT 闭式一键参考整定、负载阶跃扰动注入、测量白噪声对比验证、6 项响应品质指标自动计算、图像/CSV 导出（含扰动列），以及将参数按 5 种预设协议<strong>一键发送到左侧当前打开的通信通道</strong>。</p>
 
-    <h4>核心参数与 6 套内置预设速查</h4>
+    <h4>核心参数、一键参考整定与扰动/噪声验证速查</h4>
     <table>
       <thead>
         <tr>
@@ -945,35 +978,44 @@
       </thead>
       <tbody>
         <tr>
-          <td rowspan="3"><strong>控制器参数</strong></td>
+          <td rowspan="4"><strong>控制器参数</strong></td>
           <td><strong>Kp（比例）</strong></td>
-          <td>范围 <code>0.00 ~ 20.00</code>。决定纠偏力度；增大 <code>Kp</code> 响应更快、静差更小，过大则产生剧烈超调与等幅/发散振荡。</td>
+          <td>范围 <code>0.00 ~ 50.00</code>。决定纠偏力度；支持仿真运行中实时热调参。</td>
         </tr>
         <tr>
           <td><strong>Ki（积分）</strong></td>
-          <td>范围 <code>0.00 ~ 10.00</code>。消除稳态余差（内置输出饱和 <code>0~100%</code> 抗积分饱和保护）；过大会导致超调增大、调节变慢。</td>
+          <td>范围 <code>0.00 ~ 30.00</code>。消除稳态余差（内置输出饱和 <code>0~100%</code> 抗积分饱和保护）。</td>
         </tr>
         <tr>
           <td><strong>Kd（微分）</strong></td>
-          <td>范围 <code>0.00 ~ 10.00</code>。按误差变化率“提前刹车”抑制冲过头；过大会在真实传感器噪声下引起输出抖动。</td>
+          <td>范围 <code>0.00 ~ 20.00</code>。按误差变化率“提前刹车”抑制超调。</td>
+        </tr>
+        <tr>
+          <td><strong>不完全微分 Tf</strong></td>
+          <td>默认勾选，范围 <code>0.01 ~ 2.00 s</code>（默认 <code>0.05 s</code>）。给微分项串联一阶低通 <code>D(s) = Kd·s / (1 + Tf·s)</code>，大幅抑制测量噪声放大与设定值突变微分冲击（取消勾选可切回理想纯微分做对照）。</td>
         </tr>
         <tr>
           <td><strong>设定值 (%)</strong></td>
           <td><strong>SP（目标值）</strong></td>
-          <td>范围 <code>0.0 ~ 100.0%</code>（默认 <code>50.0%</code>）。<strong>仿真运行中途可直接拖动滑块动态改目标</strong>，实时验证阶跃跟踪能力。</td>
+          <td>范围 <code>0.0 ~ 100.0%</code>（默认 <code>50.0%</code>）。<strong>仿真运行中途可直接拖动滑块动态改目标</strong>，实时验证跟踪能力。</td>
         </tr>
         <tr>
-          <td rowspan="3"><strong>被控对象</strong></td>
-          <td><strong>增益 K</strong></td>
-          <td>范围 <code>0.1 ~ 10.0</code>（默认 <code>1.00</code>）。对象的静态放大倍数。</td>
+          <td rowspan="2"><strong>被控对象与<br>一键参考整定</strong></td>
+          <td><strong>K / T / L</strong></td>
+          <td>增益 <code>K: 0.1 ~ 10.0</code>（默认 <code>1.00</code>）、惯性 <code>T: 0.05 ~ 30.0 s</code>（默认 <code>1.00 s</code>）、纯滞后 <code>L: 0.00 ~ 5.00 s</code>（默认 <code>0.20 s</code>）。</td>
         </tr>
         <tr>
-          <td><strong>惯性 T (s)</strong></td>
-          <td>范围 <code>0.05 ~ 30.0 s</code>（默认 <code>1.00 s</code>）。电机调速类较小（<code>0.1 ~ 0.5 s</code>），电热炉/恒温箱类较大（<code>5 ~ 30 s</code>）。</td>
+          <td><strong>4 种闭式整定法</strong></td>
+          <td>点击<strong>一键参考整定</strong>按当前 <code>K / T / L</code> 自动计算填入（<code>L</code> 过小或超限自动安全保护并提示）：<br>• <strong>IMC-PID (平稳)：</strong>几乎无超调，<code>L=0</code> 同样有解（首选）；<br>• <strong>IMC-PI (无微分)：</strong>SIMC-PI，适合强噪声或无滞后快响应对象（如电机速度环）；<br>• <strong>Cohen-Coon：</strong>抗扰恢复更快，适合大纯滞后对象；<br>• <strong>Z-N (经典)：</strong>齐格勒-尼科尔斯开环反应曲线法 PID。</td>
         </tr>
         <tr>
-          <td><strong>滞后 L (s)</strong></td>
-          <td>范围 <code>0.00 ~ 5.00 s</code>（默认 <code>0.20 s</code>）。执行器动作到传感器感知的纯延时时间。</td>
+          <td rowspan="2"><strong>扰动与噪声验证</strong></td>
+          <td><strong>负载扰动</strong></td>
+          <td>勾选后在触发时刻（默认 <code>10.0 s</code>）向对象输入端自动注入阶跃负载扰动（<code>-50% ~ +50%</code>，默认 <code>-15.0%</code>，画布以琥珀色竖虚线标记）；运行中也可随时点击<strong>立即注入 / 撤除扰动</strong>。</td>
+        </tr>
+        <tr>
+          <td><strong>测量噪声</strong></td>
+          <td>在反馈测量值叠加高斯白噪声（标准差 <code>σ = 0.00 ~ 10.00</code>，默认 <code>0.80</code>），仅作用于反馈采样；每次<strong>重置</strong>恢复同一随机种子，确保开启/关闭不完全微分 Tf 的对照绝对公平。</td>
         </tr>
         <tr>
           <td><strong>内置预设</strong></td>
@@ -1007,12 +1049,20 @@
       <div class="example-title">实战示例 2：温控类大惯性 + 大滞后对象整定与在线联调下发</div>
       <ol>
         <li><strong>配置对象：</strong>左侧设为 <code>K=1.00, T=5.00 s, L=1.00 s</code>，顶部时长设为 <code>60s</code>、速度 <code>5x</code>。直接用“快速响应”启动会因 <code>1.00 s</code> 纯滞后引发大幅振荡。</li>
-        <li><strong>按“先 P、再 I、后 D”整定：</strong>重置后先设 <code>Kp=1.50, Ki=0, Kd=0</code> 确认基础平稳；再加 <code>Ki=0.25</code> 消静差；最后加 <code>Kd=0.60</code> 压制超调。运行中途可直接拖动 <code>SP</code> 滑块（如 <code>50% → 75%</code>）验证变目标跟踪。</li>
+        <li><strong>一键参考整定或手动精调：</strong>最省心方式是在【整定法】选 <strong>IMC-PID (平稳)</strong> 并点击<strong>一键参考整定</strong>（自动得 <code>Kp=2.75, Ki=0.50, Kd=1.25</code>），几乎零超调快速收敛至 50%；也可手动按“先 P、再 I、后 D”整定（如 <code>Kp=1.50 / Ki=0.25 / Kd=0.60</code>），运行中途拖动 <code>SP</code> 滑块（<code>50% → 75%</code>）验证变目标跟踪。</li>
         <li><strong>一键下发至下位机：</strong>在软件最左侧打开串口/网络/MQTT 端口，在 PID 页签左侧底部「参数发送」中选择匹配协议并点击<strong>发送参数到通信端口</strong>（勾选底部“发送新行”会自动附带 <code>\r\n</code>）：
           <div class="sample-data">• <code>PID:P,I,D</code> → <code>PID:4.00,1.20,0.30</code><br>• <code>JSON</code> → <code>{"kp":4.00,"ki":1.20,"kd":0.30}</code><br>• <code>JSON(+SP)</code> → <code>{"kp":4.00,"ki":1.20,"kd":0.30,"sp":50.0}</code><br>• <code>KV 键值</code> → <code>Kp=4.00,Ki=1.20,Kd=0.30</code><br>• <code>CSV 数值</code> → <code>4.00,1.20,0.30</code></div>
         </li>
       </ol>
-      <p style="margin-bottom:0;"><strong>画布与导出：</strong>悬停画布显示全屏十字准星及该时刻 <code>T / Y / SP / PV / OUT</code> 浮动卡片；顶部支持<strong>保存图片</strong>（PNG/JPG）、<strong>导出CSV</strong>（UTF-8 BOM）与<strong>复制</strong>至剪贴板。</p>
+      <p style="margin-bottom:0;"><strong>画布与导出：</strong>悬停画布显示全屏十字准星及该时刻 <code>T / Y / SP / PV / OUT</code>（有扰动时含 <code>DIST</code>）浮动卡片；顶部支持<strong>保存图片</strong>（PNG/JPG）、<strong>导出CSV</strong>（含 时间、设定值、实际值、输出、扰动 5 列）与<strong>复制</strong>至剪贴板。</p>
+    </div>
+
+    <div class="example-box">
+      <div class="example-title">实战示例 3：抗扰动测试、不完全微分抑噪对比 &amp; 强噪声电机 IMC-PI 选型</div>
+      <ol style="margin-bottom:0;">
+        <li><strong>扰动与抑噪公平对比：</strong>勾选<strong>负载扰动</strong>（<code>-15.0%</code> @ <code>10.0 s</code>）观察琥珀色标记线后的恢复过程。再勾选<strong>测量噪声</strong>（<code>σ=0.80</code>），分别在勾选与取消<strong>不完全微分 Tf (0.05 s)</strong> 下运行一次（重置自动复用同一随机种子），直观看到纯微分将高频毛刺放大导致绿线输出剧烈抖动的现象。</li>
+        <li><strong>强噪声无滞后电机速度环：</strong>设 <code>K=1.00, T=0.20 s, L=0.00 s</code>、时长 <code>5s</code>、速度 <code>1x</code>，叠加噪声 <code>σ=1.20</code> 与负载扰动 <code>-20.0% @ 2.5 s</code>。整定法选<strong>IMC-PI (无微分)</strong>并点击<strong>一键参考整定</strong>（自动得 <code>Kp=2.86, Ki=14.29, Kd=0.00</code>），既在 0.3 s 内平稳跟踪又避免高频噪声被微分放大。</li>
+      </ol>
     </div>
 
     <h3 id="sec9-4">9.4 滤波器设计（对标 MATLAB Filter Designer）</h3>
@@ -1088,7 +1138,7 @@
   <!-- 10. 卡尔曼助手与滤波实战指南（完整版） -->
   <section id="sec10">
     <h2>10. 卡尔曼助手与滤波实战指南</h2>
-    <p><strong>卡尔曼助手</strong>（中上第 6 页签）是专为嵌入式工程师打造的零依赖卡尔曼滤波（Kalman Filter）仿真、真机在线调参与 C99 代码生成工作台。支持 <strong>1D 标量 KF</strong> 与 <strong>2D 位置-速度（CV，Joseph 数值稳定更新）</strong> 双模型、5 套典型工况预设、对数刻度 Q/R 滑块、<code>R = σ²</code> 一键基准、<strong>3σ 野值门控</strong>、±2σ 置信区间、LPF 一阶低通对比以及<strong>接入左侧通信通道实时流</strong>（最高缓存 <code>2,000</code> 点，在线拖动参数瞬间全量重算历史数据）。在软件内也可随时点击卡尔曼页签顶部<strong>使用指南</strong>或菜单 <code>帮助(Y) → 卡尔曼滤波指南</code> 打开内置 2x 超采样公式速查文档。</p>
+    <p><strong>卡尔曼助手</strong>（中上第 6 页签）是专为嵌入式工程师打造的零依赖卡尔曼滤波（Kalman Filter）仿真、真机在线调参与 C99 代码生成工作台。支持 <strong>1D 标量 KF</strong> 与 <strong>2D 位置-速度（CV，Joseph 数值稳定更新）</strong> 双模型、5 套典型工况预设、对数刻度 Q/R 滑块、<code>R = σ²</code> 一键基准、<strong>3σ 野值门控</strong>、±2σ 置信区间、LPF 一阶低通对比以及<strong>接入左侧通信通道实时流</strong>（原生兼容文本行与 <code>JustFloat</code> 64 路高速二进制浮点流，右侧直接选 <code>CH1 ~ CH64</code>，最高缓存 <code>2,000</code> 点，在线拖动参数瞬间全量重算历史数据）。在软件内也可随时点击卡尔曼页签顶部<strong>使用指南</strong>或菜单 <code>帮助(Y) → 卡尔曼滤波指南</code> 打开内置 2x 超采样公式速查文档。</p>
 
     <div class="sub-toc">
       <strong>本章速览：</strong>
@@ -1262,7 +1312,7 @@
     <ol>
       <li><strong>第一步 · 选模型与定基准（离线仿真）：</strong>慢变或阶跃信号选 <code>1D 标量 KF</code>；存在持续运动、周期摆动或需要由位置推算速度选 <code>2D 位置-速度 (CV)</code>，并将 <code>dt</code> 改为单片机实际采样周期（例如 100 Hz 填 <code>0.010</code>）。</li>
       <li><strong>第二步 · 对数滑块调优：</strong>保持勾选<strong>固定种子</strong>，点击 <strong>R=σ²</strong> 对齐观测方差，左右拖动<strong>过程 Q</strong> 对数滑块，寻找底部 <code>KF RMSE</code> 最低、<code>噪声抑制 (dB)</code> 最高且动态滞后可接受的平衡点。</li>
-      <li><strong>第三步 · 接入真实硬件实时热调参：</strong>在左侧打开串口 / TCP / UDP 等通道，让下位机以换行符（<code>\r\n</code> 或 <code>\n</code>）分帧上报数据，勾选顶部<strong>接入通道实时流</strong>。正则自动提取每行第 1 个合法浮点数（兼容 <code>25.43</code>、<code>temp=25.81</code>、<code>26.10, 10.2</code>、<code>-1.25e-2</code>），循环缓存最近 <strong>2,000 点</strong>。<strong>无需重新采集</strong>，直接拖动 Q/R 滑块或开关野值门控，软件会对全部缓存真机数据瞬间重算刷新！</li>
+      <li><strong>第三步 · 接入真实硬件实时热调参：</strong>在左侧打开串口 / TCP / UDP 等通道，支持<strong>文本行</strong>（<code>\r\n</code> 或 <code>\n</code> 分帧，正则自动提取数值，兼容 <code>25.43</code>、<code>temp=25.81</code>、<code>26.10, 10.2</code>、<code>-1.25e-2</code>）以及原生 <strong><code>JustFloat</code> 高速二进制小端浮点流</strong>（帧尾 <code>00 00 80 7F</code>，通过右侧 <code>CH1 ~ CH64</code> 直接选择目标滤波通道），勾选顶部<strong>接入通道实时流</strong>即可循环缓存最近 <strong>2,000 点</strong>。<strong>无需重新采集</strong>，直接拖动 Q/R 滑块或开关野值门控，软件会对全部缓存真机数据瞬间重算刷新！</li>
       <li><strong>第四步 · 串口热下发、CSV 复核与一键生成 C99 固件代码：</strong>
         <ul>
           <li><strong>4 种在线下发格式（左侧「参数发送」）：</strong>
@@ -1423,8 +1473,8 @@ float est_pos = KalmanCV_Update(&amp;kf2d, encoder_pos); // 返回平滑位置�
         </tr>
         <tr>
           <td><strong>接入实时流后画布一直空白</strong></td>
-          <td>下位机未发送换行符 <code>\n</code>，或当前左侧激活的不是收数通道。</td>
-          <td>确认左侧选中并打开了对应通道，且每帧末尾带 <code>\r\n</code> 并包含十进制数值。</td>
+          <td>下位机未发送换行符 <code>\n</code>（文本模式）/ 帧尾 <code>00 00 80 7F</code>（JustFloat），或未选对通道。</td>
+          <td>确认左侧选中并打开了收数通道；文本模式末尾带 <code>\r\n</code>，JustFloat 模式核对目标通道（<code>CH1 ~ CH64</code>）与 4 字节小端帧尾。</td>
         </tr>
       </tbody>
     </table>
@@ -1593,6 +1643,7 @@ float est_pos = KalmanCV_Update(&amp;kf2d, encoder_pos); // 返回平滑位置�
         <tr><td><code>dr -linearity</code></td><td>解锁右上角菜单项并打开<strong>位移传感器线性度校验</strong>独立工具窗口（支持端点基线法与最小二乘法、多单位内联解析与 <code>sensor_log.txt</code> 自动归档）。</td></tr>
         <tr><td><code>dr -resistor</code></td><td>解锁右上角菜单项并打开<strong>精密电阻组合计算器</strong>独立工具窗口（基于电阻库穷举 <code>R1 + (R2 || R3)</code> 误差 &lt; 0.1% 前三最优方案并落盘 <code>resistor_log.json</code>）。</td></tr>
         <tr><td><code>dr -dmqr</code></td><td>解锁右上角菜单项并打开<strong>二维码高清重绘</strong>独立工具窗口（支持 Data Matrix 自动角点检测、12x 放大微调、3 种叠层/闪烁对比及 1200 DPI 1-bit 无损 PNG 批量重绘）。</td></tr>
+        <tr><td><code>dr -lissajous</code></td><td>解锁【曲线显示 → 视图 → <strong>X-Y 李萨如图</strong>】（本次会话有效，需授权；触发后<strong>不自动跳转</strong>，并在【数据显示】区完整输出 4 条工程使用前提，重启后自动恢复隐藏）。</td></tr>
         <tr><td><code>clear</code></td><td>「数据编辑」区包含 <code>clear</code>（不区分大小写）时按 <kbd>Alt + Enter</kbd>，清空收发数据显示并释放显示与发送缓存。</td></tr>
       </tbody>
     </table>
@@ -1607,7 +1658,7 @@ float est_pos = KalmanCV_Update(&amp;kf2d, encoder_pos); // 返回平滑位置�
       <li><strong>三套全局主题：</strong>通过菜单 <code>系统(X) → 切换主题</code> 可在<strong>酷黑模式（默认）</strong>、<strong>炫白模式</strong>与<strong>浅蓝护眼模式</strong>间一键切换，主界面、曲线/FFT 画布、分布拟合画布、PID 画布、滤波器画布、卡尔曼双画布、富文本公式指南、搜索栏、授权徽章与日志语法高亮全部同步联动。</li>
       <li><strong>工业日志语法高亮：</strong>数据显示区与数据编辑区内置实时词法高亮，自动着色 C/C++ 关键字、<code>0x</code> 十六进制数、<code>IP:Port</code>、<code>COMx</code> 串口号、AT 指令、JSON 键名、时间戳及状态词（<code>OK / PASS</code> 绿、<code>WARN</code> 黄、<code>ERROR / FAIL / TIMEOUT</code> 红）；同时支持彩色前缀协议（行首以 <code>red:</code>、<code>green:</code>、<code>blue:</code>、<code>cyan:</code>、<code>magenta:</code>、<code>yellow:</code>、<code>gray:</code> 开头时自动整行染色）。</li>
       <li><strong>点击水滴特效：</strong>全局鼠标左键点击双层水波纹视觉反馈（默认开启，内置 45 ms 防抖且 Win32 底层鼠标事件完全穿透不抢夺焦点，自动避开菜单与模态框），可在菜单 <code>系统(X) → 点击水滴特效</code> 中随时开关。</li>
-      <li><strong>配置持久化与 Base64 保护：</strong>界面高频状态变更采用 800 ms 防抖落盘，编辑区多行含逗号文本自动 Base64 编码存储防拆分丢失；正常关闭主窗口时弹出退出确认提示，确认后自动停止全部发送任务并保存配置至同级目录 <code>DragonSoar-Premium.ini</code>。</li>
+      <li><strong>配置持久化与 Base64 保护：</strong>界面高频状态变更采用 800 ms 防抖落盘，编辑区多行含逗号文本自动 Base64 编码存储防拆分丢失；正常关闭主窗口时弹出退出确认提示，确认后自动停止全部发送任务并保存配置至同级目录 <code>DragonSoar-Premium.ini</code>（含串口【换行断帧】状态；而 <code>dr -lissajous</code> 李萨如图解锁态刻意不落盘，重启自动恢复隐藏）。</li>
     </ul>
 
     <h3>14.4 全局快捷键一览</h3>
@@ -1630,6 +1681,7 @@ float est_pos = KalmanCV_Update(&amp;kf2d, encoder_pos); // 返回平滑位置�
         <tr><td><kbd>T</kbd></td><td>切换窗口置顶 / 取消置顶（焦点位于文本/数值输入框打字时自动防误触）</td></tr>
         <tr><td><kbd>Shift + W</kbd> / <kbd>Shift + B</kbd> / <kbd>Shift + L</kbd></td><td>快速切换为炫白模式 / 酷黑模式 / 浅蓝护眼模式</td></tr>
         <tr><td><kbd>Shift + U</kbd> / <kbd>Shift + M</kbd> / <kbd>Shift + A</kbd></td><td>检查更新 / 在显示区打开内置用户手册 / 查看关于与完整编译版本信息</td></tr>
+        <tr><td><kbd>Ctrl + M</kbd></td><td>在独立 <strong>Modbus Tools</strong> 窗口内一键直切客户端（主机）/ 服务端（从机）视图</td></tr>
         <tr><td><kbd>Ctrl + Q</kbd></td><td>安全退出主窗口（退出前弹出确认并自动保存全部配置）</td></tr>
       </tbody>
     </table>
@@ -1678,8 +1730,44 @@ float est_pos = KalmanCV_Update(&amp;kf2d, encoder_pos); // 返回平滑位置�
           <td><strong>卡尔曼滤波滞后或误拦真实跳变</strong></td>
           <td>滞后过大时可将过程噪声 <code>Q</code> 按 10 倍量级放大，动态/周期运动建议切换为 <strong>2D 位置-速度 (CV)</strong> 模型；若真实阶跃被拦住，请放宽 <code>gate_sigma</code> 至 <code>3.5 ~ 4.5σ</code> 或关闭野值门控。</td>
         </tr>
+        <tr>
+          <td><strong>串口持续收包但停发才一股脑显示</strong></td>
+          <td>当发送间隔小于【断帧时间】且未触发换行切帧时，空闲定时器会被连续重置；现已内置 <strong>500 ms 首包最大等待时长兜底</strong>，最长每 500 ms 自动刷出一次。若需逐行零延迟输出，请确认帧尾含 <code>0x0A</code>（<code>\n</code>）、取消勾选【Hex 接收】并开启【换行断帧】。</td>
+        </tr>
+        <tr>
+          <td><strong>JustFloat 无波形或波形乱跳</strong></td>
+          <td>确认下位机按小端 32-bit float 发送且帧尾严格为 <code>{0x00, 0x00, 0x80, 0x7F}</code>，未混入普通 <code>printf</code> 文本；1 kHz 以上高速串口建议将左侧【断帧时间(ms)】设为 <code>0</code>。</td>
+        </tr>
+        <tr>
+          <td><strong>切到其他页签后【曲线显示】不更新</strong></td>
+          <td>正常隔离机制——【曲线显示】仅在处于当前激活页签时接收实时数据，切回即可恢复绘制（离线导入文件全程常驻）。</td>
+        </tr>
+        <tr>
+          <td><strong>李萨如图被压成细线或提示“疑似异频”</strong></td>
+          <td>两路量纲悬殊（如 3.3 V 电压对比 12 位 ADC 码值）时取消勾选【等比例 1:1】即可展开；若显示“疑似异频/弱相关”，说明相干度 &lt; 0.25（如 1:2 八字形、异频结或噪声），此时同频相位差无定义，软件主动防误报。</td>
+        </tr>
+        <tr>
+          <td><strong>Z域极点图提示样本不足或 [发散]</strong></td>
+          <td>AR(p) 辨识至少需要 <code>2p + 4</code> 个采样点（默认 6 阶需 ≥ 16 点）；若出现红圈 <code>[发散]</code> 说明拟合极点落在单位圆外（<code>|z| &gt; 1.001</code>），请核查信号是否真实指数发散或尝试将 AR 阶数调整至 4 ~ 8 阶交叉验证。</td>
+        </tr>
+        <tr>
+          <td><strong>误按 Alt+Enter 导致收发区被清空</strong></td>
+          <td><code>clear</code> 指令采用包含匹配（不区分大小写），若待发文本含 <code>clear</code> 字样（如 <code>clear_flag=1</code>），正常发送请务必使用 <kbd>Ctrl+Enter</kbd>。</td>
+        </tr>
       </tbody>
     </table>
+  </section>
+
+  <!-- 16. 附录：版本演进、声明与致谢 -->
+  <section id="sec16">
+    <h2>16. 附录：版本演进、声明与致谢</h2>
+    <ul>
+      <li><strong>命名与架构演进：</strong>自 <code>V24.4.2.7</code> 起工具名由 <code>DragonSoar-Prime</code> 升级为 <code>DragonSoar-Premium</code>；当前基于 <strong>Qt 5.14.2 / MinGW 32-bit</strong> 构建（兼容 Windows 10/11 32 位与 64 位）；自 <code>V24.5.1.3</code> 起新增浅蓝模式并将命令触发键统一为 <kbd>Alt+Enter</kbd>；当前版本已全面升级为 <code>V&lt;YY.MM.DD&gt; · Rev &lt;MAJOR&gt;.&lt;MINOR&gt; [0x&lt;日期Hex&gt;.&lt;构建序号&gt;]</code> 格式（当前 <code>Rev 5.4</code>）。</li>
+      <li><strong>授权、安全与免责说明：</strong>本软件为免费学习交流与研发自用调试工具，严禁用于非法用途、商业售卖、收费捆绑或盈利性再分发。<code>license.lic</code> 与本机机器码绑定且仅限本机使用，授权机制旨在防滥用、防篡改与风险管控而非收费；禁止修改、反编译或破解程序本体（不含正常编辑 <code>.ini / .json</code> 配置文件）。涉及串口 ISP 擦写、Modbus/CAN 设备控制及 PID/滤波器参数在线下发前，请务必做好数据备份与安全隔离。部分 32 位运行库与 <code>ModbusTools</code> 可能被安全软件误报，请认准官方发布页获取。</li>
+      <li><strong>第三方组件与异议处理：</strong>软件依托 <strong>Qt 5.14.2</strong>、<strong>FontAwesome</strong> 及 <strong>OpenSSL</strong> 动态库构建，相关版权归各自原作者所有；如任何权利人认为引用素材存在疏漏，请通过反馈渠道联系作者，核实后第一时间修改或移除。</li>
+      <li><strong>历史资源说明（自 V24.4.2.6 起）：</strong>自 <code>V24.4.2.6</code> 版本起，与联想相关的所有历史资源（如可视化上位机、CPK 制程能力指标拟合、<code>admin -en -lenovo -*</code> 命令及 G3/ESD 相关脚本与资料）已全部下线且不再提供。</li>
+      <li><strong>致谢：</strong>在此对 <strong>@Yu</strong> 在 Demo 方案提出、<strong>@星辰大海</strong> 在架构设计、知识及体系结构讲解上的帮助表示由衷感谢。官方发布页：<a href="https://ning3828.github.io/DragonSoar-Premium/" target="_blank">https://ning3828.github.io/DragonSoar-Premium/</a> · QQ 交流群：<code>453705020</code>。</li>
+    </ul>
   </section>
 
 </div>
