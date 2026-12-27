@@ -491,6 +491,9 @@
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
+    .spec-item.spec-wide {
+      grid-column: span 2;
+    }
     .spec-head {
       display: flex;
       justify-content: space-between;
@@ -727,6 +730,7 @@
 
     @media (max-width: 860px) {
       .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .spec-item.spec-wide { grid-column: auto; }
       .steps-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 680px) {
@@ -789,7 +793,7 @@
   <main>
     <div class="container hero">
       <h1>嵌入式多协议通信与信号分析综合调试套件</h1>
-      <p class="lead">在一个轻量桌面客户端内完成六大通信协议收发、实时波形（JustFloat）/ FFT-CZT / Z域极点图 / 李萨如图分析、分布拟合、PIDF 一键整定、数字滤波器设计、卡尔曼滤波调参与多芯片串口 ISP 烧录。</p>
+      <p class="lead">在一个轻量桌面客户端内完成七大通信协议收发（含原生免驱 USB-HID）、跨协议数据转发与全通道同屏监控、实时波形（JustFloat）/ FFT-CZT / Z域极点图 / 李萨如图分析、分布拟合、PIDF 一键整定、数字滤波器设计、卡尔曼滤波调参与多芯片串口 ISP 烧录。</p>
 
       <div class="actions">
         <a id="download-btn" class="btn btn-primary" href="#" target="_blank">下载最新版本 (Windows)</a>
@@ -797,7 +801,7 @@
         <a id="gitee-btn" class="btn btn-secondary" href="#" target="_blank">历史版本 (Gitee)</a>
       </div>
 
-      <div class="release-meta" id="release-meta">最新版本：V26.12.26 · Rev 5.4 · 适用平台：Windows 32-bit（兼容 Win10/11 64 位）· 配置：DragonSoar-Premium.ini</div>
+      <div class="release-meta" id="release-meta">最新版本：V26.12.27 · Rev 5.4 · 适用平台：Windows 32-bit（兼容 Win10/11 64 位）· 数据目录：data/</div>
 
     </div>
 
@@ -818,12 +822,12 @@
       </div>
     </div>
 
-    <!-- 六大通信通道 -->
+    <!-- 七大通信通道与跨协议数据转发 -->
     <section class="section-subtle" id="protocols">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title">六大原生通信通道</h2>
-          <p class="section-desc">独立后台线程收发，通道状态互不干扰，零第三方运行库依赖。</p>
+          <h2 class="section-title">七大原生通信通道与跨协议转发</h2>
+          <p class="section-desc">独立后台线程收发，通道状态互不干扰，支持全通道同屏监控与可视化协议桥接，零第三方运行库依赖。</p>
         </div>
 
         <div class="spec-grid">
@@ -832,7 +836,7 @@
               <h3>串行端口调试</h3>
               <span class="spec-code">Serial</span>
             </div>
-            <p>每秒自动扫描热插拔端口，支持自定义波特率、RTS/DTR 控制、可选<strong>换行优先断帧</strong>（Hex 自动旁路）、0~5000 ms 超时断帧与 500 ms 首包防憋包兜底及 LED 双色反馈。</p>
+            <p>每秒自动扫描热插拔端口，支持自定义波特率、RTS/DTR 控制、可选<strong>换行优先断帧</strong>（Hex 自动旁路）、0~5000 ms 超时断帧与 500 ms 首包最大等待保护及 LED 双色反馈。</p>
           </div>
 
           <div class="spec-item">
@@ -856,7 +860,7 @@
               <h3>Modbus 与 Modbus Tools</h3>
               <span class="spec-code">RTU / TCP</span>
             </div>
-            <p>主界面支持自动组包、CRC-16 校验与解析摘要；独立 Modbus Tools 已移除导航页，支持 <code>Ctrl+M</code> 客户端/服务端直切与 0~8191 从站模拟。</p>
+            <p>主界面支持自动组包、CRC-16 校验与解析摘要；独立 Modbus Tools 已移除导航页，支持 <code>Ctrl+M</code> 客户端/服务端快速切换与 0~8191 从站模拟。</p>
           </div>
 
           <div class="spec-item">
@@ -873,6 +877,22 @@
               <span class="spec-code">CAN / CAN FD</span>
             </div>
             <p>支持 29 位扩展帧、CAN FD 速率切换 (BRS)、ID 过滤与非法载荷拦截；无硬件时支持 <code>virtualcan</code> 环回测试。</p>
+          </div>
+
+          <div class="spec-item">
+            <div class="spec-head">
+              <h3>USB-HID 原生免驱 <span class="tag-new">NEW</span></h3>
+              <span class="spec-code">Win32 HID</span>
+            </div>
+            <p>基于 Windows 原生 <code>hid.lib / setupapi.lib</code> 双线程异步 I/O，支持 <code>VID:PID</code> 筛选、隐藏键鼠与只读回退，支持 Interrupt / Control / Feature 及 Report ID 自动处理。</p>
+          </div>
+
+          <div class="spec-item spec-wide">
+            <div class="spec-head">
+              <h3>跨协议数据转发（协议桥接）与全通道同屏监控 <span class="tag-new">NEW</span></h3>
+              <span class="spec-code">Bridge · 7 Channels</span>
+            </div>
+            <p>在七大通道间建立单向、一对多广播或双向配对路由（支持后台静默运行，重启默认关闭总开关以防误发硬件），内置文本/Hex 过滤、Raw/Hex 文本转换、CAN 8B/64B 自动分片、Modbus RTU↔TCP 互转、速率限流与 350 ms 闭环回声抑制；所有已打开通道收包实时同屏打印，左下角累计全通道字节并支持悬停查看各通道独立明细。</p>
           </div>
         </div>
       </div>
@@ -902,7 +922,7 @@
               <span class="tag-new">NEW</span>
             </div>
             <div class="feature-meta">1D / 2D(CV) · 3σ 门控 · 文本/JustFloat 64路实时流 · C99 代码</div>
-            <p>内置 5 套工况预设、Joseph 数值稳定协方差更新与对数刻度 Q/R 滑块；支持接入文本或 <code>JustFloat</code> 64 路实时流（2,000 点在线瞬间回算）、一键导出零依赖 C99 代码，并内置 8 大传感器实战公式指南。</p>
+            <p>内置 5 套工况预设、Joseph 数值稳定协方差更新与对数刻度 Q/R 滑块；支持接入文本或 <code>JustFloat</code> 64 路实时流（2,000 点在线实时重算）、一键导出零依赖 C99 代码，并内置 8 大传感器实战公式指南。</p>
           </div>
 
           <div class="feature-item">
@@ -941,10 +961,10 @@
 
           <div class="feature-item">
             <div class="feature-title-row">
-              <h3>日志检索、队列发送与模拟应答</h3>
+              <h3>5 栏菜单、日志检索与模拟应答</h3>
             </div>
-            <div class="feature-meta">Ctrl+F 正则搜索 · 100 条队列 · 20 MB 流控传输 · ImitateDevice</div>
-            <p>数据显示区内置正则搜索与工业日志高亮；支持 0~99 快捷队列单发/循环、管道流控大文件发送，以及 <code>ImitateDevice.json</code> 规则化防环自动应答。</p>
+            <div class="feature-meta">Ctrl+F 正则搜索 · 100 条队列 · 20 MB 流控传输 · data/ 统一目录</div>
+            <p>采用清晰的 5 栏主菜单结构；数据显示区内置正则搜索与工业日志高亮，支持 0~99 快捷队列、流控大文件传输及 <code>data/ImitateDevice.json</code> 按需生成与规则化防环自动应答。</p>
           </div>
 
           <div class="feature-item">
@@ -963,7 +983,7 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">快速上手与本地授权</h2>
-          <p class="section-desc">解压即用，单实例防多开，纯本地离线机器码授权，退出时自动保存全部界面与通道配置。</p>
+          <p class="section-desc">解压即用，单实例防多开，纯本地离线机器码授权，运行配置与日志统一保存于 <code>data/</code> 目录。</p>
         </div>
 
         <div class="steps-row">
@@ -976,24 +996,24 @@
           <div class="step-item">
             <div class="step-idx">02</div>
             <h3>60 秒快速试用</h3>
-            <p>首次运行未检测到 <code>license.lic</code> 时，自动进入一次性 60 秒试用模式，完整体验各通道与分析工具。</p>
+            <p>首次运行未检测到 <code>license.lic</code> 时进入一次性 60 秒试用；到期后将锁定业务菜单与功能，保留授权管理、手册与关于可用。</p>
           </div>
 
           <div class="step-item">
             <div class="step-idx">03</div>
             <h3>导入本地授权</h3>
-            <p>点击软件右上角授权状态栏复制 32 位机器码，加入 <a href="javascript:void(0)" onclick="openGroupModal()">技术交流群</a> 获取 <code>license.lic</code> 并导入即可长期解锁。</p>
+            <p>点击标题栏授权状态胶囊（或 <code>帮助(Y) → 授权管理</code>）复制机器码，加入 <a href="javascript:void(0)" onclick="openGroupModal()">技术交流群</a> 获取 <code>license.lic</code> 并导入即可长期解锁（默认存至 <code>data/license.lic</code>，兼容同级目录与 <code>data/</code> 内两级子目录）。</p>
           </div>
 
           <div class="step-item">
             <div class="step-idx">04</div>
             <h3>查阅完整手册</h3>
-            <p>各协议配置、JustFloat/CZT/Z域极点图/李萨如图、分布拟合、PIDF 一键整定、滤波器设计、卡尔曼实战指南及命令说明，请查看 <a href="manual.html" target="_blank">在线用户手册</a>。</p>
+            <p>七大协议（含 USB-HID）、跨协议数据转发与 HEX 计数原理、JustFloat/CZT/Z域极点图/李萨如图、分布拟合、PIDF 整定、滤波器设计、卡尔曼实战指南及命令说明，请查看 <a href="manual.html" target="_blank">在线用户手册</a>。</p>
           </div>
         </div>
 
         <div class="note-line">
-          <div><strong>编码与配置：</strong>默认采用 <code>GBK</code> 编码，中文乱码可在左侧一键切换 <code>UTF-8</code>；退出自动保存状态至 <code>DragonSoar-Premium.ini</code>。</div>
+          <div><strong>编码与配置：</strong>默认采用 <code>GBK</code> 编码，中文乱码可在左侧一键切换 <code>UTF-8</code>；运行配置、规则与日志统一保存于 <code>data/</code> 目录（旧版根目录配置启动时自动迁移）。</div>
           <a href="manual.html" target="_blank">阅读完整手册 →</a>
         </div>
       </div>
