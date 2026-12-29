@@ -597,6 +597,109 @@
       line-height: 1.65;
     }
 
+    /* 授权状态与 V3 兼容概览 */
+    .lic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .lic-col {
+      padding: 18px 20px;
+    }
+    .lic-col + .lic-col {
+      border-left: 1px solid var(--border);
+    }
+    .lic-col h3 {
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+      font-weight: 650;
+      color: var(--text);
+    }
+    .lic-badge-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .lic-badge-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .lic-pill {
+      display: inline-block;
+      flex: 0 0 auto;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .lic-pill-purple {
+      background: #f3e8ff;
+      color: #6d28d9;
+      border-color: #8b5cf6;
+    }
+    .lic-pill-green {
+      background: #e6f7ee;
+      color: #15803d;
+      border-color: #22c55e;
+    }
+    .lic-pill-amber {
+      background: #fef3c7;
+      color: #b45309;
+      border-color: #f59e0b;
+    }
+    .lic-pill-red {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #ef4444;
+    }
+    [data-theme="dark"] .lic-pill-purple {
+      background: rgba(139, 92, 246, 0.2);
+      color: #c4b5fd;
+      border-color: #8b5cf6;
+    }
+    [data-theme="dark"] .lic-pill-green {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border-color: #10b981;
+    }
+    [data-theme="dark"] .lic-pill-amber {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border-color: #f59e0b;
+    }
+    [data-theme="dark"] .lic-pill-red {
+      background: rgba(239, 68, 68, 0.22);
+      color: #f87171;
+      border-color: #ef4444;
+    }
+    .lic-notes {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.68;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .lic-notes strong {
+      color: var(--text);
+    }
+
     .note-line {
       padding: 14px 18px;
       border: 1px solid var(--border);
@@ -732,6 +835,8 @@
       .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .spec-item.spec-wide { grid-column: auto; }
       .steps-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lic-grid { grid-template-columns: 1fr; }
+      .lic-col + .lic-col { border-left: none; border-top: 1px solid var(--border); }
     }
     @media (max-width: 680px) {
       .container { padding: 0 18px; }
@@ -749,6 +854,7 @@
       .lightbox-nav { width: 34px; height: 34px; font-size: 1.15rem; }
       .lightbox-prev { left: 8px; }
       .lightbox-next { right: 8px; }
+      .lic-badge-list li { flex-direction: column; gap: 3px; }
     }
   </style>
 </head>
@@ -793,7 +899,7 @@
   <main>
     <div class="container hero">
       <h1>嵌入式多协议通信与信号分析综合调试套件</h1>
-      <p class="lead">在一个轻量桌面客户端内完成七大通信协议收发（含原生免驱 USB-HID）、跨协议数据转发与全通道同屏监控、实时波形（JustFloat）/ FFT-CZT / Z域极点图 / 李萨如图分析、分布拟合、PIDF 一键整定、数字滤波器设计、卡尔曼滤波调参与多芯片串口 ISP 烧录。</p>
+      <p class="lead">在一个轻量桌面客户端内完成七大通信协议收发（含原生免驱 USB-HID）、跨协议数据转发与全通道同屏监控、实时波形（JustFloat）/ FFT-CZT / Z域极点图 / 李萨如图分析、分布拟合、PIDF 一键整定、数字滤波器设计、卡尔曼滤波调参、多芯片串口 ISP 烧录与 V3 按功能模块化离线授权。</p>
 
       <div class="actions">
         <a id="download-btn" class="btn btn-primary" href="#" target="_blank">下载最新版本 (Windows)</a>
@@ -892,7 +998,7 @@
               <h3>跨协议数据转发（协议桥接）与全通道同屏监控 <span class="tag-new">NEW</span></h3>
               <span class="spec-code">Bridge · 7 Channels</span>
             </div>
-            <p>在七大通道间建立单向、一对多广播或双向配对路由（支持后台静默运行，重启默认关闭总开关以防误发硬件），内置文本/Hex 过滤、Raw/Hex 文本转换、CAN 8B/64B 自动分片、Modbus RTU↔TCP 互转、速率限流与 350 ms 闭环回声抑制；所有已打开通道收包实时同屏打印，左下角累计全通道字节并支持悬停查看各通道独立明细。</p>
+            <p>在七大通道间建立单向、一对多广播或双向配对路由（支持后台静默运行，重启默认关闭总开关以防误发硬件），内置文本/Hex 过滤、Raw/Hex 文本转换、CAN 8B/64B 自动分片、Modbus RTU↔TCP 互转、速率限流与 350 ms 闭环回声抑制（可选通道随 V3 授权自动过滤）；所有已打开通道收包实时同屏打印，左下角累计全通道字节并支持悬停查看各通道独立明细。</p>
           </div>
         </div>
       </div>
@@ -913,7 +1019,7 @@
               <span class="tag-new">UPGRADED</span>
             </div>
             <div class="feature-meta">JustFloat (64路) · 100,000 点 · CZT 细化 · AR(p) 极点 · dr -lissajous</div>
-            <p>兼容 <code>FireWater</code> 与 <code>JustFloat</code> 高速浮点流及 200,000 点文件导入；支持 6 窗 FFT（至 65536 点）、CZT 窄带细化、前向最小二乘 Z域极点图，及命令按需解锁的 X-Y 李萨如图（余辉渐隐与同频相位差 Δφ 估算）。</p>
+            <p>兼容 <code>FireWater</code> 与 <code>JustFloat</code> 高速浮点流及 200,000 点文件导入；支持 6 窗 FFT（至 65536 点）、CZT 窄带细化、前向最小二乘 Z域极点图，及命令按需解锁的 X-Y 李萨如图（余辉渐隐与同频相位差 Δφ 估算；超级管理员授权免命令直开）。</p>
           </div>
 
           <div class="feature-item">
@@ -972,7 +1078,7 @@
               <h3>独立硬件扩展工程工具集</h3>
             </div>
             <div class="feature-meta">电阻计算器 · 位移线性度 · 精密电阻组合 · 二维码高清重绘</div>
-            <p>内置贴片丝印/色环电阻计算器及支持 Tab 补全的 <code>dr -</code> 命令系统，可按需解锁 X-Y 李萨如图（<code>dr -lissajous</code>）、线性度校验、0.1% 精密电阻组合与 1200 DPI 二维码重绘工具，独立窗口并行运行互不阻塞。</p>
+            <p>内置贴片丝印/色环电阻计算器及按授权动态过滤的 <code>dr -</code> 命令系统（支持 Tab 补全），可按需解锁 X-Y 李萨如图（<code>dr -lissajous</code>）、线性度校验、0.1% 精密电阻组合与 1200 DPI 二维码重绘工具（超级管理员授权免命令直开），独立窗口并行运行互不阻塞。</p>
           </div>
         </div>
       </div>
@@ -983,7 +1089,7 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">快速上手与本地授权</h2>
-          <p class="section-desc">解压即用，单实例防多开，纯本地离线机器码授权，运行配置与日志统一保存于 <code>data/</code> 目录。</p>
+          <p class="section-desc">解压即用，单实例防多开，全新 V3 按功能模块化离线授权（过渡期兼容旧版 V2 至 <code>2027-01-31</code>），运行配置与日志统一保存于 <code>data/</code> 目录。</p>
         </div>
 
         <div class="steps-row">
@@ -995,20 +1101,43 @@
 
           <div class="step-item">
             <div class="step-idx">02</div>
-            <h3>60 秒快速试用</h3>
-            <p>首次运行未检测到 <code>license.lic</code> 时进入一次性 60 秒试用；到期后将锁定业务菜单与功能，保留授权管理、手册与关于可用。</p>
+            <h3>3 分钟快速试用</h3>
+            <p>首次运行未检测到 <code>license.lic</code> 时自动进入 3 分钟（180 秒）试用（开放全部常规功能，扩展命令工具仍需 <code>dr -</code> 解锁）；到期后锁定业务功能，再次打开仍保持锁定，保留数据显示可读及授权管理、手册、关于与更新可用。</p>
           </div>
 
           <div class="step-item">
             <div class="step-idx">03</div>
-            <h3>导入本地授权</h3>
-            <p>点击标题栏授权状态胶囊（或 <code>帮助(Y) → 授权管理</code>）复制机器码，加入 <a href="javascript:void(0)" onclick="openGroupModal()">技术交流群</a> 获取 <code>license.lic</code> 并导入即可长期解锁（默认存至 <code>data/license.lic</code>，兼容同级目录与 <code>data/</code> 内两级子目录）。</p>
+            <h3>导入 V3 本地授权</h3>
+            <p>点击标题栏授权状态胶囊（或 <code>帮助(Y) → 授权管理</code>）复制机器码，加入 <a href="javascript:void(0)" onclick="openGroupModal()">技术交流群</a> 获取 <code>license.lic</code> 导入即可即时生效（默认存至 <code>data/license.lic</code>，兼容同级目录与 <code>data/</code> 内两级子目录）；有效 V3 授权按已开通功能动态显隐模块。</p>
           </div>
 
           <div class="step-item">
             <div class="step-idx">04</div>
             <h3>查阅完整手册</h3>
-            <p>七大协议（含 USB-HID）、跨协议数据转发与 HEX 计数原理、JustFloat/CZT/Z域极点图/李萨如图、分布拟合、PIDF 整定、滤波器设计、卡尔曼实战指南及命令说明，请查看 <a href="manual.html" target="_blank">在线用户手册</a>。</p>
+            <p>七大协议（含 USB-HID）、跨协议数据转发与 HEX 计数原理、JustFloat/CZT/Z域极点图/李萨如图、分布拟合、PIDF 整定、滤波器设计、卡尔曼实战指南及授权状态说明，请查看 <a href="manual.html" target="_blank">在线用户手册</a>。</p>
+          </div>
+        </div>
+
+        <div class="lic-grid">
+          <div class="lic-col">
+            <h3>标题栏授权状态胶囊（5 种状态）</h3>
+            <ul class="lic-badge-list">
+              <li><span class="lic-pill lic-pill-purple">★ 超级管理员 · 永久</span><span>V3 超管支持永久有效（亦可签发有期限版），已授权命令扩展工具免敲 <code>dr -</code> 直接开放。</span></li>
+              <li><span class="lic-pill lic-pill-green">已授权 · 至 YYYY-MM-DD</span><span>正式 V3 或旧版 V2 授权有效且剩余超过 7 天。</span></li>
+              <li><span class="lic-pill lic-pill-amber">已授权 · 至 YYYY-MM-DD</span><span>正式授权剩余 ≤ 7 天临期提醒（含临期有期限超管）。</span></li>
+              <li><span class="lic-pill lic-pill-amber">试用中 · 剩余 Xs</span><span>未检测到正式授权，处于 3 分钟（180 秒）试用倒计时。</span></li>
+              <li><span class="lic-pill lic-pill-red">未授权 · 已锁定</span><span>未授权、试用到期、已过期、旧版 V2 已过停用日或授权无效。</span></li>
+            </ul>
+          </div>
+
+          <div class="lic-col">
+            <h3>V3 按功能授权与旧版 V2 兼容说明</h3>
+            <ul class="lic-notes">
+              <li><strong>四大公开分组（共 22 项按需组合）：</strong>通信通道（7 项）、通信增强（5 项）、分析工作台（6 项）、硬件工具（4 项）；可在【授权管理】查看当前 <code>0x...</code> 权限掩码与已开通功能清单。</li>
+              <li><strong>动态隐藏与即时切换：</strong>有效 V3 授权下未开通页签、按钮、工具菜单与命令自动隐藏（不置灰占位）；运行中换证无需重启，切换为普通授权时自动关闭对应通道或锁回原直开功能；未授权或失效时保留框架并全部置灰。</li>
+              <li><strong>旧版 V2 停用日期（<code>2027-01-31</code>）：</strong><code>2027-01-31</code> 及之前继续兼容有效旧版 V2 授权；自 <strong><code>2027-02-01</code></strong> 起新版自动停用 V2 并提示换取 V3。</li>
+              <li><strong>单向兼容提醒：</strong>旧版软件无法识别新版 V3 授权文件（导入会提示无效并保留原有有效授权），仍使用旧版软件的设备请暂继续使用 V2 授权。</li>
+            </ul>
           </div>
         </div>
 

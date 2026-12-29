@@ -474,9 +474,9 @@
   <header class="doc-header">
     <div class="doc-badge">用户手册 · USER MANUAL · V26.12.27 · Rev 5.4</div>
     <h1 class="doc-title">DragonSoar-Premium 用户手册</h1>
-    <p class="doc-subtitle">七大协议通信调试（含原生免驱 USB-HID）、跨协议数据转发（协议桥接）与全通道同屏监控、实时波形（JustFloat）/ FFT-CZT / Z域极点图 / 李萨如图分析、统计分布拟合、PIDF 一键整定、数字滤波器设计、卡尔曼滤波助手、电阻计算与多芯片串口 ISP 烧录一体化工具</p>
+    <p class="doc-subtitle">七大协议通信调试（含原生免驱 USB-HID）、跨协议数据转发（协议桥接）与全通道同屏监控、实时波形（JustFloat）/ FFT-CZT / Z域极点图 / 李萨如图分析、统计分布拟合、PIDF 一键整定、数字滤波器设计、卡尔曼滤波助手、电阻计算、多芯片串口 ISP 烧录与 V3 模块化离线授权一体化工具</p>
     <div class="doc-meta">
-      <span><strong>适用版本：</strong>V26.12.27 · Rev 5.4（手册同步日期：2026-12-27）</span>
+      <span><strong>适用版本：</strong>V26.12.27 · Rev 5.4（手册同步日期：2026-12-29）</span>
       <span><strong>适用平台：</strong>Windows 32-bit（原生兼容 Windows 10 / 11 32 位与 64 位系统，高分屏 DPI 自适应）</span>
       <span><strong>数据目录：</strong><code>data/</code>（<code>DragonSoar-Premium.ini</code> / <code>ImitateDevice.json</code> / <code>BridgeRules.json</code> / <code>license.lic</code> / <code>logs/</code>）</span>
       <span><strong>默认编码：</strong>GBK（支持无缝切换 UTF-8）</span>
@@ -529,7 +529,7 @@
         </tr>
         <tr>
           <td><strong>顶部菜单栏<br>（5 栏结构）</strong></td>
-          <td>• <code>系统(X)</code>：保存日志（<kbd>Ctrl+S</kbd>）、打开文件（<kbd>Ctrl+O</kbd>）、加载固件（<kbd>Ctrl+L</kbd>）、检查更新（<kbd>Shift+U</kbd>）、退出（<kbd>Ctrl+Q</kbd>）；<br>• <code>视图(V)</code>：切换主题（炫白 / 酷黑 / 浅蓝）、点击水滴特效开关、窗口置顶（<kbd>T</kbd>）、多条发送面板开关；<br>• <code>调试(D)</code>：模拟设备设置、<strong>数据转发设置</strong>、日志查找（<kbd>Ctrl+F</kbd>）、清除接收区、清零收发计数；<br>• <code>工具(T)</code>：<strong>电阻计算器(K)</strong>及按需命令解锁的 3 款专用工程工具（均受授权保护且拥有独立任务栏图标）；<br>• <code>帮助(Y)</code>：用户手册（<kbd>Shift+M</kbd>）、<strong>卡尔曼滤波指南</strong>、命令帮助(O)、授权管理、关于 DragonSoar-Premium（<kbd>Shift+A</kbd>）。</td>
+          <td>• <code>系统(X)</code>：保存日志（<kbd>Ctrl+S</kbd>）、打开文件（<kbd>Ctrl+O</kbd>）、加载固件（<kbd>Ctrl+L</kbd>）、检查更新（<kbd>Shift+U</kbd>）、退出（<kbd>Ctrl+Q</kbd>）；<br>• <code>视图(V)</code>：切换主题（炫白 / 酷黑 / 浅蓝）、点击水滴特效开关、窗口置顶（<kbd>T</kbd>）、多条发送面板开关；<br>• <code>调试(D)</code>：模拟设备设置、<strong>数据转发设置</strong>、日志查找（<kbd>Ctrl+F</kbd>）、清除接收区、清零收发计数；<br>• <code>工具(T)</code>：<strong>电阻计算器(K)</strong>及按需命令解锁的 3 款专用工程工具（按 V3 授权位动态显隐，超级管理员授权下免命令直开，均拥有独立任务栏图标）；<br>• <code>帮助(Y)</code>：用户手册（<kbd>Shift+M</kbd>）、<strong>卡尔曼滤波指南</strong>、命令帮助(O)、授权管理、关于 DragonSoar-Premium（<kbd>Shift+A</kbd>）。</td>
         </tr>
         <tr>
           <td><strong>左侧通道与配置区</strong></td>
@@ -595,25 +595,121 @@
   <section id="sec2">
     <h2>2. 首次启动、单实例与本地授权激活</h2>
     <p>软件启动时内置透明渐变启动画面（Splash）与基于本地命名管道的<strong>单实例防多开机制</strong>：若系统中已运行一个 <code>DragonSoar-Premium.exe</code> 实例，再次双击程序图标时不会重复打开新进程或闪现启动图，而是自动将已运行的主窗口还原并激活至前台，避免误抢占串口或重复写入配置。</p>
-    <p>授权系统采用纯本地离线机器码绑定机制（无需联网验证），依据系统唯一标识与系统盘卷序列号计算生成 32 位 SHA-256 <strong>机器码</strong>，不受网卡切换、IP 变动或 VPN 影响。正式授权文件默认存放于 <code>data/license.lic</code>，且校验时自动兼容多位置查找：① <code>data/license.lic</code> → ② 程序同级目录 <code>license.lic</code> → ③ <code>data/</code> 内第 1 级子目录 → ④ <code>data/</code> 内第 2 级子目录（无需手动移动）。</p>
+    <p>授权系统采用纯本地离线机器码绑定机制（无需联网验证），每台设备自动生成唯一的<strong>机器码</strong>，不受网络切换、IP 变动或 VPN 影响。正式授权文件默认存放于 <code>data/license.lic</code>，启动时自动兼容多位置查找：① <code>data/license.lic</code> → ② 程序同级目录 <code>license.lic</code> → ③ <code>data/</code> 内第 1 级子目录 → ④ <code>data/</code> 内第 2 级子目录（无需手动移动）。</p>
 
-    <h3>2.1 试用期与正式授权机制</h3>
+    <h3>2.1 授权模式总览（V3 按功能授权 / 超级管理员 / 旧版 V2 / 3 分钟试用）</h3>
+    <p>自本版本起，授权体系升级为支持<strong>按功能模块化控制</strong>的 <strong>V3 格式</strong>，同时在过渡期内兼容旧版 <strong>V2 格式</strong>。</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 19%;">授权模式</th>
+          <th style="width: 18%;">有效期</th>
+          <th style="width: 24%;">命令扩展工具<br>（线性度/电阻组合/二维码/李萨如）</th>
+          <th style="width: 39%;">未开通 / 失效时界面呈现与说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>V3 超级管理员</strong><br>（紫色徽章）</td>
+          <td>支持<strong>永久有效</strong>；亦可签发有期限版本</td>
+          <td><strong>免敲命令直接开放</strong>（菜单直接亮起可点，【X-Y 李萨如图】自动解锁）</td>
+          <td>未开通的模块彻底隐藏；运行中切换为普通授权时，原直开项会自动重新锁回或隐藏。</td>
+        </tr>
+        <tr>
+          <td><strong>V3 普通按功能授权</strong><br>（绿色 / 临期琥珀）</td>
+          <td>按签发截止日期（<code>YYYY-MM-DD</code>）有效</td>
+          <td>已开通的仍需通过 <code>dr -</code> 命令按需解锁；未开通的彻底隐藏且命令不可用</td>
+          <td><strong>未开通模块彻底隐藏</strong>（不置灰占位）；【数据显示】常驻可读，支持导入新授权即时切换无需重启。</td>
+        </tr>
+        <tr>
+          <td><strong>旧版 V2 授权</strong><br>（过渡兼容）</td>
+          <td><strong><code>2027-01-31</code> 及之前有效</strong>；<code>2027-02-01</code> 起自动停用</td>
+          <td>保持与以往一致：需通过 <code>dr -</code> 命令按需解锁</td>
+          <td>全部常规公开功能可用；截止日超过 <code>2027-01-31</code> 时日志与弹窗会附带停用提醒。</td>
+        </tr>
+        <tr>
+          <td><strong>3 分钟试用模式</strong><br>（琥珀色徽章）</td>
+          <td><strong>180 秒（3 分钟）</strong>，到期后再次打开保持锁定</td>
+          <td>与旧版 V2 一致：常规公开功能全部可用，命令扩展需 <code>dr -</code> 解锁</td>
+          <td>未检测到有效 <code>license.lic</code> 时自动进入；倒计时结束后转入下方锁定态。</td>
+        </tr>
+        <tr>
+          <td><strong>未授权 / 已失效</strong><br>（红色徽章）</td>
+          <td>已锁定</td>
+          <td>全部锁定不可用</td>
+          <td><strong>保留完整框架可见但全部置灰锁定</strong>（方便初次打开了解软件功能）；仅留数据显示可读及授权/手册/关于/更新/退出可用。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2.2 V3 四大公开功能分组与动态隐藏范围</h3>
+    <p>持有有效 V3 正式授权时，界面按已开通功能动态显隐（运行中导入新授权即时生效，无需重启）：</p>
     <ul>
-      <li><strong>一次性试用模式：</strong>首次运行若未检测到有效 <code>license.lic</code>，软件自动进入 <strong>60 秒试用模式</strong>（重启不重置，每秒刷新倒计时）。试用到期后，软件将自动停止正在运行的发送任务与后台数据转发、关闭已打开通道及托管扩展工具窗口、收起搜索栏并切回日志视图，全面锁定左侧配置区、底部发送区、多条发送、中部 5 个分析页签、业务快捷键、窗口置顶按钮及顶部业务菜单（屏蔽 <code>视图(V)</code>、<code>调试(D)</code>、<code>工具(T)</code>，屏蔽 <code>系统(X)</code> 中的保存日志/打开文件/加载固件及 <code>帮助(Y)</code> 中的卡尔曼滤波指南/命令帮助）；仅保留<strong>数据显示区可读</strong>，以及顶部标题栏授权状态胶囊/检查更新/反馈菜单/窗口控制、<code>系统(X) → 检查更新(U) / 退出</code> 与 <code>帮助(Y) → 用户手册 / 授权管理 / 关于DragonSoar-Premium</code> 正常可用。</li>
-      <li><strong>正式授权巡检与三锚点时钟保护：</strong>导入正式授权后，软件每 <code>60 秒</code> 后台巡检一次有效期与系统时间完整性；通过三锚点互校验防止异常删除缓存或系统时钟大幅回拨，检测到异常时将自动锁定功能并提示校准系统时间。</li>
-      <li><strong>安全回滚与防遮蔽机制：</strong>若已有有效正式授权，在重新导入新 <code>license.lic</code> 验证失败时，软件会自动恢复原有效授权备份或清理本次拷入的无效副本，确保不遮蔽根目录或子目录原有的有效授权。</li>
+      <li><strong>通信通道（7 项）：</strong>串行端口 / MQTT / NETWORK / Modbus（含独立客户端与服务端工具）/ HTTP / CAN / USB-HID。未授权通道页签直接从左侧移除，权限收回时自动关闭已打开连接并切至首个可用页签；<strong>【数据转发】窗口的源/目标通道下拉框同步只列出已授权通道</strong>。</li>
+      <li><strong>通信增强（5 项）：</strong>数据转发 / 模拟设备 / 多条发送 / 文件传输（含菜单 <code>打开文件</code> 与 <kbd>Ctrl+O</kbd>）/ ISP 烧录（含左侧【程序烧录选项】、菜单 <code>加载固件</code> 与 <kbd>Ctrl+L</kbd>）。</li>
+      <li><strong>分析工作台（6 项）：</strong>曲线显示（含 FFT/CZT/Z域）/ X-Y 李萨如图 / 分布拟合器 / PIDF 调试工具 / 滤波器设计 / 卡尔曼助手（未授权时同步隐藏顶部 <code>帮助(Y) → 卡尔曼滤波指南</code>）。</li>
+      <li><strong>硬件工具（4 项）：</strong>电阻计算器 / 线性度校验 / 精密电阻组合 / 二维码高清重绘。未授权项从 <code>工具(T)</code> 菜单中彻底移除；若全部工具均未开通，整个 <code>工具(T)</code> 顶级菜单自动隐藏。</li>
+      <li><strong>命令解析器同步过滤：</strong>未授权命令不出现在 <code>dr -help</code> 与 <kbd>Tab</kbd> 补全候选中；强行输入并按 <kbd>Alt+Enter</kbd> 会拦截提示 <code>【权限受限】当前授权未开放该功能</code>。</li>
     </ul>
 
-    <h3>2.2 激活操作步骤</h3>
+    <h3>2.3 旧版 V2 停用说明与单向兼容性</h3>
+    <div class="callout callout-warn">
+      <strong>过渡期与旧版本兼容必读：</strong>
+      <ul style="margin: 6px 0 0; padding-left: 18px;">
+        <li><strong>V2 停用日期（<code>2027-01-31</code>）：</strong><code>2027-01-31</code> 及之前旧版 V2 授权正常可用；自 <strong><code>2027-02-01</code></strong> 起新版软件自动停用 V2 并提示“旧版格式已于 2027-01-31 起停用，请换取新版 V3 授权”（不会误报成文件损坏）。</li>
+        <li><strong>单向兼容（旧版软件无法使用 V3）：</strong>新版软件兼容旧版 V2（至 <code>2027-01-31</code>），但<strong>旧版软件无法识别新版 V3 授权文件</strong>（旧版导入 V3 会提示文件无效并保留原有有效授权）。仍在运行旧版软件的设备请暂继续使用 V2 授权，升级新版后再换发 V3。</li>
+      </ul>
+    </div>
+
+    <h3>2.4 锁定态范围与误导入保护</h3>
+    <ul>
+      <li><strong>未授权 / 到期锁定范围：</strong>授权失效后自动停止定时发送与后台数据转发、关闭已打开通道及托管扩展工具窗口、收起搜索栏并切回日志视图，置灰锁定左侧配置区、底部操作栏、多条发送、中部 5 个分析页签、业务快捷键、窗口置顶按钮及顶部业务菜单（屏蔽 <code>视图(V)</code>、<code>调试(D)</code>、<code>工具(T)</code>，屏蔽 <code>系统(X)</code> 中的保存日志/打开文件/加载固件及 <code>帮助(Y)</code> 中的卡尔曼滤波指南/命令帮助）；仅保留<strong>数据显示区可读</strong>，以及顶部标题栏授权状态胶囊/检查更新/反馈菜单/窗口控制、<code>系统(X) → 检查更新(U) / 退出</code> 与 <code>帮助(Y) → 用户手册 / 授权管理 / 关于DragonSoar-Premium</code> 可用。</li>
+      <li><strong>误导入保护：</strong>重新导入新 <code>license.lic</code> 验证未通过时，软件会自动保留或恢复原有有效授权，清理本次拷入的无效副本，不会覆盖现有可用状态。</li>
+    </ul>
+
+    <h3>2.5 激活操作步骤与标题栏状态胶囊速查</h3>
     <ol>
-      <li><strong>查看并复制机器码：</strong>点击顶部标题栏右侧的<strong>授权状态胶囊</strong>（或菜单 <code>帮助(Y) → 授权管理</code>），在弹窗中点击<strong>复制机器码</strong>并发送给管理员（DragonSoar-Admin）申请正式授权文件 <code>license.lic</code>。</li>
+      <li><strong>查看并复制机器码：</strong>点击顶部标题栏右侧的<strong>授权状态胶囊</strong>（或菜单 <code>帮助(Y) → 授权管理</code>），在弹窗中点击<strong>复制机器码</strong>并发送给管理员申请正式授权文件 <code>license.lic</code>。</li>
       <li><strong>导入正式授权：</strong>点击授权管理窗口中的<strong>导入授权 (license.lic)</strong> 选择获取到的文件（导入后默认写入 <code>data/license.lic</code>；也可手动将 <code>license.lic</code> 放入 <code>data/</code>、程序同级目录或 <code>data/</code> 内两级子目录后重启）。</li>
-      <li><strong>完成解锁：</strong>验证通过后弹窗提示“正式授权导入成功”及剩余有效天数，标题栏状态胶囊立即变为绿色，全部功能即时解锁。</li>
+      <li><strong>核对授权状态与功能清单：</strong>验证通过后弹窗提示实际授权级别（V3 超级管理员 / V3 按功能授权 / 旧版 V2）与有效期（永久有效或截止日期及剩余天数），界面模块立即更新生效；再次打开【授权管理】，窗口下方会自动展示 <strong>当前已开通功能（权限掩码: 0x...）</strong> 4 行只读清单（未授权或锁定时自动隐藏）。</li>
     </ol>
 
-    <div class="callout callout-warn">
-      <strong>状态胶囊颜色速查：</strong><strong>绿色</strong>表示正式授权正常（剩余天数 &gt; 7 天）；<strong>琥珀黄</strong>表示处于试用期或正式授权剩余天数 ≤ 7 天（请及时续期）；<strong>红色</strong>表示未授权、已到期或检测到系统时钟回拨（请校准系统时间后重新导入）。
-    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 15%;">胶囊配色</th>
+          <th style="width: 31%;">显示文案</th>
+          <th style="width: 54%;">含义说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:#6d28d9;">紫色</strong></td>
+          <td><code>★ 超级管理员 · 永久</code><br><span style="font-size:12px;color:#64748b;">（有期限超管显示 <code>· 至 YYYY-MM-DD</code>）</span></td>
+          <td>V3 超级管理员授权有效，全部已开通功能与命令扩展工具已免命令直接开放。</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#15803d;">绿色</strong></td>
+          <td><code>已授权 · 至 YYYY-MM-DD</code></td>
+          <td>正式 V3 或旧版 V2 授权有效且剩余超过 7 天。</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#b45309;">琥珀黄</strong></td>
+          <td><code>已授权 · 至 YYYY-MM-DD</code></td>
+          <td>正式授权有效但剩余 ≤ 7 天（临期提醒，含临期有期限超管）。</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#b45309;">琥珀黄</strong></td>
+          <td><code>试用中 · 剩余 Xs</code></td>
+          <td>未检测到正式授权，当前处于 3 分钟（180 秒）试用倒计时阶段。</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#b91c1c;">红色</strong></td>
+          <td><code>未授权 · 已锁定</code></td>
+          <td>未授权、试用结束、已到期、旧版 V2 已过停用日（<code>2027-01-31</code>）或授权无效。</td>
+        </tr>
+      </tbody>
+    </table>
   </section>
 
   <!-- 3. 串行端口调试 -->
@@ -914,7 +1010,7 @@
       <tbody>
         <tr>
           <td><strong>基础路由</strong></td>
-          <td>配置规则名称、源通道、目标通道（硬校验禁止 <code>source == target</code> 自环），通道旁实时显示 <code>● 已打开 / ○ 未打开</code>，点击 <strong>【去配置】</strong> 一键跳转主窗口对应页签；支持 <strong>【⇅ 互换源 / 目标】</strong> 与左下角 <strong>【双向配对】</strong>（自动生成反向镜像规则并绑定配对 ID <code>pairId</code>）。<br><strong>参数复用说明：</strong>目标通道直接复用左侧对应页签当前已配置好的参数（MQTT 发布主题、HTTP URL、CAN 帧 ID/FD、USB-HID 传输方式与 Report ID、NETWORK 连接或已选客户端）。</td>
+          <td>配置规则名称、源通道、目标通道（硬校验禁止 <code>source == target</code> 自环），通道旁实时显示 <code>● 已打开 / ○ 未打开</code>，点击 <strong>【去配置】</strong> 一键跳转主窗口对应页签；支持 <strong>【⇅ 互换源 / 目标】</strong> 与左下角 <strong>【双向配对】</strong>（自动生成反向镜像规则并绑定配对 ID <code>pairId</code>）。<br><strong>参数复用说明：</strong>目标通道直接复用左侧对应页签当前已配置好的参数（MQTT 发布主题、HTTP URL、CAN 帧 ID/FD、USB-HID 传输方式与 Report ID、NETWORK 连接或已选客户端）。<br><strong>V3 权限过滤：</strong>按功能授权模式下，源/目标下拉框同步仅展示当前已开通的通信通道，并拦截涉及未授权通道的规则保存。</td>
         </tr>
         <tr>
           <td><strong>匹配过滤</strong></td>
@@ -1040,8 +1136,8 @@
     </div>
     <p><strong>极点判读与告警：</strong>单位圆（红色虚线 <code>|z|=1</code>）内表示衰减稳定，越靠近圆心衰减越快；突破单位圆（<code>|z| &gt; 1.001</code>）自动加绘红色外圈并在摘要提示 <code>[发散]</code>。悬停任意极点 <code>×</code> 自动吸附显示 <code>z = Re ± Im·j</code>、<code>|z|</code>、极角 <code>∠</code>、频率 <code>f</code> 与阻尼比 <code>ζ</code>；默认叠加 <code>|z|=0.5 / 0.8</code> 同心圆与 <code>0 / Fs/8 / Fs/4 / 3Fs/8 / Fs/2</code> 频率射线刻度。</p>
 
-    <h4>（4）X-Y 李萨如图（默认隐藏，命令 <code>dr -lissajous</code> 解锁）</h4>
-    <p>为防止不了解前置条件时误用误判，李萨如图视图默认不出现在【视图】下拉框中，也不写入 <code>.ini</code> 配置文件（<strong>每次启动自动恢复隐藏</strong>）。在底部【数据编辑】区输入公开命令 <code>dr -lissajous</code> 并按 <kbd>Alt+Enter</kbd> 解锁（需有效授权）：执行后<strong>不自动跳转页签或切换视图</strong>，并在【数据显示】区完整输出以下 4 条使用前提：</p>
+    <h4>（4）X-Y 李萨如图（普通模式默认隐藏，<code>dr -lissajous</code> 解锁；超管直开）</h4>
+    <p>为防止不了解前置条件时误用误判，普通授权 / 旧版 V2 / 3 分钟试用模式下李萨如图默认不出现在【视图】下拉框中，也不写入 <code>.ini</code> 配置文件（<strong>重启自动恢复隐藏</strong>）。在当前授权同时包含【曲线显示】与【李萨如图】权限时，在底部【数据编辑】区输入 <code>dr -lissajous</code> 并按 <kbd>Alt+Enter</kbd> 解锁（不自动跳转页签，并在【数据显示】区完整输出以下 4 条使用前提）。<strong>V3 超级管理员授权下免敲命令直接开放</strong>；若运行中热切换为不含直开位或无李萨如权限的授权，视图会自动切回时域并重新隐藏。</p>
     <ol>
       <li><strong>同源同步采样：</strong>X / Y 须为同一帧内的 2 路同步通道（数据协议同行多列、JustFloat 同帧多通道或同一多列 CSV），异步通道无相位意义。</li>
       <li><strong>余辉点数控制：</strong>通过【余辉】下拉框（<code>256 / 512 / 1024 / 2048 / 4096 / 全部</code>，默认 <code>512 点</code>）截取最新配对样本，并开启 <strong>12 级荧光青余辉渐隐 + 亮黄最新点</strong>，避免实时数据流轨迹过度重叠导致难以辨识，并直观指示轨迹演进方向。</li>
@@ -1717,7 +1813,7 @@ float est_pos = KalmanCV_Update(&amp;kf2d, encoder_pos); // 返回平滑位置�
   <!-- 15. 贴片丝印与色环电阻计算器 -->
   <section id="sec15">
     <h2>15. 贴片丝印与色环电阻计算器</h2>
-    <p>面向硬件焊接、板级维修与元器件来料核对场景，软件内置独立的<strong>贴片丝印 / 色环电阻计算器</strong>工具，免去联网查表步骤。点击顶部菜单 <code>工具(T) → 电阻计算器(K)</code> 即可打开（有效授权下可直接启动，无需命令解锁）。该窗口为独立顶层窗口并拥有独立任务栏图标，可自由独立最小化或与主窗口并行操作；关闭后保留窗口实例以便再次快速打开，确认退出主窗口时会自动统一关闭并清理托管工具。</p>
+    <p>面向硬件焊接、板级维修与元器件来料核对场景，软件内置独立的<strong>贴片丝印 / 色环电阻计算器</strong>工具，免去联网查表步骤。点击顶部菜单 <code>工具(T) → 电阻计算器(K)</code> 即可打开（授权包含该模块时可直接启动，无需命令解锁；V3 未开通时该菜单项自动隐藏）。该窗口为独立顶层窗口并拥有独立任务栏图标，可自由独立最小化或与主窗口并行操作；关闭后保留窗口实例以便再次快速打开，确认退出主窗口时会自动统一关闭并清理托管工具。</p>
 
     <h3>15.1 贴片电阻丝印计算与阻值反查（SMD）</h3>
     <p>支持主流贴片电阻（0402 / 0603 / 0805 / 1206 等封装）的全部标准丝印编码格式，输入丝印字符后实时渲染贴片封装预览图并换算标称阻值；同时下方提供<strong>阻值反查贴片丝印</strong>功能（支持 <code>4.7k</code>、<code>4k7</code>、<code>49.9</code>、<code>1M</code> 等简写），一键输出对应的 3 位码、4 位码与 EIA-96 精密码：</p>
@@ -1811,7 +1907,7 @@ float est_pos = KalmanCV_Update(&amp;kf2d, encoder_pos); // 返回平滑位置�
     <p>软件在底部「数据编辑」区内置了交互式命令解析器，统一采用 <code>dr -指令</code> 格式（与普通待发通信数据彻底隔离），支持快捷前缀填入、<kbd>Tab</kbd> 自动补全与大小写自适应：</p>
     <ul>
       <li><strong>快捷输入前缀：</strong>在「数据编辑」框中输入三个顿号或逗号（<code>、、、</code> / <code>,,,</code> / <code>，，，</code>，不区分中英文），直接按回车键（主键盘 <code>Return</code> 或小键盘 <code>Enter</code> 均可），编辑区会自动填入 <code>dr -</code> 并将光标移至末尾。</li>
-      <li><strong>Tab 自动补全：</strong>输入命令前缀（如 <code>dr</code> 或 <code>dr -d</code>）后按 <kbd>Tab</kbd> 键自动补全并规范化为小写；命中多个候选命令时，连续按 <kbd>Tab</kbd> 可在候选列表间循环切换；输入普通待发数据时不拦截 <kbd>Tab</kbd>。</li>
+      <li><strong>Tab 自动补全：</strong>输入命令前缀（如 <code>dr</code> 或 <code>dr -d</code>）后按 <kbd>Tab</kbd> 键自动补全并规范化为小写（仅补全当前授权已开放的命令）；命中多个候选命令时，连续按 <kbd>Tab</kbd> 可在候选列表间循环切换；输入普通待发数据时不拦截 <kbd>Tab</kbd>。</li>
       <li><strong>大小写自动归一与容错提醒：</strong>所有命令均支持大小写及大小写混用（例如 <code>DR -HeLp</code>），执行时会自动识别并转成小写；若格式有误（如缺少空格或 <code>-</code>）或指令未知，会在「数据显示」区打印具体修正提醒。</li>
       <li><strong>全键盘触发执行：</strong>输完命令后按任意 <kbd>Alt + Enter</kbd>（兼容左右 <code>Alt</code> 及主键盘 <code>Return</code> / 小键盘 <code>Enter</code>）即可触发执行。</li>
     </ul>
@@ -1824,18 +1920,18 @@ float est_pos = KalmanCV_Update(&amp;kf2d, encoder_pos); // 返回平滑位置�
         </tr>
       </thead>
       <tbody>
-        <tr><td><code>dr -help</code></td><td>在「数据显示」区打印全部可用命令列表（与菜单 <code>帮助(Y) → 命令帮助(O)</code> 效果一致）。</td></tr>
+        <tr><td><code>dr -help</code></td><td>在「数据显示」区打印当前授权已开放的可用命令列表（与菜单 <code>帮助(Y) → 命令帮助(O)</code> 效果一致；未授权命令自动隐身，强敲会提示 <code>【权限受限】</code>）。</td></tr>
         <tr><td><code>dr -web</code></td><td>在默认浏览器中打开官方主页（也可直接双击左上角 Logo 或通过标题栏右上角【反馈与发布页】下拉菜单访问）。</td></tr>
         <tr><td><code>dr -linearity</code></td><td>解锁 <code>工具(T)</code> 对应菜单项并打开<strong>位移传感器线性度校验</strong>独立工具窗口（支持端点基线法与最小二乘法、多单位内联解析与 <code>data/logs/sensor_log.txt</code> 自动归档）。</td></tr>
         <tr><td><code>dr -resistor</code></td><td>解锁 <code>工具(T)</code> 对应菜单项并打开<strong>精密电阻组合计算器</strong>独立工具窗口（默认优先读取 <code>data/resistors.txt</code> 与根目录电阻库，穷举 <code>R1 + (R2 || R3)</code> 误差 &lt; 0.1% 的前三最优方案并自动保存至 <code>data/logs/resistor_log.json</code>）。</td></tr>
         <tr><td><code>dr -dmqr</code></td><td>解锁 <code>工具(T)</code> 对应菜单项并打开<strong>二维码高清重绘</strong>独立工具窗口（支持 Data Matrix 自动角点检测、12x 放大微调、3 种叠层/闪烁对比及 1200 DPI 1-bit 无损 PNG 批量重绘）。</td></tr>
-        <tr><td><code>dr -lissajous</code></td><td>解锁【曲线显示 → 视图 → <strong>X-Y 李萨如图</strong>】（本次会话有效，需授权；触发后<strong>不自动跳转</strong>，并在【数据显示】区完整输出 4 条工程使用前提，重启后自动恢复隐藏）。</td></tr>
+        <tr><td><code>dr -lissajous</code></td><td>解锁【曲线显示 → 视图 → <strong>X-Y 李萨如图</strong>】（需授权同时包含曲线显示与李萨如图权限；普通模式会话有效且<strong>不自动跳转</strong>、重启恢复隐藏，超级管理员授权下免命令直接开放）。</td></tr>
         <tr><td><code>clear</code></td><td>「数据编辑」区包含 <code>clear</code>（不区分大小写）时按 <kbd>Alt + Enter</kbd>，清空收发数据显示并释放显示与发送缓存。</td></tr>
       </tbody>
     </table>
 
     <div class="callout callout-info">
-      <strong>说明：</strong>上述扩展工具面向特定硬件产测与工程标定场景，因此默认在顶部 <code>工具(T)</code> 菜单中置灰，通过对应命令按需触发即可解锁使用。
+      <strong>说明：</strong>上述专用扩展工具受 V3 授权位与命令双层管控——未开通对应权限时菜单项彻底隐藏且命令不可用（全部工具均无权限时隐藏整个 <code>工具(T)</code> 顶级菜单）；已开通的普通模式（含旧版 V2 与 3 分钟试用）下默认置灰，需通过对应 <code>dr -</code> 命令按需解锁；<strong>超级管理员授权下免敲命令直接亮起可用</strong>。
     </div>
 
     <h3>16.3 独立窗口架构、主题高亮与配置管理</h3>
@@ -1844,7 +1940,7 @@ float est_pos = KalmanCV_Update(&amp;kf2d, encoder_pos); // 返回平滑位置�
       <li><strong>三套全局主题（瘦身缓存加速）：</strong>通过菜单 <code>视图(V) → 切换主题</code> 可在<strong>酷黑模式（默认）</strong>、<strong>炫白模式</strong>与<strong>浅蓝护眼模式</strong>间一键切换，主题样式已完成无用规则瘦身与内存缓存，主界面、五大分析画布、富文本公式指南、搜索栏、授权徽章与日志语法高亮全部同步联动。</li>
       <li><strong>工业日志语法高亮：</strong>数据显示区与数据编辑区内置实时词法高亮，自动着色 C/C++ 关键字、<code>0x</code> 十六进制数、<code>IP:Port</code>、<code>COMx</code> 串口号、AT 指令、JSON 键名、时间戳及状态词（<code>OK / PASS</code> 绿、<code>WARN</code> 黄、<code>ERROR / FAIL / TIMEOUT</code> 红）；同时支持彩色前缀协议（行首以 <code>red:</code>、<code>green:</code>、<code>blue:</code>、<code>cyan:</code>、<code>magenta:</code>、<code>yellow:</code>、<code>gray:</code> 开头时自动整行染色）。</li>
       <li><strong>点击水滴特效：</strong>全局鼠标左键点击双层水波纹视觉反馈（默认开启，内置 45 ms 防抖且 Win32 底层鼠标事件完全穿透不抢夺焦点，自动避开菜单与模态框），可在菜单 <code>视图(V) → 点击水滴特效</code> 中随时开关。</li>
-      <li><strong>统一 <code>data/</code> 目录与配置持久化：</strong>所有运行配置与工具日志统一归拢于程序同级 <code>data/</code> 文件夹（老版本根目录旧文件启动时静默自动迁移，保持程序根目录整洁）：界面高频状态变更采用 800 ms 防抖自动保存至 <code>data/DragonSoar-Premium.ini</code>（编辑区多行含逗号文本自动 Base64 编码防拆分丢失；含串口【换行断帧】与 USB-HID 过滤/报告选项）；<code>data/ImitateDevice.json</code> 与 <code>data/BridgeRules.json</code> 均按需在首次保存时创建，且数据转发总开关每次重启默认置为关闭以防误发硬件；工具日志收拢于 <code>data/logs/</code>；<code>dr -lissajous</code> 解锁状态不写入配置文件，重启自动恢复隐藏。</li>
+      <li><strong>统一 <code>data/</code> 目录与配置持久化：</strong>所有运行配置与工具日志统一归拢于程序同级 <code>data/</code> 文件夹（老版本根目录旧文件启动时静默自动迁移，保持程序根目录整洁）：界面高频状态变更采用 800 ms 防抖自动保存至 <code>data/DragonSoar-Premium.ini</code>（左侧页签位置按完整模块索引记录，按功能隐藏部分页签后不发生错位；编辑区多行含逗号文本自动 Base64 编码防拆分丢失；含串口【换行断帧】与 USB-HID 过滤/报告选项）；<code>data/ImitateDevice.json</code> 与 <code>data/BridgeRules.json</code> 均按需在首次保存时创建，且数据转发总开关每次重启默认置为关闭以防误发硬件；工具日志收拢于 <code>data/logs/</code>；<code>dr -lissajous</code> 解锁状态不写入配置文件，重启自动恢复隐藏。</li>
     </ul>
 
     <h3>16.4 全局快捷键一览</h3>
@@ -1968,6 +2064,22 @@ float est_pos = KalmanCV_Update(&amp;kf2d, encoder_pos); // 返回平滑位置�
           <td><strong>USB-HID 末尾多出一串 <code>00</code>，或开【接收去尾0】后波形解析异常</strong></td>
           <td>HID 报告定长传输，不足部分补 <code>0x00</code> 属协议规范。调试文本短包可勾选【接收去尾0】精简显示；传输二进制结构体或 JustFloat 浮点流时务必取消勾选，避免合法结尾 <code>0x00</code> 被裁掉。</td>
         </tr>
+        <tr>
+          <td><strong>为什么有的协议页签、工具菜单、按钮或命令不见了？</strong></td>
+          <td>新版 V3 授权采用<strong>按功能动态隐藏</strong>策略：在有效 V3 授权下，未包含在权限掩码中的模块（协议页签、分析工作台、文件操作/程序下载及烧录选项、数据转发/模拟设备/多条发送、卡尔曼滤波指南与对应工具菜单）会彻底隐藏而不置灰；请打开【授权管理】核对 <code>权限掩码</code> 与已开通清单。若处于未授权/到期锁定态，则会保留完整框架但全部置灰锁定。</td>
+        </tr>
+        <tr>
+          <td><strong>旧版 V2 授权还能用吗？<code>2027-01-31</code> 后怎么办？旧版软件能用 V3 吗？</strong></td>
+          <td>• 新版软件在 <code>2027-01-31</code> 及之前兼容有效旧版 V2 授权（无需重发）；自 <strong><code>2027-02-01</code></strong> 起旧版 V2 自动停用并提示换取新版 V3 授权（不会误报成文件损坏）。<br>• 兼容为单向兼容：<strong>旧版软件无法识别新版 V3 授权</strong>（导入会提示文件无效并保留原有有效授权），仍运行旧版软件的设备请继续使用 V2 授权。</td>
+        </tr>
+        <tr>
+          <td><strong>同样开通了线性度校验 / 李萨如图等工具，为什么有的电脑免命令直接能用，有的还需敲 <code>dr -</code>？</strong></td>
+          <td>取决于授权级别：紫色徽章的 V3 超级管理员授权（支持永久有效）免命令直接开放全部已授权的命令扩展功能；普通 V3、旧版 V2 与 3 分钟试用期仍需通过 <code>dr -</code> 命令解锁（切换为普通授权时自动锁回或隐藏）。</td>
+        </tr>
+        <tr>
+          <td><strong>为什么【数据转发】下拉框少了某些通道，或敲 <code>dr -xxx</code> 提示“【权限受限】”？</strong></td>
+          <td>【数据转发】的源/目标通道列表与命令解析器均严格联动当前 V3 权限掩码：未授权通道自动过滤且禁止保存相关规则，未授权命令自动从 <code>dr -help</code> 与 <kbd>Tab</kbd> 补全候选中隐身（强敲即拦截提示 <code>【权限受限】</code>）。如需开通对应模块，换发包含该模块的 V3 授权并热导入即可（无需重启）。</td>
+        </tr>
       </tbody>
     </table>
   </section>
@@ -1976,8 +2088,8 @@ float est_pos = KalmanCV_Update(&amp;kf2d, encoder_pos); // 返回平滑位置�
   <section id="sec18">
     <h2>18. 附录：版本演进、声明与致谢</h2>
     <ul>
-      <li><strong>命名与架构演进：</strong>自 <code>V24.4.2.7</code> 起工具名由 <code>DragonSoar-Prime</code> 升级为 <code>DragonSoar-Premium</code>；当前基于 <strong>Qt 5.14.2 / MinGW 32-bit</strong> 构建（兼容 Windows 10/11 32 位与 64 位），七大通信通道（含原生 Win32 <code>hid.lib/setupapi.lib</code> USB-HID）与跨协议数据转发（<code>bridge.pri / data/BridgeRules.json</code>）均采用零侵入 <code>.pri</code> 模块化架构管理，运行数据与工具日志统一归拢于 <code>data/</code> 目录（<code>apppaths.h</code>）；自 <code>V24.5.1.3</code> 起新增浅蓝模式并将命令触发键统一为 <kbd>Alt+Enter</kbd>；当前版本已全面升级为 <code>V&lt;YY.MM.DD&gt; · Rev &lt;MAJOR&gt;.&lt;MINOR&gt; [0x&lt;日期Hex&gt;.&lt;构建序号&gt;]</code> 格式（当前 <code>Rev 5.4</code>）。</li>
-      <li><strong>授权、安全与免责说明：</strong>本软件为免费学习交流与研发自用调试工具，严禁用于非法用途、商业售卖、收费捆绑或盈利性再分发。<code>license.lic</code> 与本机机器码绑定且仅限本机使用，授权机制旨在防滥用、防篡改与风险管控而非收费；禁止修改、反编译或破解程序本体（不含正常编辑 <code>.ini / .json</code> 配置文件）。涉及串口 ISP 擦写、Modbus/CAN/USB-HID 设备控制、跨协议数据转发及 PID/滤波器参数在线下发前，请务必做好数据备份与安全隔离。部分 32 位运行库与 <code>ModbusTools</code> 可能被安全软件误报，请认准官方发布页获取。</li>
+      <li><strong>命名与架构演进：</strong>自 <code>V24.4.2.7</code> 起工具名由 <code>DragonSoar-Prime</code> 升级为 <code>DragonSoar-Premium</code>；当前基于 <strong>Qt 5.14.2 / MinGW 32-bit</strong> 构建（兼容 Windows 10/11 32 位与 64 位），七大通信通道（含原生 Win32 <code>hid.lib/setupapi.lib</code> USB-HID）与跨协议数据转发（<code>bridge.pri / data/BridgeRules.json</code>）均采用零侵入 <code>.pri</code> 模块化架构管理，运行数据与工具日志统一归拢于 <code>data/</code> 目录（<code>apppaths.h</code>）；授权体系已升级为 V3 按功能模块化授权（支持超级管理员永久直开、3 分钟试用、未授权模块动态隐藏及旧版 V2 至 <code>2027-01-31</code> 过渡兼容）；自 <code>V24.5.1.3</code> 起新增浅蓝模式并将命令触发键统一为 <kbd>Alt+Enter</kbd>；当前版本已全面升级为 <code>V&lt;YY.MM.DD&gt; · Rev &lt;MAJOR&gt;.&lt;MINOR&gt; [0x&lt;日期Hex&gt;.&lt;构建序号&gt;]</code> 格式（当前 <code>Rev 5.4</code>）。</li>
+      <li><strong>授权、安全与免责说明：</strong>本软件为免费学习交流与研发自用调试工具，严禁用于非法用途、商业售卖、收费捆绑或盈利性再分发。<code>license.lic</code> 与本机机器码绑定且仅限本机使用，授权机制旨在防滥用与风险管控而非收费；禁止修改、反编译或破解程序本体（不含正常编辑 <code>.ini / .json</code> 配置文件）。涉及串口 ISP 擦写、Modbus/CAN/USB-HID 设备控制、跨协议数据转发及 PID/滤波器参数在线下发前，请务必做好数据备份与安全隔离。部分 32 位运行库与 <code>ModbusTools</code> 可能被安全软件误报，请认准官方发布页获取。</li>
       <li><strong>第三方组件与异议处理：</strong>软件依托 <strong>Qt 5.14.2</strong>、<strong>FontAwesome</strong> 及 <strong>OpenSSL</strong> 动态库构建，相关版权归各自原作者所有；如任何权利人认为引用素材存在疏漏，请通过标题栏右上角【反馈与发布页 → 反馈(F)】渠道联系作者，核实后第一时间修改或移除。</li>
       <li><strong>历史资源说明（自 V24.4.2.6 起）：</strong>自 <code>V24.4.2.6</code> 版本起，与联想相关的所有历史资源（如可视化上位机、CPK 制程能力指标拟合、<code>admin -en -lenovo -*</code> 命令及 G3/ESD 相关脚本与资料）已全部下线且不再提供。</li>
       <li><strong>致谢：</strong>在此对 <strong>@Yu</strong> 在 Demo 方案提出、<strong>@星辰大海</strong> 在架构设计、知识及体系结构讲解上的帮助表示由衷感谢。官方发布页：<a href="https://ning3828.github.io/DragonSoar-Premium/" target="_blank">https://ning3828.github.io/DragonSoar-Premium/</a> · QQ 交流群：<code>453705020</code>。</li>
